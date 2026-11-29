@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北部九州考古学年表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  reference work for a field archaeologist: exact, calm, dense
+   IDEA   a site-distribution chart from a regional report: time across, districts as lanes, numbered site dots keyed to a gazetteer
+   PICTURE swim-lane plot of ~40 benchmark sites over four eras with tephra lines; tap a dot to read its entry
+   COLOUR white ground, soil-brown era bands; district colours vermilion (Fukuoka City), sea blue (Munakata/Fukutsu), ochre (Fukuoka Pref.), violet (Saga)
+   TYPE   Shippori Mincho B1 display + Noto Sans JP text
+   LAYOUT title and four "oldest" figures across, plot full width below (scrolls sideways on phones), then era gazetteers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1d1712,#efe7dc);--mut:light-dark(#66594d,#b5a796);--rule:light-dark(#e5dccf,#3a322a);--panel:light-dark(#f7f2eb,#1f1a15);--A:light-dark(#c2311a,#ff7d5e);--B:light-dark(#1d6a96,#6fb6e0);--C:light-dark(#a0700e,#e0b052);--D:light-dark(#5b4a99,#ad9cf0);--E:light-dark(#2f7d6d,#6fd0bd)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+p{margin:0 0 10px}
+a{color:inherit}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:48em;margin-top:14px}
+.firsts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:22px}
+.firsts div{background:var(--panel);border-radius:10px;padding:14px 16px}
+.firsts b{display:block;font-family:"Shippori Mincho B1",serif;font-size:24px;line-height:1.2}
+.firsts span{font-size:14px;color:var(--mut)}
+.firsts a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px;padding:6px 2px;margin:-6px -2px}
+.firsts a:hover,.firsts a:focus-visible{color:var(--A)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.chips small{font-size:14px;color:var(--mut);margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=false]{opacity:.45}
+.chip[aria-pressed=false] i{background:transparent;border:2px solid var(--c)}
+.chip:focus-visible{outline:2px solid var(--A);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.plotbox{min-width:1240px;position:relative;height:640px;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg,.num svg{display:block}
+.memo{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:12px;margin-top:16px;padding:0;list-style:none}
+.memo li{background:var(--bg);border-radius:10px;padding:14px 16px;font-size:15px}
+.memo b{display:block;margin-bottom:4px}
+.plotbox>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Noto Sans JP",sans-serif;font-size:13px;fill:var(--ink)}
+svg .o{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg a:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:16px}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:22px;text-decoration:none;font-size:15px}
+.era{border-top:10px solid var(--ec)}
+.era-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:6px}
+.era-h span{color:var(--mut);font-size:16px}
+.era-note{max-width:52em;font-size:15px;color:var(--mut)}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:2.4em 10.5em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule);scroll-margin-top:16px}
+.list li:target{background:color-mix(in srgb,var(--rc) 10%,transparent)}
+.num{width:30px;height:30px;display:grid;place-items:center}
+.date{font-weight:700;font-size:15px;line-height:1.5}
+.site{font-weight:700;font-size:17px}
+.place{font-size:14px;color:var(--mut);margin-left:8px}
+.find{margin:4px 0 4px}
+.src{font-size:13px;color:var(--mut)}
+.src a{text-decoration-color:color-mix(in srgb,var(--mut) 60%,transparent)}
+.list li[hidden]{display:none}
+.notes{font-size:14px;color:var(--mut);max-width:60em}
+.notes li{margin:4px 0}
+@media(max-width:600px){.list li{grid-template-columns:2.4em minmax(0,1fr)}.list li .date{grid-column:2}.list li .body{grid-column:2}.firsts b{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.dot{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>北部九州 考古学年表</h1>
+<p class="lead">福岡市・宗像市・福津市・飯塚市・福岡県・佐賀県の発掘調査報告書から、旧石器時代から古墳時代までの各時代で画期となった55遺跡を、遺跡名のまま地域別・時代別に配置しました。玄界灘沿岸には「列島最古」と呼ばれる発見が集中しています。</p>
+<div class="firsts">
+<div><b>最古の水田</b><span><a href="#s11">菜畑</a>（唐津市）・<a href="#s12">板付</a>（福岡市） 前10世紀後半</span></div>
+<div><b>最古級の青銅器</b><span><a href="#s15">今川</a>（福津市） 年代の確かな最古例 遼寧式銅剣の再加工品 前8世紀</span></div>
+<div><b>最古の王墓</b><span><a href="#s16">吉武高木</a>（福岡市） 鏡・剣・玉の副葬 弥生中期初頭</span></div>
+<div><b>最古の横穴式石室</b><span><a href="#s28">谷口</a>（唐津市）・<a href="#s27">鋤崎</a>（福岡市） 4世紀後半〜末</span></div>
+</div>
+<div class="chips" id="chips" role="group" aria-label="地域で絞り込む"><small>地域</small></div>
+<div class="legend" id="legend" aria-label="記号の凡例"></div>
+<div class="scroll" id="plotScroll"><div class="plotbox"><svg id="plot" role="img" aria-label="時代と地域別に遺跡を番号でプロットした年表"></svg></div></div>
+<p class="hint">横軸は時期区分（草創期・前期など）ごとに同じ幅で並べた編年軸で、年数の目盛は等間隔ではありません。記号の位置が年代で、遺跡名をタップすると下の解説へ移動します。スマートフォンでは横にスクロールできます。</p>
+<nav class="nav" id="nav" aria-label="時代へ移動"></nav>
+</div>
+</header>
+<main id="eras"></main>
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>監修メモ：評価が分かれる点</h2>
+<ul class="memo">
+<li><b>菜畑・板付は「縄文晩期」か「弥生早期」か</b>水田をともなう突帯文土器（山ノ寺式・夜臼式）の段階を、報告書は縄文晩期後半、現在の多くの研究は弥生早期とします。年表では弥生時代に置きました。</li>
+<li><b>「最古の王墓」という呼び方</b>吉武高木遺跡3号木棺墓を「王墓」とするのは調査側の評価です。首長墓・有力者層の墓とみる慎重な立場もあります。</li>
+<li><b>「最古の横穴式石室」の範囲</b>谷口古墳・鋤崎古墳の石室は竪穴系横口式石室を含む初期の形です。どこからを横穴式石室と定義するかで最古の評価が変わります。</li>
+<li><b>東名遺跡の「九州最古の貝塚」</b>発掘調査された貝塚としての評価です。今後の調査で更新される可能性があります。</li>
+<li><b>遠賀川式土器と立岩遺跡</b>遠賀川式土器の名の由来（標式遺跡）は水巻町の立屋敷遺跡です。飯塚市の立岩遺跡群は、中期の甕棺墓（立岩堀田）と石包丁の生産（焼ノ正など）で知られる遺跡で、年表もその性格で位置づけました。</li>
+<li><b>「最古の王墓」は二つある</b>吉武高木遺跡（中期初頭）と三雲南小路遺跡（中期後半）は、どちらも「最古の王墓」と紹介されます。前者は鏡・剣・玉をそろえた最古の有力者墓、後者は前漢鏡を大量に副葬した最古の「国」の王墓という意味で、指している内容が違います。</li>
+<li><b>柏原古墳群・油山古墳群の年代</b>柏原古墳群は古式須恵器の出土から5世紀後半〜6世紀、油山古墳群は両袖の横穴式石室の形から6世紀後半〜7世紀とおおまかに置いています。支群ごとに築造時期は異なり、大谷3号墳の竪穴式石室のように古い要素をもつ古墳もあります。</li>
+<li><b>宮地嶽古墳の築造年代</b>報告書で築造年代を確認できていません。一般には7世紀前半とされますが、年表では「7世紀」とだけ示しました。</li>
+<li><b>元岡G6号墳の年代</b>大刀の製作は570年、古墳の築造は7世紀初頭です。年表では大刀の年代（570年）に置いています。</li>
+</ul>
+<h2 style="margin-top:32px">年代と出典について</h2>
+<ul class="notes">
+<li>旧石器・縄文時代は較正年代の「年前」、弥生・古墳時代は西暦で示しています。いずれも概数です。</li>
+<li>時期区分の年代：旧石器はAT火山灰（約3万年前）を前半期・後半期の境、約2万年前以降を細石刃期としました。縄文は草創期〜晩期の6期、弥生は早期・前期・中期・後期・終末期、古墳は前期（3世紀中頃〜4世紀後半）・中期（4世紀末〜5世紀）・後期（6世紀）・終末期（7世紀）です。境界の年代は研究者によって数十〜数百年前後します。</li>
+<li>弥生時代の年代は国立歴史民俗博物館のAMS年代（北部九州での水田稲作開始を前10世紀後半とする）に従っています。報告書や解説によっては前5〜4世紀開始の従来の年代で書かれているものがあります。</li>
+<li>報告書名は全国遺跡報告総覧の書誌で確認しました。発掘調査報告書を確認できなかった遺跡（岩戸山・王塚・竹原・船塚・田代太田・須玖岡本・小正西など）は、文化庁の文化遺産データベースや自治体・資料館の解説によっています。</li>
+<li>図で遺跡のない段や時期があるのは、遺跡が存在しないからではなく、画期となる遺跡を選んだ結果です。たとえば宗像・福津の旧石器時代や、福岡県その他の縄文時代にも多くの遺跡があります。</li>
+<li>水城・大野城は飛鳥時代の遺跡ですが、古墳時代の終わりを示す目印として参考に載せています。</li>
+<li>志賀島の金印は江戸時代の出土品で、発掘調査の成果ではありません。年代の基準として加えています。</li>
+</ul>
+</div>
+</section>
+<script>
+{
+const R=[{k:'A',n:'福岡市',dn:'福岡市'},{k:'B',n:'宗像市・福津市',dn:'宗像市・福津市'},{k:'E',n:'飯塚市',dn:'飯塚市'},{k:'C',n:'福岡県（その他）',dn:'福岡県 その他'},{k:'D',n:'佐賀県',dn:'佐賀県'}];
+const E=[
+{id:'kyusekki',n:'旧石器時代',a:38000,b:16500,u:'bp',w:.12,ph:[['前半期',38000,30000,'後期旧石器 前半期（AT下位）'],['後半期',30000,20000,'後期旧石器 後半期（AT上位）'],['細石刃',20000,16500,'細石刃期']],c:'#a8653a',rng:'約3.8万〜1.65万年前',note:'北部九州では腰岳の黒曜石と多久のサヌカイトという二大石材原産地が、石器づくりと石材流通の拠点になりました。'},
+{id:'jomon',n:'縄文時代',a:16500,b:2950,u:'bp',w:.23,ph:[['草創期',16500,11500],['早期',11500,7000],['前期',7000,5500],['中期',5500,4400],['後期',4400,3200],['晩期',3200,2950]],c:'#6e4b30',rng:'約1.65万〜2,950年前',note:'約7,300年前の鬼界アカホヤ噴火と縄文海進のピークを境に、海辺の貝塚が増えていきます。佐賀平野の東名遺跡は海面上昇で粘土に封じられ、有機質の遺物が残りました。'},
+{id:'yayoi',n:'弥生時代',a:-950,b:250,u:'ad',w:.29,ph:[['早期',-950,-800],['前期',-800,-380],['中期',-380,50],['後期',50,180],['終末期',180,250]],c:'#c9a86b',rng:'前10世紀後半〜3世紀中頃',note:'水田稲作がまず玄界灘沿岸で始まり、前期のうちに遠賀川流域へ広がります（遠賀川式土器）。そのあと武器の副葬、青銅器、王墓と、社会の階層化を示す遺跡が順に現れます。『漢書』『後漢書』『魏志』の伊都国・奴国・末盧国はこの地域です。'},
+{id:'kofun',n:'古墳時代',a:250,b:700,u:'ad',w:.36,ph:[['前期',250,380],['中期',380,490],['後期',490,600],['終末期',600,700]],c:'#3b332c',rng:'3世紀中頃〜7世紀',note:'朝鮮半島に近い玄界灘沿岸で、横穴式石室が列島で最も早く採用されました。宗像では沖ノ島祭祀と宗像氏の墓域が対になって展開します。'}];
+const S=[
+[0,36000,'約3.8万年前〜','D','腰岳黒曜石原産地','伊万里市','九州最大の黒曜石原産地。旧石器時代から石材として採取され、縄文時代には琉球列島や朝鮮半島南部まで運ばれた。','腰岳黒曜石原産地研究グループ・伊万里市教委『腰岳黒曜石原産地の実態をさぐる』2017','https://sitereports.nabunken.go.jp/138969'],
+[0,25000,'後期旧石器','A','有田遺跡群','福岡市早良区','早良平野の丘陵上でナイフ形石器文化期の包含層を検出。旧石器時代から近世まで続く複合遺跡。','福岡市埋蔵文化財調査報告書 第2集『有田遺跡』1968 ほか','https://sitereports.nabunken.go.jp/16692'],
+[0,21500,'後期旧石器後半','D','多久三年山・茶園原遺跡','多久市','サヌカイト（多久安山岩）原産地の大規模な石槍製作址。1960年に九州で初めての学術調査が行われ、40か所以上の石器製作遺跡を確認。','多久市文化財調査報告書 第4・5集『茶園原遺跡』1979・1980',''],
+[0,18000,'細石刃期','A','吉武遺跡群','福岡市西区','礫群をともなう細石刃文化期の包含層を検出。','福岡市教委 飯盛・吉武圃場整備関係調査報告',''],
+[1,12000,'草創期末','A','大原D遺跡','福岡市西区','上げ底の条痕文・無文土器と二等辺三角形の石鏃。福岡地方の縄文石器群で最古の段階。','福岡市埋蔵文化財調査報告書（大原D遺跡、2003）',''],
+[1,10000,'早期 約1.05万〜9千年前','A','元岡・桑原遺跡群','福岡市西区','X線CTの調査で、巻貝を練り込んだ土器とアズキ亜属の種子圧痕を確認（2024年発表）。','福岡市教委『元岡・桑原遺跡群』各報告；熊本大学 2024年発表',''],
+[1,8000,'早期後葉 約8,000年前','D','東名遺跡','佐賀市','九州最古の貝塚。粘土層に封じられた湿地性貝塚から編みかご700点以上、木器、骨角製装身具、塞ノ神式土器。','佐賀市埋蔵文化財調査報告書 第100集『東名遺跡群4 総括報告書』2016','https://sitereports.nabunken.go.jp/35469'],
+[1,7100,'早期末〜後期中頃','C','山鹿貝塚','遠賀郡芦屋町','砂丘上の貝塚。前半はハマグリ主体、後期は内湾の砂泥化でマガキ主体に変わり、海辺の環境の移り変わりを記録する。','九州縄文貝塚の研究（全国遺跡報告総覧 所収論文）',''],
+[1,5800,'前期 約6,000〜5,000年前','B','さつき松原遺跡','宗像市','海岸に露出した包含層から轟式・曽畑式土器、黒曜石製石鏃、ドングリ類。宗像で最古級の縄文遺跡。','白木英敏「江口海岸の縄文遺跡」『むなかた電子博物館紀要』2、2010',''],
+[1,3950,'後期前葉〜中葉','B','鐘崎貝塚','宗像市鐘崎上八','磨消縄文を施す「鐘崎式土器」の標式遺跡。岩礁性の貝類、鹿角製のかんざし、人骨が出土。','垂水康・中島茂夫「宗像郡鐘ケ崎(上八)貝塚出土遺物」1979',''],
+[2,-930,'前10世紀後半（縄文晩期後半）','D','菜畑遺跡','唐津市','最下層の水田跡に炭化米と木製農具。日本最古の水田跡。','唐津市教委『菜畑遺跡』1982；中島直幸「縄文晩期後半の水田跡」1982',''],
+[2,-870,'早期〜前期','A','板付遺跡','福岡市博多区','夜臼式期の水田跡（1978年発見）と断面V字の環濠集落。水田稲作の始まりを示す国史跡。','福岡市埋蔵文化財調査報告書 第314集『国史跡板付遺跡環境整備報告書』1992 ほか','https://sitereports.nabunken.go.jp/17502'],
+[2,-820,'早期〜前期','A','雑餉隈遺跡','福岡市博多区','木棺土壙墓に有柄式磨製石剣・磨製石鏃を副葬。北部九州で武器副葬が始まったことを示す。','福岡市埋蔵文化財調査報告書 第868集『雑餉隈遺跡5』2005',''],
+[2,-790,'早期〜前期','B','田久松ヶ浦遺跡','宗像市','石槨墓に磨製石剣・石鏃を副葬。のちの宗像の首長層につながる集団の墓。','宗像市文化財調査報告書 第47集『田久松ヶ浦』1999',''],
+[2,-760,'前期初頭（板付Ⅰ式・前8世紀）','B','今川遺跡','福津市','遼寧式銅剣の鋒と茎を銅鏃・銅鑿に作り直した品。年代のはっきりした列島最古の青銅器。','津屋崎町文化財調査報告書 第4集『今川遺跡』1981；歴博研究報告 第137集','https://sitereports.nabunken.go.jp/59106'],
+[2,-330,'中期初頭','A','吉武高木遺跡','福岡市西区','3号木棺墓から多鈕細文鏡・細形銅剣・ヒスイ勾玉の「鏡・剣・玉」。「最古の王墓」とされる特定集団墓。','福岡市教委 吉武遺跡群調査報告；常松幹雄『最古の王墓 吉武高木遺跡』2006',''],
+[2,-250,'中期前半','B','田熊石畑遺跡','宗像市','区画墓の6基から銅剣・銅矛・銅戈15点。一つの墓域からの出土数は国内最多級。','宗像市文化財調査報告書 第61集『田熊石畑遺跡 概報』2009','https://sitereports.nabunken.go.jp/79144'],
+[2,-150,'前2世紀頃','D','吉野ヶ里遺跡 北墳丘墓','神埼市・吉野ヶ里町','歴代の王の墓。甕棺14基のうち8基から銅剣、1基からガラス製管玉。','佐賀県文化財調査報告書 第219集『吉野ヶ里遺跡 弥生時代の墳丘墓』2018',''],
+[2,-40,'中期後半（前1世紀）','C','須玖岡本遺跡','春日市','奴国王墓とされる甕棺から前漢鏡約30面と武器形青銅器。坂本地区で青銅器・ガラスの工房跡。','春日市文化財調査報告書 第82集『須玖坂本B遺跡』2020 ほか','https://sitereports.nabunken.go.jp/files/attach/43/43072/99783_1_%E9%A0%88%E7%8E%96%E5%9D%82%E6%9C%ACB%E9%81%BA%E8%B7%A1.pdf'],
+[2,57,'57年','A','志賀島（金印出土地）','福岡市東区','『後漢書』に記された奴国の朝貢（建武中元二年）にあたるとされる「漢委奴国王」金印。','文献史料と出土品（発掘調査報告ではない）',''],
+[2,110,'後期前半（1〜2世紀）','A','高畑遺跡','福岡市博多区','広形銅戈の鋳型が完形のセットで出土。国内で鋳造され大型化した青銅祭器。','福岡市 報道発表「高畑遺跡第23次発掘調査」2023',''],
+[2,190,'2世紀前半〜3世紀中頃','D','吉野ヶ里遺跡 北内郭','神埼市・吉野ヶ里町','物見やぐらや鍵形の門など中国の城郭に似た構造の環壕。国内最大の弥生環壕集落。','佐賀県教委『吉野ケ里遺跡発掘調査の概要』1994 ほか','https://sitereports.nabunken.go.jp/98602'],
+[3,265,'古墳時代初頭','A','那珂八幡古墳','福岡市博多区','福岡平野最古の前方後円墳。2019年の調査で、前方部と後円部の比率が畿内型でなく北部九州独自のものと判明。','福岡市文化財保護課『歴史の風』vol.20、2019',''],
+[3,300,'前期','A','西新町遺跡','福岡市早良区','朝鮮半島南西部系の土器、竈、ガラス小玉の鋳型、貨泉。渡来人も暮らした交易拠点（2025年 重要文化財）。','福岡県文化財調査報告書 第208集『西新町遺跡』2006','https://sitereports.nabunken.go.jp/72659'],
+[3,340,'4世紀','B','東郷高塚古墳','宗像市','墳丘長64.4m。丸太をくり抜いた木棺を粘土で固定。沖ノ島祭祀が始まる頃の宗像の前方後円墳。','宗像市 世界遺産推進資料',''],
+[3,365,'4世紀後半〜','B','沖ノ島祭祀遺跡（岩上祭祀）','宗像市','巨岩の上に大型の鏡・刀剣・装身具を奉献。以後、岩陰→半岩陰・半露天→露天と9世紀まで続く。','宗像市『宗像神社境内』保存活用計画；沖ノ島公開講座資料',''],
+[3,372,'4世紀後半','A','鋤崎古墳','福岡市西区','墳丘長62m。列島で出現期の横穴式石室と長方板革綴短甲。福岡県内最古の形象埴輪。','国史跡 今宿古墳群（文化庁 文化遺産データベース）',''],
+[3,395,'4世紀末','D','谷口古墳','唐津市浜玉町','墳丘長77m。竪穴系横口式石室2基と長持形石棺。日本最古の横穴式石室とされる。','浜玉町文化財調査報告書 第2集『史跡谷口古墳保存修理事業報告書』1991','https://sitereports.nabunken.go.jp/98784'],
+[3,415,'5世紀前半','A','丸隈山古墳','福岡市西区','墳丘長84.6mで今宿古墳群最大。鋤崎古墳に続く型式の横穴式石室。','国史跡 今宿古墳群（文化庁 文化遺産データベース）',''],
+[3,425,'5世紀前半','D','船塚古墳','佐賀市大和町','墳丘長114m、佐賀県最大の前方後円墳。','佐賀県 教材資料「佐賀県の歴史」',''],
+[3,430,'5世紀前半〜6世紀後半','B','新原・奴山古墳群','福津市','宗像氏の墓域。最古は21号墳（5世紀前半）。前方後円墳5基を含む世界遺産の構成資産。','津屋崎町文化財調査報告書 第17集『新原・奴山古墳群』2001；福岡県文化財調査報告書 第54集','https://sitereports.nabunken.go.jp/84243'],
+[3,450,'5世紀中頃','B','勝浦峯ノ畑古墳','福津市','墳丘長約97m。石柱で三分した横穴式石室から鏡・大刀・短甲・琥珀製玉。','福津市文化財調査報告書 第7集『津屋崎古墳群』2013','https://sitereports.nabunken.go.jp/58517'],
+[3,527,'6世紀前半','C','岩戸山古墳','八女市','墳丘長135mで北部九州最大。別区に石人・石馬。『筑後国風土記』の筑紫君磐井の墓（527年 磐井の乱）。','国史跡 八女古墳群（文化庁 文化遺産データベース）',''],
+[3,545,'6世紀前半〜中頃','C','王塚古墳','嘉穂郡桂川町','5〜6色（解説により異なる）で騎馬像・靫・三角文などを描く装飾古墳。特別史跡。','王塚装飾古墳館 資料',''],
+[3,570,'570年製作・7世紀初頭築造','A','元岡古墳群G6号墳','福岡市西区','金象嵌19字の「庚寅銘大刀」。570年正月六日の製作を示す紀年銘（重要文化財）。','福岡市教委『元岡・桑原遺跡群22』ほか、考察編','https://sitereports.nabunken.go.jp/88546'],
+[3,578,'6世紀後半','B','桜京古墳','宗像市牟田尻','赤・緑の連続三角文を描く装飾古墳。玄界灘沿岸では数少ない例（国史跡）。','宗像市文化財調査報告書 第58・65集『桜京古墳』2007・2012','https://sitereports.nabunken.go.jp/82972'],
+[3,580,'6世紀後半','D','田代太田古墳','鳥栖市','直径約40mの円墳。彩色壁画をもつ装飾古墳。','佐賀県 教材資料「佐賀県の歴史」',''],
+[3,585,'6世紀後半','C','竹原古墳','宮若市','国内屈指の彩色壁画をもつ装飾古墳（国史跡）。','宮若市 資料',''],
+[3,630,'7世紀','B','宮地嶽古墳','福津市','巨大な横穴式石室から金銅製冠、金銅装頭椎大刀、金銅製馬具、ガラス板（国宝）。','宮地嶽神社『國寶宮地嶽古墳出土品修理報告書』1968；小田富士雄 1963','https://sitereports.nabunken.go.jp/84265'],
+[2,-700,'前期','C','立屋敷遺跡','遠賀郡水巻町','遠賀川の河床から出土した前期の弥生土器が「遠賀川式土器」と名づけられた標式遺跡。この名は西日本に広がる前期弥生土器の総称になった。','杉原荘介『遠賀川 筑前立屋敷遺跡調査報告』1943','https://sitereports.nabunken.go.jp/84358'],
+[2,-280,'中期前半','E','スダレ遺跡','飯塚市（旧穂波町）','甕棺墓から、磨製石剣の切っ先が背骨に刺さった人骨が出土。集落間の戦いを示す資料として知られる。','穂波町文化財調査報告書 第1集『スダレ遺跡』1976','https://sitereports.nabunken.go.jp/84068'],
+[2,-180,'中期','E','焼ノ正遺跡（立岩遺跡群）','飯塚市立岩','宮若市笠置山麓（千石峡）の赤紫色泥岩（従来の文献では「輝緑凝灰岩」）で石包丁を量産した工房。製品は県内各地へ流通した。','飯塚市教委 立岩周辺遺跡発掘調査報告書1『焼ノ正遺跡』1980','https://sitereports.nabunken.go.jp/84050'],
+[2,-30,'中期後半（前1世紀）','E','立岩堀田遺跡','飯塚市立岩','甕棺墓群から前漢鏡10面、ガラス製品、南海産ゴホウラ貝の腕輪をはめた人骨。10号甕棺はこの地域を治めた王の墓とされる（出土品は重要文化財）。','九州大学文学部『前漢鏡とその銘文』1963；児島隆人ほか「福岡県飯塚市立岩遺跡」『九州考古学』20・21、1964','https://sitereports.nabunken.go.jp/84355'],
+[3,520,'6世紀','E','小正西古墳','飯塚市小正','径約30mの二段築成の円墳。一つの墳丘に主軸が直交する2基の横穴式石室を設け、円筒埴輪と葺石をもつ（県史跡）。','飯塚市歴史資料館 解説',''],
+[3,592,'6世紀末','E','川島古墳（11号墳）','飯塚市川島','飯塚市内で唯一の装飾古墳（県史跡）。周辺の古墳とともに川島古墳公園として復元整備されている。','飯塚市文化財調査報告書 第14集『川島古墳』1991','https://sitereports.nabunken.go.jp/83401'],
+[2,-20,'中期後半（前1世紀）','C','三雲南小路遺跡','糸島市','一辺約33mの方形の墳丘墓に甕棺2基。1号甕棺は1822年に発見され、前漢鏡35面などが記録された。2基で銅鏡57面以上、ガラス製の璧や装身具、四葉形の飾金具。伊都国の王墓とされる（国史跡）。','糸島市教委『三雲・井原遺跡』2014；青柳種信『柳園古器略考』','https://sitereports.nabunken.go.jp/files/attach/33/33413/36078_1_%E4%B8%89%E9%9B%B2%E3%83%BB%E4%BA%95%E5%8E%9F%E9%81%BA%E8%B7%A1.pdf'],
+[2,215,'終末期','C','平原遺跡 1号墓','糸島市','約14×12mの方形周溝墓。直径46.5cmの国内最大の大型内行花文鏡を含む銅鏡40面と、ガラス・メノウ製の玉類。武器が少なく、伊都国の女王の墓とする説がある（出土品は国宝）。','前原市文化財調査報告書 第70集『平原遺跡』2000',''],
+[2,-360,'早期〜中期初頭','D','宇木汲田遺跡','唐津市','末盧国の中心域。弥生早期の貝塚で夜臼式土器に付着した炭化籾、中期初頭の12号甕棺から吉武高木と同時期の多鈕細文鏡。甕棺墓から細形銅剣などの青銅器。','唐津市文化財調査報告書 第163集『宇木汲田遺跡』2013；九州大学考古学研究室『宇木汲田貝塚』再整理報告 2021','https://sitereports.nabunken.go.jp/77989'],
+[2,225,'終末期','A','比恵・那珂遺跡群','福岡市博多区','奴国の中枢とされる拠点集落。並行する2条の溝をもつ弥生終末期の「道路」跡を検出。','久住猛雄「弥生時代終末期『道路』の検出」『九州考古学』74、1999',''],
+[3,560,'6世紀中頃〜7世紀','A','比恵遺跡（那津官家）','福岡市博多区','柵で囲んだ一辺約60mの区画に高床倉庫群が整然と並ぶ。『日本書紀』宣化天皇元年（536年）の那津官家に関わる公的施設とされる（国史跡）。','文化庁 文化遺産データベース「比恵遺跡」',''],
+[3,405,'5世紀初頭','A','老司古墳','福岡市南区','墳丘長76mの前方後円墳。竪穴系横口式石室をもち、鋤崎古墳と並ぶ初期の横穴式石室の例。','福岡市埋蔵文化財調査報告書 第209集『老司古墳』1989','https://sitereports.nabunken.go.jp/17233'],
+[3,664,'664・665年（飛鳥時代・参考）','C','水城・大野城','太宰府市・大野城市ほか','白村江の敗戦（663年）を受けて、664年に全長1.2kmの土塁と濠からなる水城、665年に山城の大野城が築かれた。古墳時代の終わりを示す目印として参考に掲載（特別史跡）。','文化庁 文化遺産データベース「水城跡」',''],
+[1,9500,'草創期〜早期','A','柏原遺跡群（縄文）','福岡市南区','油山東麓の丘陵に先土器時代から中世まで続く遺跡群。草創期〜早期前半の土器が出土し、早期の柏原F遺跡では層位的な出土状況から福岡地方の石鏃の移り変わりの大枠が確かめられた。','福岡市埋蔵文化財調査報告書 第158集『柏原遺跡群4』1987・第190集『柏原遺跡群5』1988；山崎純男「福岡県柏原遺跡」1984','https://sitereports.nabunken.go.jp/article/100219'],
+[3,500,'5世紀後半〜6世紀','A','柏原古墳群','福岡市南区','柏原遺跡群の丘陵に築かれた古墳群。古式須恵器を副葬した古墳を含み、周辺のM遺跡では古墳時代〜古代の集落も調査された。','福岡市埋蔵文化財調査報告書 第125集『柏原遺跡群2 柏原古墳群の調査』1986・第191集『柏原遺跡群6』1988；渡辺正気・後藤宗俊「福岡市大字柏原の一古墳」1959',''],
+[3,590,'6世紀後半〜7世紀','A','油山古墳群','福岡市城南区','油山北麓の丘陵に古墳時代後期の小円墳が群集する一大群集墳。鳥越・早苗田（A〜D支群）・倉瀬戸（18基）・大谷・駄ヶ原・霧ヶ滝・西油山などの支群からなり、多くは両袖の単室・複室の横穴式石室をもつ。大谷3号墳の竪穴式石室は梅林中学校に移築復元されている。','油山古墳研究室 各古墳群調査報告（鳥越・早苗田・倉瀬戸・大谷・駄ヶ原・霧ヶ滝・西油山）；福岡大学歴史研究部考古学班『早苗田・鳥越古墳群現状調査報告書』1985','']
+].map((r,i)=>({no:i+1,e:r[0],x:r[1],d:r[2],r:r[3],s:r[4],p:r[5],f:r[6],src:r[7],u:r[8]}));
+const SN=['腰岳（黒曜石原産地）','有田遺跡群','多久三年山・茶園原','吉武遺跡群','大原D遺跡','元岡・桑原遺跡群','東名遺跡','山鹿貝塚','さつき松原遺跡','鐘崎貝塚','菜畑遺跡','板付遺跡','雑餉隈遺跡','田久松ヶ浦遺跡','今川遺跡','吉武高木遺跡','田熊石畑遺跡','吉野ヶ里 北墳丘墓','須玖岡本遺跡','志賀島（金印）','高畑遺跡','吉野ヶ里 北内郭','那珂八幡古墳','西新町遺跡','東郷高塚古墳','沖ノ島 岩上祭祀','鋤崎古墳','谷口古墳','丸隈山古墳','船塚古墳','新原・奴山古墳群','勝浦峯ノ畑古墳','岩戸山古墳','王塚古墳','元岡G6号墳','桜京古墳','田代太田古墳','竹原古墳','宮地嶽古墳','立屋敷遺跡（遠賀川式）','スダレ遺跡','焼ノ正遺跡','立岩堀田遺跡','小正西古墳','川島古墳','三雲南小路遺跡','平原遺跡 1号墓','宇木汲田遺跡','比恵・那珂 道路跡','比恵 那津官家','老司古墳','水城・大野城','柏原遺跡群（縄文）','柏原古墳群','油山古墳群'];
+const TY='pvpvvvvvvvvvggvgggg'+'rpv'+'gvgrggggggggggggg'+'vgpggg'+'gggvvgr'+'vgg';
+S.forEach((s,i)=>{s.sn=SN[i];s.t=TY[i]});
+const TN={v:'集落・貝塚',g:'墓・古墳',p:'生産・原産地',r:'祭祀・その他'};
+const shp=(t,x,y,c,k=7)=>t==='v'?`<circle cx="${x}" cy="${y}" r="${k}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`:t==='g'?`<rect x="${x-k+1}" y="${y-k+1}" width="${2*k-2}" height="${2*k-2}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`:t==='p'?`<path d="M${x} ${y-k-1}L${x+k+1} ${y+k-1}H${x-k-1}Z" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`:`<path d="M${x} ${y-k-1}L${x+k+1} ${y}L${x} ${y+k+1}L${x-k-1} ${y}Z" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+const ico=(t,c)=>`<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">${shp(t,11,11,c,7)}</svg>`;
+document.getElementById('legend').innerHTML=Object.keys(TN).map(t=>`<span>${ico(t,'var(--mut)')}${TN[t]}</span>`).join('');
+const on=new Set(R.map(r=>r.k));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('chips').insertAdjacentHTML('beforeend',R.map(r=>`<button class="chip" type="button" id="chip-${r.k}" data-k="${r.k}" aria-pressed="true" style="--c:var(--${r.k})"><i></i>${r.n}</button>`).join(''));
+document.getElementById('nav').innerHTML=E.map(e=>`<a href="#${e.id}">${e.n}</a>`).join('');
+document.getElementById('eras').innerHTML=E.map((e,ei)=>`<section class="band era" id="${e.id}" style="--ec:${e.c}"><div class="wrap">
+<div class="era-h"><h2>${e.n}</h2><span>${e.rng}</span></div><p class="era-note">${e.note}</p>
+<ol class="list">${S.filter(s=>s.e===ei).sort((a,b)=>e.u==='bp'?b.x-a.x:a.x-b.x).map(s=>`<li id="s${s.no}" data-r="${s.r}" style="--rc:var(--${s.r})"><span class="num" title="${TN[s.t]}">${ico(s.t,`var(--${s.r})`)}</span><span class="date">${esc(s.d)}</span><div class="body"><span class="site">${esc(s.s)}</span><span class="place">${esc(s.p)}・${R.find(r=>r.k===s.r).n}</span><p class="find">${esc(s.f)}</p><div class="src">出典：${s.u?`<a href="${esc(s.u)}">${esc(s.src)}</a>`:esc(s.src)}</div></div></li>`).join('')}</ol></div></section>`).join('');
+const svg=document.getElementById('plot');const box=svg.parentNode;
+const tw=s=>[...s].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?13:7.4),0);
+let lastW=0;
+const draw=()=>{const W=svg.clientWidth;if(!W)return;
+const L=120,Rm=90,PW=W-L-Rm,top=62,rh=26;
+const x0=[];let acc=0;E.forEach(e=>{x0.push(L+acc*PW);acc+=e.w});
+const X=(ei,v)=>{const e=E[ei],n=e.ph.length,f=e.u==='bp'?q=>-q:q=>q;let i=e.ph.findIndex(p=>f(v)>=f(p[1])&&f(v)<=f(p[2]));if(i<0)i=f(v)<f(e.ph[0][1])?0:n-1;const p=e.ph[i],t=Math.min(1,Math.max(0,(f(v)-f(p[1]))/(f(p[2])-f(p[1]))));return x0[ei]+(i+t)/n*e.w*PW};
+const lanes=R.map(r=>{const it=S.filter(s=>s.r===r.k).map(s=>({s,x:X(s.e,s.x)})).sort((a,b)=>a.x-b.x);const ends=[];
+it.forEach(o=>{const st=o.x-9,en=o.x+12+tw(o.s.sn)+6;let row=ends.findIndex(v=>v<st);if(row<0){row=ends.length;ends.push(en)}else ends[row]=en;o.row=row});
+return{r,it,h:Math.max(2,ends.length)*rh+16}});
+let y=top;lanes.forEach(l=>{l.top=y;y+=l.h});const LB=y,axY=LB+8,H=axY+46;
+box.style.height=H+'px';
+let g='';
+E.forEach((e,i)=>{const w=e.w*PW;g+=`<rect x="${x0[i]}" y="${top}" width="${w}" height="${LB-top}" fill="${e.c}" opacity=".09"/><rect x="${x0[i]}" y="4" width="${w-2}" height="24" rx="4" fill="${e.c}"/><text x="${x0[i]+10}" y="21" style="fill:${i===2?'#2a1d10':'#fff'};font-weight:700;font-size:14px">${e.n}</text>`;if(i)g+=`<line x1="${x0[i]}" x2="${x0[i]}" y1="${top}" y2="${axY}" stroke="var(--mut)" stroke-opacity=".5"/>`});
+E.forEach((e,i)=>{const n=e.ph.length,sw=e.w*PW/n;e.ph.forEach((p,j)=>{const x=x0[i]+j*sw,SH={'前半期':'前半','後半期':'後半','細石刃':'細石','草創期':'草創','終末期':'終末'};let lab=p[0],fs=Math.min(12,(sw-6)/[...lab].length);if(fs<9.5&&SH[lab]){lab=SH[lab];fs=Math.min(12,(sw-6)/[...lab].length)}fs=Math.max(8.5,fs);const fit=true;g+=`<g><title>${e.n} ${p[3]||p[0]}：${E[i].u==='bp'?'約'+p[1].toLocaleString()+'〜'+p[2].toLocaleString()+'年前':(p[1]<0?'前'+(-p[1]):p[1])+'〜'+(p[2]<0?'前'+(-p[2]):p[2])+'年'}</title><rect x="${x}" y="32" width="${sw-2}" height="24" rx="3" fill="color-mix(in srgb,${e.c} ${j%2?30:48}%,var(--bg))"/>${fit?`<text x="${x+sw/2-1}" y="49" text-anchor="middle" style="font-size:${fs.toFixed(1)}px;font-weight:700">${lab}</text>`:''}</g>`;if(j)g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${LB}" stroke="${e.c}" stroke-opacity=".35" stroke-dasharray="2 3"/>`})});
+lanes.forEach(l=>{g+=`<line x1="${L}" x2="${W-Rm}" y1="${l.top}" y2="${l.top}" stroke="var(--rule)"/><circle cx="14" cy="${l.top+l.h/2}" r="6" fill="var(--${l.r.k})"/><text x="26" y="${l.top+l.h/2+5}" style="font-size:12px;font-weight:700">${l.r.dn}</text>`});
+g+=`<line x1="${L}" x2="${W-Rm}" y1="${LB}" y2="${LB}" stroke="var(--rule)"/>`;
+[[0,30000,'AT火山灰 約3万年前'],[1,7300,'K-Ah火山灰 約7,300年前']].forEach(t=>{const x=X(t[0],t[1]);g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${axY}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4"/><text class="o" x="${x+5}" y="${axY+36}" style="font-size:12px;fill:var(--mut)">${t[2]}</text>`});
+const T=[[35000,30000,25000,20000],[15000,12000,9000,6000,4000],[-800,-500,-200,100],[300,400,500,600,700]];
+T.forEach((ts,ei)=>ts.forEach(v=>{const x=X(ei,v);const lab=E[ei].u==='bp'?(v>=10000?(v/10000)+'万':v.toLocaleString()):(v<0?'前'+(-v):v);g+=`<line x1="${x}" x2="${x}" y1="${axY-8}" y2="${axY-2}" stroke="var(--mut)"/><text x="${x}" y="${axY+14}" text-anchor="middle" style="font-size:12px;fill:var(--mut);font-variant-numeric:tabular-nums">${lab}</text>`}));
+g+=`<text x="${L-8}" y="${axY+14}" text-anchor="end" style="font-size:12px;fill:var(--mut)">年前／西暦</text>`;
+lanes.forEach(l=>{const vis=on.has(l.r.k);l.it.forEach(o=>{const yy=l.top+20+o.row*rh;
+g+=`<a class="dot" href="#s${o.s.no}" style="opacity:${vis?1:.15}"><title>${esc(o.s.s)}（${esc(o.s.d)}・${TN[o.s.t]}）</title>${shp(o.s.t,o.x,yy,`var(--${l.r.k})`,6)}<text class="o" x="${o.x+11}" y="${yy+5}" style="font-size:13px;font-weight:700">${esc(o.s.sn)}</text></a>`})});
+svg.innerHTML=g;lastW=W;};
+const ro=new ResizeObserver(()=>{if(svg.clientWidth!==lastW)draw()});ro.observe(box);draw();
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#s"]');if(!a)return;const li=document.getElementById(a.getAttribute('href').slice(1));if(li&&li.hidden){R.forEach(r=>on.add(r.k));R.forEach(r=>document.getElementById('chip-'+r.k).setAttribute('aria-pressed','true'));document.querySelectorAll('.list li').forEach(x=>{x.hidden=false});draw();}});
+document.getElementById('chips').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+if(on.has(k)&&on.size>1)on.delete(k);else on.add(k);
+R.forEach(r=>document.getElementById('chip-'+r.k).setAttribute('aria-pressed',on.has(r.k)));
+document.querySelectorAll('.list li').forEach(li=>{li.hidden=!on.has(li.dataset.r)});draw();});
+}
+</script>
+</body>
+</html>
