@@ -2,541 +2,1705 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<meta name="description" content="倉瀬戸古墳群 現状調査報告書（改訂版・2023年／油山古墳研究室）デジタル版。福岡市・油山山麓の群集墳。10～16 号墳および B 支群（仮称）の現状調査記録。">
-<title>倉瀬戸古墳群 現状調査報告書｜油山古墳研究室</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="福岡市城南区・油山北麓の倉瀬戸古墳群（18基）の現状調査報告デジタル版。各古墳の写真・実測図・計測データ、石室の編年、標高と規模の分析、油山古墳群全域との比較。2026年11月改訂。">
+<title>倉瀬戸古墳群｜油山古墳群 現状調査報告</title>
+<meta property="og:title" content="倉瀬戸古墳群｜油山古墳群 現状調査報告">
+<meta property="og:description" content="発掘調査によって記録された古墳と、現地に現存する古墳。油山北麓の後期群集墳・倉瀬戸古墳群18基の現状調査報告。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Noto+Serif+JP:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#ffffff; --paper2:#f6f5f2; --card:#ffffff;
-  --ink:#1a1a1a; --ink2:#565656; --line:#d8d8d4; --line2:#ececea;
-  --clay:#7a2e2e; --clay2:#5e2222; --ochre:#8a6a2e; --sage:#3f4a3a;
-  --shadow:0 1px 2px rgba(0,0,0,.05),0 3px 12px rgba(0,0,0,.05);
-  --maxw:760px;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:"Noto Serif JP",serif; font-weight:400; line-height:1.95;
-  font-size:16px; letter-spacing:.01em;
-  text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
-}
-/* faint paper grain */
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;display:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");}
+/* VOICE  everyday-learning: a field report you can walk through, calm and exact
+   IDEA   the excavation report itself, opened out: the distribution map, each tomb's plate and record, and a stone-by-stone guide
+   PICTURE the 18-tomb distribution map, lost tombs red and surviving ones orange (the report's own convention), with opening arrows
+   COLOUR white paper, ink, clay red (series colour), report red #b23a2e for lost, orange #e0952b for surviving, stone grey
+   TYPE   Shippori Mincho B1 display + Noto Serif JP text + Zen Kaku Gothic New labels (series fonts)
+   LAYOUT laptop: title and figures left, map right; phone: title, map, figures, then sections stacked */
+:root{color-scheme:light;--paper:#fff;--paper2:#f6f5f2;--ink:#1a1a1a;--ink2:#565656;--line:#d8d8d4;--line2:#ececea;--clay:#7a2e2e;--clay2:#5e2222;--lost:#b23a2e;--live:#e0952b;--stone:#c9c3b8;--stone2:#a39b8e;--sky:#2e5d7a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.95 "Noto Serif JP",serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--clay2);text-decoration:none}
+a{color:var(--clay2)}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:.06em}
+h3{font-size:22px;letter-spacing:.04em}
+.ui{font-family:"Zen Kaku Gothic New",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(36px,6vw,72px)}
+.band.alt{background:var(--paper2)}
+.lead{font-size:17px;max-width:40em}
+.bar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:52px}
+.brand{flex:none;font-family:"Shippori Mincho B1",serif;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.brand small{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink2);font-weight:500;font-size:12px;margin-left:8px}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{flex:none;font:700 14px/1 "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--paper2);color:var(--clay)}
+@media(max-width:720px){.brand small{display:none}}
+.hero .wrap{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(28px,5vw,56px)}
+.kicker{font:500 13px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);letter-spacing:.2em;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:.14em}
+.hook{font-family:"Shippori Mincho B1",serif;font-size:clamp(22px,3vw,30px);color:var(--clay);margin:18px 0 14px;letter-spacing:.06em;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.stats div{border-top:3px solid var(--ink);padding-top:8px}
+.stats b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 "Shippori Mincho B1",serif;white-space:nowrap}
+.hero .cover{grid-column:1;align-self:start}
+.stats b.l{color:var(--lost)}.stats b.v{color:#b9741a}
+.stats span{font:500 13px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--ink2)}
+.mapbox{grid-column:2;grid-row:1/span 2;background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.map{width:100%;height:auto;display:block;touch-action:manipulation}
+.aer{position:relative;border-radius:6px;overflow:hidden;background:#222}.aer img{display:block;width:100%;height:auto}.aer svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font-family:"Zen Kaku Gothic New",sans-serif}
+.map .mk{cursor:pointer}
+.map .mk:focus-visible circle{stroke:var(--ink);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cap{font:500 13px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.prose p{margin:0 0 1em;max-width:42em}
+figure{margin:0}
+.fig{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3.5vw,44px);margin-top:20px;align-items:start}
+.pimgs{display:grid;gap:18px}
+@media(max-width:900px){.place{grid-template-columns:minmax(0,1fr)}.pimgs{order:-1}}
+.place1{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:20px;align-items:start}
+.place2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);margin-top:32px;align-items:start}
+.pts{display:grid;gap:12px}
+.pt1{margin:0;background:#fff;border-left:4px solid var(--clay);border-radius:6px;padding:12px 16px;font-size:15px;line-height:1.8}
+.pt1 b{display:block;font:700 16px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--clay)}
+.gt{width:100%;border-collapse:collapse;font:500 14px/1.6 "Zen Kaku Gothic New",sans-serif;background:#fff}
+.gt th,.gt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gt thead th{color:var(--ink2);font-weight:500;background:var(--paper2)}
+.gt td:first-child{font-weight:700;white-space:nowrap}
+.lostbox{margin-top:14px;background:#f6d9d6;border-radius:8px;padding:12px 16px;font-size:15px;line-height:1.8}
+.lostbox b{display:block;font:700 15px/1.5 "Zen Kaku Gothic New",sans-serif;color:#7d221a}
+@media(max-width:900px){.place1,.place2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gt thead{display:none}.gt tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.gt td{border:0;padding:2px 10px}.gt td:first-child{color:var(--clay)}}
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--clay)}
+.tl li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:14px;padding:10px 0 10px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-9px;top:20px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--clay)}
+.tl li.x::before{background:var(--lost);border-color:var(--lost)}
+.tl b{font:700 16px/1.7 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.reader{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;margin-top:22px;align-items:start}
+.diag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px}
+.diag figure{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.diag svg{width:100%;height:auto;display:block}
+.diag figcaption{font:700 13px/1.4 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);padding:4px 4px 0}
+.part{cursor:pointer}
+.part:hover .hl,.part.on .hl{fill:rgba(122,46,46,.22);stroke:var(--clay);stroke-width:2}
+.part:focus-visible{outline:none}.part:focus-visible .hl{stroke:var(--clay);stroke-width:3}
+.term{position:sticky;top:70px;background:var(--paper2);border-radius:10px;padding:18px 20px;border-left:5px solid var(--clay)}
+.term h3{font-size:24px}
+.term p{margin:8px 0 0}
+.term small{display:block;margin-top:10px;font:500 13px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink2)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:4px 28px;margin:28px 0 0;padding:0}
+.gloss div{padding:8px 0;border-top:1px solid var(--line2)}
+.gloss dt{font:700 15px/1.6 "Zen Kaku Gothic New",sans-serif}
+.gloss dd{margin:0;font-size:15px;line-height:1.75;color:#333}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:22px}
+.card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:44px}
+.card:hover,.card:focus-visible{border-color:var(--clay);outline:none}
+.card b{font:800 20px/1.2 "Shippori Mincho B1",serif;display:block}
+.card span{font:500 13px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);display:block;margin-top:4px}
+.card i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tomb{padding-block:clamp(32px,5vw,56px);border-top:1px solid var(--line)}
+.tomb-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.tomb-h h3{font-size:clamp(26px,3.4vw,34px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:700 13px/1 "Zen Kaku Gothic New",sans-serif;padding:7px 10px;border-radius:999px;background:var(--paper2);white-space:nowrap}
+.chip.s-exists,.chip.s-excavated{background:#fbecd6;color:#7a4a10}.chip.s-damaged{background:#fbe0d0;color:#8a3a14}.chip.s-lost81{background:#e4e4e4;color:#333}.chip.s-lost71{background:#f6d9d6;color:#7d221a}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);margin-top:18px;align-items:start}
+.look{background:#fff8ec;border-left:4px solid var(--live);border-radius:6px;padding:12px 16px 12px 14px;margin:0 0 16px}
+.look h4{margin:0 0 4px;font:700 15px/1.5 "Zen Kaku Gothic New",sans-serif;color:#7a4a10}
+.look ul{margin:0;padding-left:1.2em}
+.look li{margin:2px 0}
+.note{font-size:15px;color:#333;margin:0 0 12px}
+.chrono{background:#f3f6f8;border-left:4px solid #2f7391;border-radius:6px;padding:12px 16px 12px 14px;margin:0 0 16px;font-size:15px}
+.chrono h4{margin:0 0 4px;font:700 14px/1.4 "Zen Kaku Gothic New",sans-serif;color:#2f7391}
+.chrono .pv{font:700 20px/1.4 "Shippori Mincho B1",serif;margin:0 0 4px}.chrono .pv small{font:500 14px/1.4 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);margin-left:6px}
+.chrono p{margin:0;color:#333;font-size:14px;line-height:1.7}
+.chip.per{color:#fff}.chip.per.est{background:#fff!important;border:2px solid;padding:5px 9px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.ptab th,.ptab td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.ptab thead th{font:700 13px/1.4 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);border-bottom:2px solid var(--ink)}
+.ptab .pn{white-space:nowrap;font:700 16px/1.4 "Shippori Mincho B1",serif}.ptab .pn i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ptab .dt2{white-space:nowrap}.ptab a{color:var(--clay)}
+@media(max-width:600px){.ptab thead{display:none}.ptab tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.ptab td{border:0;padding:2px 0}.ptab td:nth-child(3),.ptab td:nth-child(4){grid-column:1/-1}.ptab td:nth-child(3){color:#444;font-size:14px}.deft tr{grid-template-columns:minmax(0,1fr)}}
+.clegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font:500 13px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--ink2)}.clegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}.clegend i.o{background:#fff!important;border:2px solid}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 min(78%,340px);scroll-snap-align:start}
+.gal figure.wide{flex-basis:min(92%,520px)}
+.gal img{width:100%;height:240px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.gal figure.dr img{object-fit:contain}
+.dt{width:100%;border-collapse:collapse;font:500 14px/1.5 "Zen Kaku Gothic New",sans-serif;margin-top:4px}
+.dt th,.dt td{padding:7px 6px;border-bottom:1px solid var(--line2);text-align:left}
+.dt td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt th{color:var(--ink2);font-weight:500}
+details.rep{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:#fff}
+details.rep summary{cursor:pointer;padding:12px 16px;font:700 15px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--clay);min-height:44px}
+details.rep .in{padding:0 16px 8px}
+details.rep h5{font:700 14px/1.5 "Zen Kaku Gothic New",sans-serif;margin:12px 0 4px;color:var(--ink2)}
+details.rep p{margin:0 0 .8em;font-size:15px;line-height:1.9}
+.src{font:500 12.5px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);margin-top:10px}
+.scroll{overflow-x:auto}
+.lt{width:100%;border-collapse:collapse;font:500 14px/1.5 "Zen Kaku Gothic New",sans-serif;margin-top:16px;min-width:560px}
+.lt th,.lt td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lt th:first-child,.lt td:first-child,.lt th:nth-child(2),.lt td:nth-child(2){text-align:left}
+.lt thead th{color:var(--ink2);font-weight:500}
+.tabs{display:flex;gap:6px;margin:18px 0 10px;flex-wrap:wrap}
+.tabs button{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--clay);border-color:var(--clay);color:#fff}
+.grp button i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}.grp button[aria-pressed=true]{background:#1a1a1a;border-color:#1a1a1a}
+.tabs button:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.chart{position:relative;height:420px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font-family:"Zen Kaku Gothic New",sans-serif}
+.pt{cursor:pointer}
+.pick{font:500 15px/1.6 "Zen Kaku Gothic New",sans-serif;min-height:1.6em;margin-top:8px}
+.q{font-family:"Shippori Mincho B1",serif;font-size:22px;color:var(--clay);margin:6px 0 10px}
+.rose{max-width:420px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(12em,1fr));gap:8px;margin-top:14px}
+.links a{display:flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;font:700 15px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
+.links a:hover,.links a:focus-visible{border-color:var(--clay);color:var(--clay)}
+.care{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.care li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.75}
+.care b{display:block;font:700 15px/1.5 "Zen Kaku Gothic New",sans-serif}
+.cite{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:500 14px/1.7 "Zen Kaku Gothic New",sans-serif;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cite code{flex:1 1 20em;overflow-wrap:anywhere;font-family:inherit}
+.cite button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--clay);background:#fff;color:var(--clay);font:700 14px/1 "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font:500 13px/1.7 "Zen Kaku Gothic New",sans-serif;color:var(--ink2)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,10,10,.85)}
+dialog.lb img{max-width:96vw;max-height:84vh;width:auto;margin:0 auto;background:#fff;border-radius:6px}
+dialog.lb p{color:#fff;font:500 14px/1.6 "Zen Kaku Gothic New",sans-serif;text-align:center;margin:8px 0 0}
+dialog.lb button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+@media(max-width:900px){.mapbox,.hero .cover{grid-column:auto;grid-row:auto}.hero .wrap,.two,.tgrid,.reader{grid-template-columns:minmax(0,1fr)}.term{position:sticky;top:auto;bottom:0;z-index:5;max-height:42vh;overflow:auto;box-shadow:0 -4px 16px rgba(0,0,0,.12);border-radius:10px 10px 0 0}.term p{font-size:15px;line-height:1.75}.hero .wrap{grid-template-rows:auto}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.diag{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:0}.chart{height:360px}.gal img{height:200px}}
+@media(prefers-reduced-motion:no-preference){.map .mk circle{transition:r .15s}.map .mk:hover circle{r:7}}
+@media print{.bar,.tabs,dialog{display:none}details.rep{border:0}details.rep .in{display:block}}
 
-/* ---- Top bar ---- */
-.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.6rem;
-  padding:.55rem .9rem;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);}
-.bar .brand{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:.98rem;
-  letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .brand small{color:var(--ink2);font-weight:500;font-size:.72rem;margin-left:.4rem}
-.bar .spacer{flex:1}
-.toc-toggle{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.82rem;
-  color:var(--paper2);background:var(--clay);border:none;border-radius:999px;
-  padding:.42rem .95rem;cursor:pointer;letter-spacing:.08em;box-shadow:var(--shadow);transition:background .2s}
-.toc-toggle:hover{background:var(--clay2)}
-.toc-toggle::before{content:"☰ ";font-size:.9em}
-
-/* ---- Hero (title page, white) ---- */
-.hero{position:relative;z-index:1;background:#fff;border-bottom:1px solid var(--line)}
-.hero-inner{max-width:var(--maxw);margin:0 auto;padding:3rem 1.3rem 2.2rem;text-align:center}
-.hero .kicker{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:.4em;
-  font-size:.72rem;color:var(--ink2);margin:0 0 1.4rem;text-indent:.4em}
-.hero h1{font-family:"Shippori Mincho B1",serif;font-weight:800;line-height:1.18;
-  font-size:clamp(2.3rem,8.5vw,3.4rem);letter-spacing:.16em;margin:0;color:var(--ink);text-indent:.16em}
-.hero .sub{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:clamp(1rem,4.4vw,1.3rem);
-  letter-spacing:.36em;margin:1.1rem 0 0;color:var(--ink);text-indent:.36em;
-  padding-top:1rem;position:relative;display:inline-block}
-.hero .sub::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:54px;height:2px;background:var(--clay)}
-.hero .byline{font-family:"Shippori Mincho B1",serif;font-size:1rem;letter-spacing:.18em;
-  color:var(--ink);margin:1.6rem 0 .3rem}
-.hero .meta{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.78rem;letter-spacing:.08em;
-  color:var(--ink2);margin:.2rem 0 0}
-.cover-fig{margin:2.1rem auto 0;text-align:center}
-.cover-fig figcaption{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.76rem;color:var(--ink2);
-  margin:.7rem auto 0;line-height:1.5}
-
-/* ---- Preface ---- */
-.preface{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:1.8rem 1.3rem .4rem}
-.preface p{font-size:.9rem;color:var(--ink2);line-height:1.85;margin:.2rem 0 .6rem;
-  border-left:3px solid var(--line);padding-left:.9rem}
-
-/* ---- Inline TOC ---- */
-.toc-inline{position:relative;z-index:1;max-width:var(--maxw);margin:1.4rem auto 0;padding:0 1.3rem}
-.toc-inline .tc{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  box-shadow:var(--shadow);padding:1.2rem 1.1rem 1rem}
-.toc-inline .tc h2{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:1.05rem;
-  letter-spacing:.22em;margin:0 0 .9rem;color:var(--clay2);text-align:center}
-.toc-inline .tc h2::before,.toc-inline .tc h2::after{content:"";display:inline-block;width:1.6rem;
-  height:1px;background:var(--line);vertical-align:middle;margin:0 .7rem}
-ol.toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:.1rem}
-ol.toc li a{display:flex;align-items:baseline;gap:.7rem;padding:.5rem .5rem;border-radius:8px;
-  color:var(--ink);transition:background .15s}
-ol.toc li a:hover{background:var(--paper)}
-.toc-no{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.72rem;
-  color:var(--clay);min-width:1.6rem;letter-spacing:.05em}
-.toc-t{font-family:"Shippori Mincho B1",serif;font-weight:500;font-size:.98rem;
-  border-bottom:1px dotted transparent}
-ol.toc li a:hover .toc-t{border-bottom-color:var(--line)}
-
-/* ---- Main ---- */
-main{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:1rem 1.3rem 4rem}
-.sec{scroll-margin-top:64px;padding:2.6rem 0 1.2rem;border-top:1px solid var(--line2)}
-.sec:first-of-type{border-top:none}
-.sec-head{display:flex;align-items:center;gap:.85rem;margin:0 0 1.4rem}
-.sec-no{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.78rem;
-  color:var(--paper2);background:var(--clay);border-radius:7px;padding:.28rem .55rem;letter-spacing:.06em;
-  box-shadow:var(--shadow)}
-.sec-head h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:1.5rem;
-  letter-spacing:.12em;margin:0;color:var(--ink)}
-.sec-body p{margin:0 0 1.05rem;text-align:justify}
-
-/* 号墳 heading */
-h3.tomb{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:1.12rem;letter-spacing:.06em;
-  color:var(--clay2);margin:2.1rem 0 1rem;padding:.4rem 0 .5rem .9rem;
-  border-left:4px solid var(--clay);background:none;border-bottom:1px solid var(--line2)}
-h3.tomb::before{content:"";}
-.sec:first-of-type h3.tomb:first-child,.sec-body > h3.tomb:first-child{margin-top:.4rem}
-
-/* 墳丘/石室 labels */
-p.part{margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
-p.part span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.82rem;
-  letter-spacing:.22em;padding:.18rem .7rem;border-radius:4px}
-p.part::after{content:"";flex:1;height:1px;background:var(--line2)}
-.part-mound span{color:#5a4a2e;background:#f2f0ea;border:1px solid var(--line);border-left:3px solid #8a6a2e}
-.part-chamber span{color:#33402f;background:#eef0ec;border:1px solid var(--line);border-left:3px solid #3f4a3a}
-
-/* notes */
-p.note{font-size:.8rem;line-height:1.7;color:var(--ink2);margin:.5rem 0;padding:.55rem .8rem;
-  background:var(--paper2);border:1px dashed var(--line);border-radius:8px;text-align:justify}
-
-/* figures */
-figure.fig{margin:1.6rem 0 1.8rem;text-align:center}
-.fig-btn{display:inline-block;max-width:100%;padding:0;border:none;background:none;cursor:zoom-in;line-height:0}
-.fig-btn img{margin:0 auto;border:1px solid var(--line);background:#fff;border-radius:6px;
-  box-shadow:var(--shadow);padding:6px;max-height:74vh;width:auto;max-width:100%}
-figure.fig figcaption{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.78rem;color:var(--ink2);
-  margin:.7rem auto 0;max-width:90%;line-height:1.55;letter-spacing:.02em}
-.cap-mark{display:inline-block;font-weight:700;color:var(--paper2);background:var(--sage);
-  border-radius:4px;font-size:.66rem;padding:.06rem .42rem;margin-right:.5rem;letter-spacing:.1em;vertical-align:.06em}
-.cap-hint{display:block;color:var(--ochre);font-size:.68rem;margin-top:.25rem;letter-spacing:.08em}
-.cap-hint::before{content:"⤢ "}
-/* wide data table figure */
-figure.fig-table{margin:1.4rem -1.3rem 1.8rem}
-.table-scroll{width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
-  padding:.2rem 1.3rem;touch-action:pan-x pan-y}
-figure.fig-table .fig-btn{display:inline-block;width:auto;max-width:none;cursor:zoom-in;line-height:0}
-figure.fig-table .fig-btn img{max-height:none;width:900px;max-width:none;min-width:0}
-figure.fig-table figcaption{padding:0 1.3rem}
-
-/* ---- 図面と説明の対置（墳丘／石室） ---- */
-.pair{margin:1.6rem 0 1.8rem}
-.pair-label{margin:0 0 .7rem}
-.pair-label span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.84rem;
-  letter-spacing:.22em;padding:.2rem .8rem;border-radius:4px;display:inline-block}
-.pair-mound .pair-label span{color:#5a4a2e;background:#f2f0ea;border:1px solid var(--line);border-left:3px solid #8a6a2e}
-.pair-chamber .pair-label span{color:#33402f;background:#eef0ec;border:1px solid var(--line);border-left:3px solid #3f4a3a}
-.pair-text p{margin:0 0 1rem;text-align:justify}
-.pair-text p:last-child{margin-bottom:0}
-.pair-figs figure.fig{margin:0 0 .8rem}
-.pair-figs figure.fig:last-child{margin-bottom:0}
-/* 狭い画面：図版を画面上部に固定し、説明文を読む間ずっと見えるように */
-.pair-figs{position:sticky;top:54px;z-index:5;background:#fff;
-  max-height:48vh;overflow:auto;-webkit-overflow-scrolling:touch;
-  padding:.35rem 0 .55rem;border-bottom:1px solid var(--line2)}
-.pair-figs .fig-btn img{max-height:42vh}
-.pair-figs figcaption .cap-hint{display:none}
-@media(min-width:740px){
-  /* 広い画面：図版を左、説明文を右に並べて対置（図版は追従） */
-  .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
-  .pair-figs{position:sticky;top:64px;max-height:none;overflow:visible;
-    background:transparent;border-bottom:none;padding:0}
-  .pair-figs .fig-btn img{max-height:80vh}
-  .pair-figs figcaption .cap-hint{display:block}
+/* ===== PC-first report layout (overrides) ===== */
+body{font-size:16px;line-height:1.85}
+.layout{display:block}
+.toc{display:none}
+@media(min-width:1180px){
+ .layout{display:grid;grid-template-columns:250px minmax(0,1fr)}
+ .toc{display:block;border-right:1px solid var(--line);background:var(--paper2)}
+ .tocin{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow:auto;padding:22px 16px 24px 22px}
+ .bar .nav{display:none}
+ .wrap{max-width:1240px;padding:0 clamp(28px,3vw,48px)}
 }
-
-/* ---- Drawer (off-canvas TOC) ---- */
-.scrim{position:fixed;inset:0;z-index:50;background:rgba(28,20,12,.5);opacity:0;visibility:hidden;
-  transition:opacity .25s}
-.scrim.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;right:0;z-index:60;height:100%;width:min(85vw,340px);
-  background:var(--paper2);box-shadow:-8px 0 30px rgba(40,28,15,.25);
-  transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.7,.2,1);
-  display:flex;flex-direction:column;border-left:3px solid var(--clay)}
-.drawer.open{transform:translateX(0)}
-.drawer .dh{display:flex;align-items:center;justify-content:space-between;
-  padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
-.drawer .dh b{font-family:"Shippori Mincho B1",serif;font-weight:700;letter-spacing:.2em;font-size:1rem;color:var(--clay2)}
-.drawer .x{border:none;background:none;font-size:1.5rem;line-height:1;color:var(--ink2);cursor:pointer;padding:.2rem .4rem}
-.drawer nav{overflow-y:auto;padding:.5rem .5rem 2rem}
-.drawer ol{list-style:none;margin:0;padding:0}
-.drawer ol li a{display:flex;align-items:baseline;gap:.7rem;padding:.7rem .8rem;border-radius:9px;color:var(--ink)}
-.drawer ol li a:active{background:var(--paper)}
-
-/* ---- Back to top ---- */
-.totop{position:fixed;right:1rem;bottom:1rem;z-index:35;width:46px;height:46px;border-radius:50%;
-  border:1px solid var(--line);background:var(--card);color:var(--clay2);font-size:1.2rem;
-  box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s}
-.totop.show{opacity:1;visibility:visible}
-
-/* ---- Lightbox ---- */
-.lb{position:fixed;inset:0;z-index:80;background:rgba(18,13,8,.94);display:none;
-  flex-direction:column;touch-action:none}
-.lb.open{display:flex}
-.lb-top{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;color:#eadfce;
-  font-family:"Zen Kaku Gothic New",sans-serif;font-size:.8rem;gap:1rem}
-.lb-top .lb-cap{flex:1;line-height:1.4}
-.lb-top button{border:1px solid rgba(234,223,206,.4);background:transparent;color:#eadfce;
-  border-radius:8px;padding:.35rem .7rem;cursor:pointer;font-size:.8rem}
-.lb-stage{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.lb-stage img{max-width:100%;max-height:100%;touch-action:none;cursor:grab;
-  transform-origin:center center;transition:transform .05s linear;user-select:none;-webkit-user-drag:none}
-.lb-foot{text-align:center;color:#b9a98f;font-family:"Zen Kaku Gothic New",sans-serif;
-  font-size:.7rem;padding:.5rem 1rem .9rem;letter-spacing:.06em}
-
-/* ---- Footer ---- */
-footer{position:relative;z-index:1;border-top:3px double var(--clay);background:var(--paper2);
-  padding:2.2rem 1.3rem 3rem;text-align:center}
-footer .ft{max-width:var(--maxw);margin:0 auto;font-family:"Zen Kaku Gothic New",sans-serif;
-  font-size:.76rem;color:var(--ink2);line-height:1.9;letter-spacing:.03em}
-footer .ft b{font-family:"Shippori Mincho B1",serif;color:var(--clay2);font-size:.95rem;letter-spacing:.16em;display:block;margin-bottom:.5rem}
-
-@media(min-width:680px){
-  body{font-size:16.5px}
-  .fig-btn img{max-width:560px}
-  figure.fig-table .fig-btn img{width:1400px;max-width:none;min-width:0}
-  figure.fig-table{margin:1.4rem 0 1.8rem}
-  figure.fig-table .table-scroll,figure.fig-table figcaption{padding-left:0;padding-right:0}
+.toct{font:700 12px/1 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);letter-spacing:.2em;margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;font:500 14px/1.45 "Zen Kaku Gothic New",sans-serif}
+.toc li{margin:0}
+.toc a{display:block;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
+.toc a small{display:block;color:var(--ink2);font-size:11.5px;letter-spacing:.08em}
+.toc a:hover{background:#fff}
+.toc a.on{background:#fff;border-left-color:var(--clay);color:var(--clay);font-weight:700}
+.toc ol ol{margin:2px 0 6px 10px;font-size:13px}
+.toc ol ol a{padding:3px 8px}
+.tocnote{font:500 11.5px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink2);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:.04em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+h2 .chno{display:inline-block;font:700 .55em/1 "Zen Kaku Gothic New",sans-serif;color:var(--clay);letter-spacing:.12em;margin-right:14px;vertical-align:.25em}
+h3{font-size:20px}
+.band{padding-block:clamp(32px,4vw,56px)}
+.lead{font-size:16px;max-width:52em}
+.prose p{max-width:48em}
+.prose.full p,#data .lead,#list .lead{max-width:none}
+.hero .wrap{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto;gap:clamp(24px,3vw,44px);padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(36px,4.5vw,52px)}
+.hook{font-size:clamp(18px,2vw,22px);margin:12px 0 10px}
+.hero .lead{font-size:15.5px;line-height:1.9}
+.mapbox{grid-row:auto;padding:10px}
+.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:0}
+.gal figure,.gal figure.wide{flex:none}
+.gal figure.wide{grid-column:1/-1}
+.gal img{height:190px}
+.gal figure.dr img{height:auto;max-height:460px;background:#fff}
+.tomb-h h3{font-size:clamp(24px,2.6vw,30px)}
+.lt.sortable th{cursor:pointer;user-select:none;white-space:nowrap}
+.lt.sortable th::after{content:" ↕";color:#bbb;font-size:11px}
+.lt.sortable th[aria-sort=ascending]::after{content:" ▲";color:var(--clay)}
+.lt.sortable th[aria-sort=descending]::after{content:" ▼";color:var(--clay)}
+.lt.sortable{min-width:1000px;font-size:13.5px}
+.lt.sortable th,.lt.sortable td{padding:7px 7px;line-height:1.4}
+.lt.sortable td:nth-child(3),.lt.sortable td:nth-child(6),.lt.sortable td:nth-child(11),.lt.sortable td:nth-child(12),.lt.sortable th:nth-child(3),.lt.sortable th:nth-child(6),.lt.sortable th:nth-child(11),.lt.sortable th:nth-child(12){text-align:left}
+@media(min-width:1180px){.bar .wrap{max-width:none;padding:0 24px}}
+.abs{width:100%;border-collapse:collapse;margin-top:20px;font:500 13.5px/1.6 "Zen Kaku Gothic New",sans-serif;background:#fff;border-top:2px solid var(--ink)}
+.abs th,.abs td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.abs th{width:7.5em;color:var(--ink2);font-weight:500;background:var(--paper2);white-space:nowrap}
+.lt td a{color:var(--clay2);font-weight:700}
+.lt tbody tr:hover{background:var(--paper2)}
+.lt .pd{font-size:12px;color:var(--ink2)}
+@media(max-width:900px){.hero .wrap,.tgrid{grid-template-columns:minmax(0,1fr)}.mapbox{max-width:420px}}
+.lt.sortable td:last-child{white-space:normal;min-width:170px}
+@media(max-width:600px){.gal img{height:150px}}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ body{font-size:10.5pt;line-height:1.7;color:#000}
+ .bar,.toc,.tabs,#yuBtns,.cards,dialog,.term,.pick,#copyCite,.tocnote{display:none!important}
+ .layout{display:block}
+ .band,.band.alt{background:#fff!important;padding-block:8mm}
+ .wrap{max-width:none;padding:0}
+ h2{break-after:avoid;font-size:16pt}
+ h3,h4{break-after:avoid}
+ figure,table,.chart,.chrono,.look,.tomb-h{break-inside:avoid}
+ .tomb{break-inside:auto;padding-block:6mm}
+ .tomb+.tomb{break-before:page}
+ .place{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.pimgs{order:0}.pimgs img{max-height:60mm;object-fit:contain}
+ .gal img{height:42mm}.gal figure.dr img{max-height:95mm}
+ #list,#data,#credits{break-before:page}
+ .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .chart{height:80mm;border:1px solid #999}
+ .lt.sortable{min-width:0;font-size:8pt}
+ .lt.sortable th::after{content:""}
+ a{color:#000;text-decoration:none}
+ details.rep{border:0}details.rep summary{display:none}details.rep .in{display:block;padding:0}
+ .hero .wrap{grid-template-columns:minmax(0,1fr) 62mm}
+ #mapBox{display:none!important}#aerBox{display:block!important}
 }
-/* maps, plates, charts, aerials, topo may show wider */
-.fig-btn[data-src*="p03"] img,.fig-btn[data-src*="p05_f1"] img,
-.fig-btn[data-src*="p18_f1"] img,.fig-btn[data-src*="p22_f1"] img,
-.fig-btn[data-src*="p23"] img,.fig-btn[data-src*="p10_f1"] img,
-.fig-btn[data-src*="p29"] img,.fig-btn[data-src*="p31_f1"] img,
-.fig-btn[data-src^="images/p34_f1"] img,.fig-btn[data-src*="p35"] img,
-.fig-btn[data-src*="p36"] img,.fig-btn[data-src*="p37"] img,
-.fig-btn[data-src*="p38"] img,.fig-btn[data-src*="p39"] img,
-.fig-btn[data-src*="p40"] img,.fig-btn[data-src*="p41"] img{max-width:100%}
 </style>
 </head>
 <body>
+<header class="bar"><div class="wrap">
+<div class="brand">倉瀬戸古墳群<small>油山古墳群 現状調査報告</small></div>
+<nav class="nav" aria-label="ページ内の移動">
+<a href="#place">立地</a><a href="#history">あゆみ</a><a href="#read">用語と計測</a><a href="#tombs">現存古墳</a><a href="#lost">1〜9号墳</a><a href="#list">一覧</a><a href="#chrono">編年</a><a href="#data">データ</a><a href="#era">時代</a><a href="#credits">出典</a>
+</nav></div></header>
 
-<div class="bar">
-  <div class="brand">倉瀬戸古墳群<small>現状調査報告書</small></div>
-  <div class="spacer"></div>
-  <button class="toc-toggle" id="tocOpen">目次</button>
+<div class="layout">
+<aside class="toc" aria-label="目次"><div class="tocin"><p class="toct">目次</p><ol id="tocList"></ol><p class="tocnote">印刷時はA4の報告書体裁で出力される（ブラウザの印刷機能を使用）。</p></div></aside>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<div>
+<p class="kicker">油山古墳群 現状調査報告 デジタル版｜2026年11月改訂</p>
+<h1>倉瀬戸古墳群</h1>
+<p class="hook">発掘調査によって記録された古墳と、<br>現地に現存する古墳。</p>
+<p class="lead">福岡市城南区片江、油山から北へ延びる丘陵上に分布する後期群集墳で、A支群16基・B支群2基の計18基からなる。1〜9号墳は1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室・賀川光夫）が発掘調査し、1973年に報告書が刊行された。墳丘・石室とも現存しない。10・11号墳は福岡大学人文学部考古学研究室が学術調査として発掘し、2000年に報告書が刊行されている（墳丘・石室は現存）。13号墳は1981年の砂防ダム建設により未調査のまま消滅した。現在、10〜12・14〜16号墳とB支群2基の計8基が現存する。</p>
+<div class="stats ui">
+<div><b>18<small style="font-size:.5em">基</small></b><span>A支群16・B支群2</span></div>
+<div><b class="l">11<small style="font-size:.5em">基</small></b><span>発掘調査済み</span></div>
+<div><b class="v">8<small style="font-size:.5em">基</small></b><span>現存</span></div>
+<div><b>30–120<small style="font-size:.5em">m</small></b><span>標高</span></div>
+</div>
+<table class="abs" aria-label="報告書抄録">
+<tr><th>所在地</th><td>福岡県福岡市城南区片江</td></tr>
+<tr><th>種別・時代</th><td>古墳（後期群集墳）・古墳時代後期（6世紀中頃〜7世紀後半）</td></tr>
+<tr><th>構成</th><td>A支群16基・B支群2基の計18基。全墳円墳</td></tr>
+<tr><th>埋葬施設</th><td>両袖式横穴式石室（単室14基〔推定1基を含む〕・複室3基〔3・4・9号墳〕・不明1基〔13号墳〕）</td></tr>
+<tr><th>調査歴</th><td>1971年 1〜9号墳発掘調査（倉瀬戸古墳群調査団／1973年報告）／1983・84年 現状調査（福岡大学歴史研究部『七隈』20・21号）／2000年 10・11号墳発掘調査報告（福岡大学人文学部考古学研究室）／2026年 現状調査・本報告</td></tr>
+<tr><th>現状</th><td>現存8基（10〜12・14〜16号墳、B支群1・2号墳）。1〜9号墳は宅地化により、13号墳は砂防ダム建設により消滅</td></tr>
+</table>
+<p class="cap" style="margin-top:10px">図中の古墳を選択すると、各古墳の記載へ移動する。</p>
+</div>
+<div class="mapbox">
+<div class="tabs" role="group" aria-label="図の切り替え" style="margin:0 0 10px"><button type="button" id="vAer" aria-pressed="true">空中写真（1945〜50年）</button><button type="button" id="vMap" aria-pressed="false">分布模式図</button></div>
+<div id="aerBox">
+<div class="aer"><img src="images/aerial_1948.jpg" alt="1945〜1950年撮影の倉瀬戸古墳群周辺の空中写真。十字の位置が8号墳" width="422" height="677"><svg id="aerSvg" viewBox="0 0 422 677" role="img" aria-label="空中写真上の古墳の推定位置"></svg></div>
+<p class="cap">1945〜1950年に撮影された空中写真。1971年の宅地造成以前の丘陵の姿をとどめる。古墳の位置は概略。古墳を選択すると記載へ移動する。出典：国土地理院ウェブサイト（地理院地図・空中写真）</p>
+</div>
+<div id="mapBox" hidden>
+<svg class="map" id="map" viewBox="160 110 170 380" role="img" aria-label="倉瀬戸古墳群の分布図。赤は発掘調査後に現存しない古墳、灰は未調査で破壊された古墳、橙は現存する古墳。"></svg>
+<div class="legend"><span><i style="background:var(--lost)"></i>発掘調査後、現存しない</span><span><i style="background:#6b6b6b"></i>未調査のまま破壊</span><span><i style="background:var(--live)"></i>現存</span><span>→ 石室の開口方向</span></div>
+<p class="cap">報告書の分布図にもとづく模式図。位置は概略で、縮尺・地形は正確ではない。</p>
+</div>
 </div>
 
-<header class="hero">
-  <div class="hero-inner">
-    <p class="kicker">福岡市・油山山麓の群集墳</p>
-    <h1>倉瀬戸古墳群</h1>
-    <p class="sub">現状調査報告書</p>
-    <p class="byline">2023年　油山古墳研究室</p>
-    <p class="meta">全 18 基（1～16 号墳・B 支群 2 基）／横穴式石室を主体とする群集墳</p>
-    <figure class="cover-fig fig">
-      <button class="fig-btn" data-src="images/cover.jpg" data-cap="油山古墳群周辺 航空写真（倉瀬戸古墳群ほか）" aria-label="油山古墳群周辺 航空写真を拡大">
-        <img src="images/cover.jpg" alt="油山古墳群周辺 航空写真">
-      </button>
-      <figcaption><span class="cap-mark">図</span>油山古墳群周辺 航空写真（倉瀬戸古墳群ほか）<span class="cap-hint">拡大表示</span></figcaption>
-    </figure>
-  </div>
-</header>
+</div></section>
 
-<div class="preface">
-  <p>本ページは、油山古墳研究室『倉瀬戸古墳群 現状調査報告書（改訂版）』（2023年）のデジタル版です。本文・数値・図版はすべて原報告書のとおりで、内容に改変は加えていません。</p>
-  <p>各古墳の記述、ならびに地形図・石室実測図等の作図は、原報告書の註記のとおり 福岡大学歴史研究部考古学班発行「七隈 20 号」（1983）・「七隈 21 号」（1984）、および 1971 年倉瀬戸古墳群調査団「倉瀬戸古墳群発掘調査報告書」から転用されたものです。なお、各図版は拡大して細部まで確認できます。</p>
+<section class="band alt" id="place"><div class="wrap">
+<h2><span class="chno">第1章</span>立地と環境</h2>
+<figure style="margin-top:20px"><img class="fig" src="images/birdseye.jpg" alt="油山山麓の古墳群と倉瀬戸古墳群A支群・B支群の位置を示す鳥瞰画像" width="1415" height="937" loading="lazy" data-cap="油山山麓における倉瀬戸古墳群の位置（画像：Google Earth）"><figcaption class="cap">油山山麓における倉瀬戸古墳群の位置。倉瀬戸古墳群A支群・B支群と、西側の早苗田古墳群・鳥越古墳群の各支群を示す。赤は現存しない古墳、橙は現存する古墳、矢印は石室の開口方向（画像：Google Earth）。</figcaption></figure>
+<div class="place">
+<div class="prose">
+<p>油山（標高592m）の山麓は、いくつもの舌状台地を派生させる。小笹・平尾周辺の台地は鴻ノ巣山を中心に発達し、福岡平野と早良平野を二分して博多湾に至る。倉瀬戸古墳群は油山から北へ突き出した丘陵の先端近くにあり、西の大谷古墳群、東の早苗田・鳥越古墳群とともに油山山麓の一大群集墳を形成している。</p>
+<p>古墳はA支群16基（標高約30〜90m、すべて円墳）と、上部の標高約110〜120mで新たに確認されたB支群2基の計18基。A支群は立地から、1・2号墳、3・4・9号墳、5・6・7号墳、8号墳、10〜16号墳の5つのグループに分けられる。</p>
+<p>1・2号墳は丘陵尾根上（約65〜85m）に位置する両袖単室で、1号墳はS56.5°Eに開口する。3・4・9号墳は同丘陵の下部（約32〜34m）に位置する両袖複室で、4号墳はS9°E、9号墳はN40°Wに開口する。5〜7号墳は東側の谷間（約38〜44m）に位置し、5号墳はN75°W、7号墳はN76°Wに開口する。8号墳は谷を挟んだ尾根上（66m）の両袖単室で、N15°Wに開口する。1〜9号墳は1971年に倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査し、1973年に報告書が刊行された。跡地は現在、住宅地となっている。</p>
+<p>10〜16号墳は東側の丘陵斜面（約65〜84m）に位置する両袖単室で、10〜12・14・16号墳は東〜南東（S40°E〜S78°E）に、15号墳はS26°Wに開口する。1981年の砂防ダム建設により13号墳は未調査のまま消滅し、15号墳は墳丘を削平された。B支群は8号墳の東の丘陵上にあり、尾根上の1号墳（南）と急斜面の2号墳（S20°E）がいずれもほぼ南に開口する。</p>
 </div>
+<div class="pimgs">
+<figure><img class="fig" src="images/cover.jpg" alt="油山北麓の古墳群を上空から見た写真" width="785" height="379" data-cap="油山北麓の古墳群（画像：Google Earth）"><figcaption class="cap">油山北麓に連なる古墳群（画像：Google Earth）</figcaption></figure>
+<figure><img class="fig" src="images/area.jpg" alt="倉瀬戸古墳群周辺の古墳群分布図" width="890" height="665" loading="lazy" data-cap="倉瀬戸古墳群周辺分布図（画像：Google Earth）"><figcaption class="cap">倉瀬戸古墳群周辺分布図（画像：Google Earth）</figcaption></figure>
+<figure><img class="fig" src="images/dist.jpg" alt="倉瀬戸古墳群A支群・B支群の分布図" width="607" height="557" loading="lazy" data-cap="倉瀬戸古墳群分布図（赤：現存しない、橙：現存）"><figcaption class="cap">倉瀬戸古墳群分布図（赤：現存しない、橙：現存）</figcaption></figure>
+</div>
+</div>
+<details class="rep"><summary>報告書の本文を読む</summary><div class="in" id="envText"></div></details>
+</div></section>
 
-<nav class="toc-inline" aria-label="目次">
-  <div class="tc">
-    <h2>目　次</h2>
-    <ol class="toc"><li><a href="#env" class="toc-link"><span class="toc-no">01</span><span class="toc-t">立地と環境</span></a></li><li><a href="#t10" class="toc-link"><span class="toc-no">02</span><span class="toc-t">10 号墳</span></a></li><li><a href="#t11" class="toc-link"><span class="toc-no">03</span><span class="toc-t">11 号墳</span></a></li><li><a href="#t12" class="toc-link"><span class="toc-no">04</span><span class="toc-t">12 号墳</span></a></li><li><a href="#t13" class="toc-link"><span class="toc-no">05</span><span class="toc-t">13 号墳</span></a></li><li><a href="#t14" class="toc-link"><span class="toc-no">06</span><span class="toc-t">14 号墳</span></a></li><li><a href="#t15" class="toc-link"><span class="toc-no">07</span><span class="toc-t">15 号墳</span></a></li><li><a href="#t16" class="toc-link"><span class="toc-no">08</span><span class="toc-t">16 号墳</span></a></li><li><a href="#B" class="toc-link"><span class="toc-no">09</span><span class="toc-t">B 支群（仮称）</span></a></li><li><a href="#plates" class="toc-link"><span class="toc-no">10</span><span class="toc-t">地形図と石室</span></a></li></ol>
-  </div>
-</nav>
+<section class="band" id="history"><div class="wrap two">
+<div>
+<h2><span class="chno">第2章</span>調査の経過</h2>
+<p class="lead" style="margin-top:14px">開発に伴う緊急調査、大学による学術調査、そして残存古墳の現状調査。半世紀にわたる記録を整理し、現況を再確認したのが本報告である。</p>
+</div>
+<ol class="tl" id="tl"></ol>
+</div></section>
 
-<main>
-<section id="env" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">01</span>
-    <h2>立地と環境</h2>
-  </header>
-  <div class="sec-body">
-<figure class="fig">
-  <button class="fig-btn" data-src="images/env_area.jpg" data-cap="倉瀬戸古墳群周辺分布図" aria-label="倉瀬戸古墳群周辺分布図を拡大"><img loading="lazy" src="images/env_area.jpg" alt="倉瀬戸古墳群周辺分布図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群周辺分布図<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-<figure class="fig">
-  <button class="fig-btn" data-src="images/env_dist.png" data-cap="倉瀬戸古墳群分布図" aria-label="倉瀬戸古墳群分布図を拡大"><img loading="lazy" src="images/env_dist.png" alt="倉瀬戸古墳群分布図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群分布図<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-<p>福岡市の西南部にそびえる背振山系の一支脈である油山（標高 592m）の山麓は、いくつもの舌状台地を派生させる。特に小笹、平尾周辺の台地は鴻ノ巣山を中心として発達しており、福岡平野と早良平野を二分し博多湾にいたっている。油山より北へ突き出した一丘陵の先端部近くに本古墳群が位置し、西に大谷古墳群、東に早苗田古墳群、鳥越古墳群が分布し、油山山麓の一大群集墳を形成している。</p>
-<p>本古墳群は一昨年 7 月に標高約 110～120m で、新たに 2 基（仮称倉瀬戸 B 群）を確認し、従来の倉瀬戸古墳群とあわせて 18 基で構成している。</p>
-<p>倉瀬戸古墳群（1～16 号）はすべて円墳であり、標高約 30～90m に 16 基が分布し、その立地状態から 1、2 号墳、3、4、9 号墳、5、6、7 号墳、8 号墳、10～16 号墳の 5 つのグループに分けることができると思われる。</p>
-<p>1～9 号墳はほぼ北に延びる 2 つの丘陵とその間につくられる平坦な谷間にかけての部分に位置し、標高約 30～85m に存在していたが、1971 年に倉瀬戸古墳群調査団によって発掘調査をうけ現存しない。1、2 号墳は北に延びる丘陵の屋根上に位置し、標高約 65～90m に存在し、主軸を等高線に平行させ、南西に開口する両袖単室の横穴式石室を埋葬施設にもつ。3、4、9 号墳は 1、2 号墳が存在する丘陵の標高約 30～35m に分布し、3、9 号墳は、西に開口する両袖複室であり、4 号墳は南に開口する両袖単室で、ともに横穴式石室を埋葬施設にもつ。5、6、7 号墳は 3、4、9 号墳が存在する丘陵の東側の谷間の小起伏部、標高約 38～45m に分布し、南東に開口する両袖複室の横穴式石室を埋葬施設にもつ。8 号墳は 1、2 号墳が存在する丘陵の東側の谷を挟んだ丘陵の屋根稜線上、標高 65m に位置し、南に開口する両袖単室の横穴式石室を埋葬施設にもつ。</p>
-<p>10～16 号墳は 8 号墳が存在する丘陵の両側の谷を挟んだ丘陵の東側斜面に位置し、標高 65～85m に存在する。11～13 号墳は谷に向かって東に開口し、10 号墳、14～16 号墳は同じく谷に向かって南東に開口する。10～16 号墳はすべて両袖単室の横穴式石室を埋葬施設にもつ。10～15 号墳の石室の残存状態は良好であったが、1981 年に 10～16 号墳の存在する丘陵の東側の谷に砂防ダムが建設されたことによって、13 号墳は発掘調査をうけないまま破壊され、また、15 墳は墳丘を削られている。B 群（仮称）は 8 号墳の存在する丘陵の東側の谷を挟んだ丘陵上に位置し、標高約 110～120m に存在する円墳である。1 号墳は尾根稜線上に位置し、2 号墳は尾根稜線に近い南側のかなり急な斜面に位置し、ともにほぼ南に開口する両袖単室の横穴式石室埋葬施設にもつ。</p>
-<p>（倉瀬戸古墳群 1～9 号墳）は宅地造成のため、発掘調査され、すでに消滅している。</p>
-<p class="note">＊報告内容は 1971 年倉瀬戸古墳群調査団発行の「倉瀬戸古墳群発掘調査報告書」参照</p>
-<figure class="fig">
-  <button class="fig-btn" data-src="images/env_upper_topo.png" data-cap="倉瀬戸古墳群上部地形図" aria-label="倉瀬戸古墳群上部地形図を拡大"><img loading="lazy" src="images/env_upper_topo.png" alt="倉瀬戸古墳群上部地形図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群上部地形図<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-  </div>
-</section>
-<section id="t10" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">02</span>
-    <h2>10 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本墳は油山より北に延びる丘陵のゆるやかな東側の針面上に立地し、標高 65～68m の間に存在する。本墳は現存する倉瀬戸古墳群中最下部に位置し、同一丘陵上の斜面に立地する 11 号墳より北へ約 14m の距離にあり、標高差 3m を測る。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>墳丘盛土は本古墳群中において、比較的残存状態が良好であるが、墳頂部付近は流出し、天井石の一部が露出している。また、北東付近の盛土も流出しており、墳裾はあまり明確ではないが、墳丘規模は現状において、主体部主軸方向に 9m、主軸と直交する方向に 8m を測り、円墳であることが確認できる。墳頂高は 68.075m である。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/T10_chamber.png" data-cap="倉瀬戸古墳群 10 号墳石室実測図" aria-label="倉瀬戸古墳群 10 号墳石室実測図を拡大"><img loading="lazy" src="images/T10_chamber.png" alt="倉瀬戸古墳群 10 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 10 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、開口主軸方向を S-40°-E にとる両袖単室の横穴式石室である。石室の残存状態は良好であるが、土砂の流入のため、床面や腰石の大きさについては不明瞭である。現状において、奥壁幅 169cm で、腰石は 2 枚で 150cm×95cm 程の三角形の石材とその後ろにはいり込むように、左側壁側に小さめの石材を使用している。その上に 60cm×40cm の石材を使用し、右側壁側の腰石と高さを合わせている。2 段目からは 60cm×30cm 程度の石材を 4 段に積み上げている。</p><p>右側壁は幅 235cm で腰石には、98cm×56cm の石材と 122cm×40cm の石材とを 2 枚使用している。2 段目から腰石よりもやや小さめの石材を 4 段に積み上げている。また、2 段目と 3 段目には奥壁にかかる力石の使用が認められる。</p><p>左側壁は幅 232cm で、98cm×74cm の石材と 82cm×79cm の石材を腰石として使用しており、腰石の上に 70cm×20cm 程度の石材を横位に 2 段、その奥壁側に 70cm×50cm 程度の石材を横位に 2 段積み上げている。右側壁に比べ栗石が多く用いられている。</p><p>前壁は 150cm×50cm の楣石の上に 20cm×10cm 程度の石材を一段積み上げている。前壁は持ち送りが見られないが、その他の周壁においては、全体的に持ち送りが認められる。奥壁の持ち送りは、特に顕著にみられ、玄室はやや不整形なドーム状を呈している。袖石は 50cm×70cm の石材を使用している。天井石は 1 枚である。</p><p>羨道は土砂の流入が激しいため、床面や腰石の詳細は不明である。現状において、羨道長は倉瀬戸古墳群の中で最も長く 260cm を測る。羨道右側壁は 60cm×30cm 程度の石材を 2 段から 3 段積んでいるのが確認できる。羨道左側壁は 40cm×15cm 程度の石材を 3～4 段に積み上げている。ここでも右側壁に比べ栗石の使用が多く見られる。石材は油山で多くみられる花崗岩を使用している。</p></div></div></div>
-  </div>
-</section>
-<section id="t11" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">03</span>
-    <h2>11 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本墳は北に延びる丘陵の標高約 67～70.5m 間のゆるやかな東側斜面に位置し、同一の丘陵上の斜面に立地する 10 号墳より南に約 14m、標高差 25m、12 号墳より北に約 9.5m、標高差 1.5m の距離を測る。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>墳丘盛土は油山の古墳中において、比較的残存状態が良く、ほぼ原形を保っていると思われるが、北側と東側の墳裾あたりで若干土砂の流出が見られる。現状から見て墳丘径は、主体部主軸方向に 9m、主軸と直交する方向に 8.5m を測る円墳である。尚、墳頂高は 70.579m である。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/T11_chamber.png" data-cap="倉瀬戸古墳群 11 号墳石室実測図" aria-label="倉瀬戸古墳群 11 号墳石室実測図を拡大"><img loading="lazy" src="images/T11_chamber.png" alt="倉瀬戸古墳群 11 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 11 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、開口主軸方向を S-40°-E にとり、東の谷に向かって開口する両袖単室の横穴式石室である。石室の残存状態は比較的良好であるが、土砂流入のために腰石、床面が不明瞭である。現状において、奥壁幅約 175cm、右側壁幅約 170cm、左側壁幅約 160cm、前壁幅約 100cm を測る。</p><p>奥壁は 4 段で、腰石は 2 枚で右側壁側は 110cm×70cm の大ぶりの石材を横位にし、左側壁側は 60cm×80cm 程度の石材を縦位に 1 枚使用し、2 段目は 110cm×30cm 程度の石材を横位に 1 枚使用している。3 段目は 50cm×45cm 程度の石材を 2 枚並べて積み、その上に小ぶりの石材を雑に積んである。また、2 段目と 3 段目に数個の栗石の使用と左側壁へ架構する力石の使用が見られる。</p><p>右側壁は 5 段で、腰石は奥壁側に 90cm×50cm の石材と前壁側に 65cm×50cm の石材の 2 枚設置し、その間に 2 枚の腰石の高さをあわせるように 60cm×30cm の石材を 1 枚使用している。2 段目には 50cm×50cm 程度の石材を 3 枚、3 段目、4 段目の奥壁側には 70cm×40cm 程度の石材を横位に、前壁側には小ぶりの石材を数個使用している。5 段目は小ぶりの石材を使用している。また、2 段目と 3 段目に数個の栗石が使用されている。</p><p>左側壁は 5 段で、腰石は土砂の流入により、現状では 100cm×55cm 程度の石材が一枚確認できる。2 段目、3 段目には 50cm×40cm 程度の石材を 3 枚ずつ使用し、その上には 110cm×50cm 程度の大ぶりの石材を横位に 1 枚使用し、5 段目には小ぶりの石材を数個使用している。右側壁と同様に 2 段目と 3 段目に数個の栗石の使用が見られる。</p><p>前壁は 2 段で、楣石は 100cm×60m の大ぶりの石材を横位に使用し、その上に 60cm×20cm の石材を横位に使用している。天井石は 1 枚使用している。持ち送りは周壁すべてに見られ、特に奥壁の 2 段目より顕著にあらわれ、玄室はドーム状を呈している。右袖石は 40cm×40cm の石材を 2 段積み、左袖石は 50cm×35cm 程度の石材が、羨道部に突き出て設置してある。</p><p>羨道部は土砂の流入により詳細は不明であるが、道長は約 130cm で、左右とも 2 段目には、100cm 程度の石材を横位に一枚使用している。本墳の石材は、花崗岩である。</p></div></div></div>
-  </div>
-</section>
-<section id="t12" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">04</span>
-    <h2>12 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本墳は北に延びる丘陵の標高 70.0～72.5m 間のゆるやかな東側斜面上に位置し、11 号墳より南に 9.5m、14 号墳より砂防ダムを隔てて、北に 25m の距離にある。尚、11 号墳との標高差は、1.5m、14 号墳とは 7m を測る。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>墳丘盛土は油山に点在する各古墳中において比較的残りが良いと言えるが、墳頂部は谷に向かって、かなり激しい流出が見られ、天井石の一部が露出している。墳頂高は 70.5m を測る。現状の墳丘径は、主体部主軸方向 8m、主軸と直交する方向に 7m を測る円墳である。尚、平板実測中、谷側墳裾から須恵器の坏身と蓋の破片を数個表採した。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/T12_chamber.png" data-cap="倉瀬戸古墳群 12 号墳石室実測図" aria-label="倉瀬戸古墳群 12 号墳石室実測図を拡大"><img loading="lazy" src="images/T12_chamber.png" alt="倉瀬戸古墳群 12 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 12 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、開口主軸方向を S-40°-E にとり、東の谷に向かって開口する両袖単室の横穴式石室である。石室の残存状態は右側壁と前壁接合上に石抜き、あるいは自然崩壊によると思われる 20cm 四方の穴があき、また、土砂が石室内に流入して、腰石、床面が不明瞭であるが比較的良好である。現状において、奥壁幅 194cm、右側壁幅 160cm、左側壁幅 180cm を測る。</p><p>奥壁は 5 段で、右側壁側に 120cm×80cm、左側壁側に 70cm×70cm の腰石を 2 枚設置し、2 段目に 70cm×50cm 程度の石材を 3 枚使用している。3 段目、4 段目には 40cm×30cm の石材を数個使用し、その上には、小ぶりの石材を雑に積んでいる。また、2 段目と 3 段目に数個の栗石の使用が見られる。</p><p>右側壁は 6 段で、腰石に 80cm×40cm 程度の石材を横位に 2 枚設置し、それより上段は 50cm×30cm 程度の石材を 3 枚、斜めに目路が通るように丁寧に積み上げている。2 段目と 3 段目には栗石の使用が見られ、また 2 段目には力石が認められる。</p><p>左側壁は 5 段で、腰石に 80cm×40cm 程度の石材を 1 枚、50cm×30cm 程度の石材を 2 枚横位に設置している。2 段目は 40cm×30cm 程度の石材を数個使用し、雑に積んでいる。3 段目、4 段目には、60cm×30cm 程度の石材を横位に 3 枚並べて積み上げている。5 段目には 60cm×30cm 程度の石材を 2 枚使用している。全体的に見て左側壁より右側壁の方が、形の整った大ぶりの石材を使用し、丁寧に積み上げている。また、周壁全体の持ち送りが顕著にほどこしており、周壁上部においてせり出しがみられる。</p><p>前壁は 5 段で、楣石は 100cm×40cm の大ぶりの石材を横位に使用し、それより上段は、40cm×20cm 程度の石材を使用している。右袖石は 50cm×30cm 程度の石材を、左袖石は 60cm×40cm 程度の石材を横位に設置している。</p><p>羨道は土砂の流入により詳細は不明であるが、現状では羨道長は約 50cm を測る。羨道左側壁は 40cm×20cm 程度の石材を 2～3 段、横位に積み上げているのが確認できる。また、栗石の使用も多く見られる。羨道右側壁は左側壁と比較すると大ぶりの石材を使用しており、横位に 2～3 段積み上げている。本墳の石材は花崗岩である。</p></div></div></div>
-<figure class="fig">
-  <button class="fig-btn" data-src="images/T12_pottery.png" data-cap="倉瀬戸古墳群 12 号墳表採遺物（表採土器実測図）" aria-label="倉瀬戸古墳群 12 号墳表採遺物（表採土器実測図）を拡大"><img loading="lazy" src="images/T12_pottery.png" alt="倉瀬戸古墳群 12 号墳表採遺物（表採土器実測図）"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 12 号墳表採遺物（表採土器実測図）<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-  </div>
-</section>
-<section id="t13" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">05</span>
-    <h2>13 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本古墳は 1981 年砂防ダム建設により、発掘調査されることなく破壊されており、現存しない。</p>
-  </div>
-</section>
-<section id="t14" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">06</span>
-    <h2>14 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本墳は北へ延びる丘陵のゆるやかな東側の斜面に立地し、標高 75.5m～78m の間に位置する。砂防ダムより南へ 5.5m、15 号墳より北へ 6m、16 号墳より東へ 1.5m、12 号墳より砂防ダムを隔てて 25m の距離にあり、標高差は 16 号墳と 6m、12 号墳と 7m を測る。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>墳丘盛土は現存する東油山の各古墳に比べて良好であるが、墳丘頂部付近の盛土は、流出し天井石であろうと思われる石材が露出している。また、玄門付近の盛土も流出しており、墳裾は不明瞭であるが、現状より墳丘規模は、主体部主軸方向に 7m、主軸と直交する方向に 6m を測る円墳であろうと考えられる。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/T14_chamber.png" data-cap="倉瀬戸古墳群 14 号墳石室実測図" aria-label="倉瀬戸古墳群 14 号墳石室実測図を拡大"><img loading="lazy" src="images/T14_chamber.png" alt="倉瀬戸古墳群 14 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 14 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、開口主軸方向を S-78°-E にとる両袖単室の横穴式石室である。石室の残存状態は東油山地区の古墳の中におい比較的良好であるが、土砂の流入のため床面は明確でなく、現状において奥壁幅 184cm、右側壁幅 200cm、左側壁幅 200cm を測る。</p><p>奥壁は 4 段で、腰石は 180cm×100cm の石材と 50cm×30cm の石材の 2 枚を横位に使用している。2 段目以上は、60cm×50cm 程度の石材を 3 段に積み、その両脇に 30cm×20cm 程度の石材を数個積み上げている。</p><p>右側壁の腰石は 140cm×80cm 程度の石材と 70cm×80cm 程度の石材とを 2 枚使用し、腰石と高さをあわせるために 40cm×30cm 程度の石材を使用している。2 段目には 90cm×60cm 程度の石材を 60cm×40cm 程度の石材を横位に積んでいる。3 段目は 70cm×50cm 程度の石材と 60cm×20cm 程度の石材を使用し、さらにその上に 50cm×30cm 程度の石材を積み上げている。右側壁上部は石材が認められない。</p><p>左側壁の腰石は奥壁側に 110cm×75cm 程度の石材、前壁側に 60cm×30cm 程度の石材を設置し、前壁側の腰石の上には、奥壁側の腰石と高さをあわせるように 70cm×35cm 程度の石材を積み上げている。2 段目は 50cm×50cm 程度の石材と 60cm×30cm 程度の石材と 80cm×40cm 程度の石材を使用している。3 段目は 90cm×40cm 程度の石材と 60cm×40cm 程度の石材を使用し、4 段目には 30cm×30cm 程度の石材を数個使用しており、その上に 60cm×40cm 程度の石材を積み上げている。また、2 段目からは、奥壁にかかる力石の使用が認められる。</p><p>前壁は楣石に 100cm×60cm 程度の石材を使用しており、その上に 80cm×40cm 程度の石材を積み上げている。</p><p>羨道は玄室より土砂の流入が激しく詳細は不明であるが、現状では、羨道右側壁長は 200cm で、80cm×50cm 程度の石材と 40cm×30cm 程度の石材を横に並べ、その上に 100cm×30cm 程度の石材と 45cm×25cm 程度の石材を 2 枚横位に積んでいる。羨道左側壁長は 175cm で 80cm×60cm 程度の石材と 40cm×40cm 程度の石材を使用しており、その上に一段目よりやや小さめの石材を数個積み上げている。石材は油山で多く見られる花崗岩である。</p></div></div></div>
-  </div>
-</section>
-<section id="t15" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">07</span>
-    <h2>15 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本墳は北に延びる丘陵の標高 77.5m の東側斜面に立地し、14 号墳より南の方向 6m の距離にある。16 号墳より南東の方向 18m の距離にあり、標高差約 6m を測る。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>墳丘盛土は砂防ダム建設のおりに天井石が見えるほど削りとられ、その後に人工的な盛土をほどこされた為にほとんど原形をとどめていない。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/T15_chamber.png" data-cap="倉瀬戸古墳群 15 号墳石室実測図" aria-label="倉瀬戸古墳群 15 号墳石室実測図を拡大"><img loading="lazy" src="images/T15_chamber.png" alt="倉瀬戸古墳群 15 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 15 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、開口主軸方向を S-26°-W にとり、北へ延びる丘陵の東側の谷に向って開口する両袖単室の横穴式石室である。石室の残存状態は比較的良好であるが、多量の土砂が流入しており、床面、腰石は判然としない。現状において、奥壁幅 162cm 右側壁輻 102cm、左側壁幅 108cm を測り、横長長方形プランを呈し、小石室の形態を示すと思われる。</p><p>奥壁は 6 段で、腰石は 130cm×40cm 程度の石材を横位に設置し、2 段目からは 50cm×20cm 程度の石材を積み上げている。2 段目と 3 段目には、栗石の使用が見られる。また、上部にはせり出しが見られ、特に右側壁側の石材のせり出しが激しい。</p><p>右側壁は 5 段で、腰石は土砂の流入によりわずかにしか表出しておらず、2 段目からは 40cm×40cm 程度の石材を使用している。また、2 段目、3 段目に奥壁に架構される力石の使用が見られる。</p><p>左側壁は 5 段で、腰石は 70cm×60cm 程度の石材を設置しており、それより上段になると、30cm×30cm 程度の石材を積み上げている。2 段目、3 段目には右側壁と同様に、力石の使用が見られる。</p><p>右側壁と左側壁を比べた場合、左側壁の石積みは比較的雑で石材の大きさはふぞろいであり、壁面もそろっていない。</p><p>前壁は 80cm×30cm 程度の石材を横位に用い 1 段である。左袖石は 50cm×40cm 程度の石材であり、右袖石は 20cm×20cm 程度の小ぶりの石材であるが、下部は土に埋もれているために大きさは判然としない。</p><p>羨道部もかなりの土砂の流入により、詳細は不明であるが、現状羨道長は 116cm を測り、羨道右側壁は 50cm×20cm 程度の石材を使用し、その上に 50cm×40cm 程度の石材を積み上げている。道左側壁は 50cm×40cm 程度の石材を使用しており、2 段目からは 20cm×20cm 程度の小ぶりの石材を積み上げている。</p><p>全体的に見て本墳は、倉瀬戸古墳群中では石室の規模、使用している石材の大きさはいずれも著しく小さく、石積みについても比較的雑である。尚、本墳の石材は花崗岩である。</p></div></div></div>
-  </div>
-</section>
-<section id="t16" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">08</span>
-    <h2>16 号墳</h2>
-  </header>
-  <div class="sec-body">
-<p>本墳は北に延びる丘陵の屋根稜線に近い東側斜面に位置し、標高約 82m～84m の間に存在する。本墳は同一丘陵上に位置する 10 号墳～15 号墳がゆるやかな斜面に立地するのに対して、比較的急な斜面に立地し、14 号墳より西に約 15m、標高差 6m、15 号墳より北西に 18m、標高差 6m の距離を測る。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>墳丘盛土は石室の石抜き、あるいは自然崩壊により、著しく流出し、同一丘陵上の古墳と比べて残存状態が悪く、ほとんど原形をとどめていない。しかし、西側に墳丘と思われる盛り上がりが認められる。現状から見て墳丘径は、主体部主軸方向に 6m、主軸と直交する方向に 6m を測る円墳である。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/T16_chamber.png" data-cap="倉瀬戸古墳群 16 号墳石室実測図" aria-label="倉瀬戸古墳群 16 号墳石室実測図を拡大"><img loading="lazy" src="images/T16_chamber.png" alt="倉瀬戸古墳群 16 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 16 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、ほぼ南東に開口する横穴式石室である。石室は石抜き、あるいは自然崩壊の為に天井石及び周壁上部の石材を失っており、また、多量の土砂の流入を受け、床面や腰石は不明瞭である。現状で奥壁幅約 180cm、右側壁幅約 160cm、左側壁幅約 240cm を測る。現状では奥壁は現床面より 3 段残っており、壁高は約 120cm である。</p><p>腰石は 90cm×60cm 程度の石材を 2 枚横位に使用し、2 段目は 40cm×40cm 程度の石材を 3 枚並べている。3 段目には 20cm×20cm 程度の小ぶりの石材を 3 枚並べて積み上げている。また、2 段目と 3 段目に数個の栗石の使用と 2 段目から左側壁へ架構する力石の使用が見られる。</p><p>右側壁は現床面より 3 段残っており、壁高は 80cm である。腰石には 50cm×20cm 程度の石材を 3 枚使用し、2 段目には 40cm×25cm 程度の石材を 3 枚使用している。3 段目には 40cm×30cm 程度の 3 枚並べて積み上げている。2 段目と 3 段目には栗石の使用が見られる。</p><p>左側壁は現床面より 3 段残っており、壁高は 80cm である。腰石は 70cm×40cm の石材を横位に設置しているが、土砂の流入によって若干埋没している。2 段目は 50cm×20cm 程度の石材を 3 枚使用している。3 段目には 40cm×30cm 程度の石材を 2 枚使用している。羨道と袖石は土砂の流入及び、崩壊により不明である。また、石抜き及び、自然崩壊の為に奥壁上部と左側壁においては、せり出しが激しく認められる。本墳の石材はすべて花崗岩である。</p></div></div></div>
-<p class="note">＊倉瀬戸古墳群 10～16 号墳の文面および作図は 1984 年福岡大学歴史研究部考古学班発行「七隈 21 号」より転用した。従って、古墳の分布状況、文面および作図は当時のものである。</p>
-  </div>
-</section>
-<section id="B" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">09</span>
-    <h2>B 支群（仮称）</h2>
-  </header>
-  <div class="sec-body">
-<h3 class="tomb">倉瀬戸古墳群 B 支群 1 号墳（仮称）</h3>
-<p>本墳は北東に延びる丘陵のほぼ尾根稜線上、先端部の標高 117m～119.5m の間に位置し、同一丘陵の斜面上に存在する 2 号墳より北東に 14m の所に存在する。本墳の立地する丘陵の南東側および北西側には谷が走っており、南東側斜面は急であるが、北西側は比較的ゆるやかな斜面となっている。また、本墳の存在する丘陵頂部は、標高 120～130m の間で比較的平坦な地形を保っており、本墳の存在する所より北側に丘陵が派生している。また、本墳の位置から早良平野を望むことができる。</p>
-<div class="pair pair-mound"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/B_topo.png" data-cap="倉瀬戸古墳群 B 支群（仮称）地形図" aria-label="倉瀬戸古墳群 B 支群（仮称）地形図を拡大"><img loading="lazy" src="images/B_topo.png" alt="倉瀬戸古墳群 B 支群（仮称）地形図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 B 支群（仮称）地形図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の墳丘盛山は、自然崩壊及び石抜きによってそのほとんどが流出しており、一見して墳丘と判断するのは困難である。現状では本墳の北東側および南東側にその盛り上がりを確認できる。現状での墳径および墳丘形は、南北に約 5m、東西に約 6m を測る不整形な積円形を呈している。また、本墳の南東側、羨道部付近には数個の石が点在している。</p></div></div></div>
-<div class="pair pair-chamber pair-nofig"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-text"><p>本墳の埋葬施設は、ほぼ南に開口する両袖単室の横穴式石室であると考えられるが、土砂流入や石材の流出、落ち込みなどによってその原形をとどめていない。現状では床面より奥壁 2 段、左側壁 2 段、右側壁 2 段の石積みを、前壁は左の袖石を確認できる。天井は現存せず、道部は土砂によって完全に埋まっている。</p><p>奥壁は現床面より 1 段目に大ぶりの石材を横位に置き、その右側に細長い石材を縦位にならべ、2 段目は中央に細長い石材を横位に 1 枚、その両隣りに小ぶりの石材を 1 枚ずつ並べている。</p><p>左側壁は前壁側が土砂によって埋まっているが、現床面より 1 段目は、奥壁側に大ぶりの石材を横位に置き、その羨道部側にほぼ方形の石材をならべて置いている。2 段目は細長い石材を横位に 3 枚並べて積んでいる。</p><p>右側壁も前壁側が土砂によって埋まっているが、現床面より 1 段目は、奥壁側に細長い石材を横位に置き、2 段目は細長い石材を横位に 2 枚その上に積んでいる。石積みも全体的にみると、不整な石材を雑に積んでおり、2 段目にせり出しがみられる。力石の使用はみられない。石材はすべて花崗岩を使用している。</p><p>プランについては、右側壁が土砂流入によって袖石が確認できず計測不可能であるが、奥壁幅 1.49m×左側壁幅 1.19m の横長長方形プランを呈していると思われる。</p></div></div>
-<p class="part part-chamber"><span>表採遺物</span></p>
-<figure class="fig">
-  <button class="fig-btn" data-src="images/B1_pottery.png" data-cap="倉瀬戸古墳群 B 支群 1 号墳表採遺物（表採土器実測図）" aria-label="倉瀬戸古墳群 B 支群 1 号墳表採遺物（表採土器実測図）を拡大"><img loading="lazy" src="images/B1_pottery.png" alt="倉瀬戸古墳群 B 支群 1 号墳表採遺物（表採土器実測図）"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 B 支群 1 号墳表採遺物（表採土器実測図）<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-<p>また、平板実測中に羨道理土上より須恵器片を表採した。その須恵器はほぼ 6 分の 1 残存し、坏蓋片と思われる。復元は径 18.0cm、器高 1.6cm を測る。全体に扁平な形状を呈し、天井部は平担をなすと思われ体部はやや外反している。口端部は丸みを帯びた断面三角に短く屈曲させる。内外面はナデ調整を行う。色調は青灰色を呈し、胎土は良質、焼成は良好である。</p>
-<h3 class="tomb">倉瀬戸古墳群 B 群 2 号墳（仮称）</h3>
-<p>本墳は北東に延びる丘陵の標高 113.5m～116.0m、尾根稜線に近い南側のかなり急な斜面に存在している。丘陵頂部に存在する 1 号墳より南西約 14m の距離にあり、標高差約 3.5m である。東側に落ち込みがあり、墳丘を一部削っている。</p>
-<div class="pair pair-mound pair-nofig"><div class="pair-label part-mound"><span>墳丘</span></div><div class="pair-text"><p>本墳の墳丘盛土はかなり流出しており原形をとどめていないが、東側落ち込みにかかる部分を除いて、全体に墳丘と思われる盛り上がりがみられ、残存状態は東油山地区中では比較的良い方である。現状では、石室主軸方向で 8m、主軸と直交方向に 7m を測る不整円形を呈し、谷に向かって等高線に直交して開口している。墳丘南側には石材が数個露出している。</p></div></div>
-<div class="pair pair-chamber"><div class="pair-label part-chamber"><span>石室</span></div><div class="pair-grid"><div class="pair-figs"><figure class="fig">
-  <button class="fig-btn" data-src="images/B2_chamber.png" data-cap="倉瀬戸古墳群 B 支群（仮称）2 号墳石室実測図" aria-label="倉瀬戸古墳群 B 支群（仮称）2 号墳石室実測図を拡大"><img loading="lazy" src="images/B2_chamber.png" alt="倉瀬戸古墳群 B 支群（仮称）2 号墳石室実測図"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 B 支群（仮称）2 号墳石室実測図<span class="cap-hint">拡大表示</span></figcaption>
-</figure></div><div class="pair-text"><p>本墳の埋葬施設は、主軸を S-80-E にとり、ほぼ南に開口する両袖単室の横穴式石室である。天井石はすでにない。石室内は土砂流入のため、かなり埋没しており、床面、前壁付近については明確ではない。</p><p>奥壁はかなり埋没しており、現床面より 1 段目に大小 2 個の石材を用いている。2 段目に縦 30cm、横 1m を越えない程度の石材を横位に積み、小ぶりの石材で幅を合わせながら 4 段積みあげ、現在 5 段の石積みを確認することができる。</p><p>右側壁は土砂流入が激しいために、奥壁側の四段の石積みしか確認することができない。100cm×30cm 程度の面を調整した長方形の石材を横位に 3 段積み上げ、隅角もていねいに構築されている。4 段目から奥壁 3 段目にかけて、縦 40cm、横 60cm 程の大きな石材を用いた力石の使用がみられる。</p><p>左側壁においては、右側壁に比べると石材の形や大きさなどが整っておらず、前壁側の 1 段目を除いてはほとんど加工のあとがみられない。奥壁との間に二段目から力石の使用がみられる。右側壁や奥壁のように、石材を横位に積む石積みがあまりみられず、せり出しも激しいために、石積みが非常に雑である。現状では、4 段ほどの石積みを確認することができるが、前壁側では状態が悪く 2 段程しか残っていない。</p><p>前壁は石抜き、土砂流入などによって楣石と左の袖石しか確認できない。楣石は縦 50cm×横 130cm の大きな石材を使用しているが、そのすぐ下まで土砂が流入しており玄門や羨道などの様子は不明である。袖石は土砂から 14cm 程露出している石の上に、高さ 8cm 程の小ぶりの石をのせて、その上に楣石を架構している。石室内には、石室の石材であろうと思われる数個の石材が落ち込んでおり、石室全体の様子を不明確にしている。</p><p>現状での石室の規模は、右側壁幅、前壁幅などは計測不可能であるが、奥壁幅 1.94m、左側壁幅 1.40m を測る横長長方形プランを呈する。石材は全て花崗岩を使用している。</p></div></div></div>
-<p class="note">＊倉瀬戸古墳群 B 支群の文面および作図は 1983 年福岡大学歴史研究部考古学班発行の「七隈 20 号」より転用した。従って、古墳の分布状況、文面および作図は当時のものである。</p>
-  </div>
-</section>
-<section id="plates" class="sec">
-  <header class="sec-head">
-    <span class="sec-no">10</span>
-    <h2>地形図と石室</h2>
-  </header>
-  <div class="sec-body">
-<p>倉瀬戸古墳群の地形図と石室実測図を、群の下部・上部ごとに一括して掲げる。各図版は拡大して細部まで確認できる。</p>
-<h3 class="tomb">倉瀬戸古墳群（下部）</h3>
-<figure class="fig">
-  <button class="fig-btn" data-src="images/plate_lower.png" data-cap="倉瀬戸古墳群 地形図と石室（下部）" aria-label="倉瀬戸古墳群 地形図と石室（下部）を拡大"><img loading="lazy" src="images/plate_lower.png" alt="倉瀬戸古墳群 地形図と石室（下部）"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 地形図と石室（下部）<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-<h3 class="tomb">倉瀬戸古墳群（上部）</h3>
-<figure class="fig">
-  <button class="fig-btn" data-src="images/plate_upper.png" data-cap="倉瀬戸古墳群 地形図と石室（上部）" aria-label="倉瀬戸古墳群 地形図と石室（上部）を拡大"><img loading="lazy" src="images/plate_upper.png" alt="倉瀬戸古墳群 地形図と石室（上部）"></button>
-  <figcaption><span class="cap-mark">図</span>倉瀬戸古墳群 地形図と石室（上部）<span class="cap-hint">拡大表示</span></figcaption>
-</figure>
-  </div>
-</section>
+<section class="band alt" id="read"><div class="wrap">
+<h2><span class="chno">第3章</span>凡例：用語と計測の基準</h2>
+<p class="lead" style="margin-top:14px">倉瀬戸古墳群の石室はすべて両袖式の横穴式石室である。図の各部を選択すると、報告書で用いられる部位名称の説明を表示する。本ページで用いる計測値の定義は図の下に示した。</p>
+<div class="reader">
+<div class="diag">
+<figure><svg id="planSvg" viewBox="0 0 280 300" role="group" aria-label="横穴式石室の平面図"></svg><figcaption>平面（上から見た図）</figcaption></figure>
+<figure><svg id="secSvg" viewBox="0 0 340 250" role="group" aria-label="横穴式石室の断面図"></svg><figcaption>断面（横から見た図）</figcaption></figure>
+</div>
+<div class="term" id="term" aria-live="polite"></div>
+</div>
+<dl class="gloss" id="gloss"></dl>
+<h3 style="margin-top:28px">本ページの計測値の定義</h3>
+<div class="scroll"><table class="ptab deft"><tbody>
+<tr><td class="pn" style="font-size:15px">玄室奥行き（主軸長）</td><td>報告書記載の、石室主軸上における玄室の長さ。</td></tr>
+<tr><td class="pn" style="font-size:15px">玄室長</td><td>左右側壁長の平均（永山2024の定義による）。</td></tr>
+<tr><td class="pn" style="font-size:15px">玄室長幅比</td><td>玄室長÷玄室幅。永山2024は玄室幅の計測位置を明示しないため、本ページでは奥壁幅を用いた。</td></tr>
+<tr><td class="pn" style="font-size:15px">玄室面積</td><td>左右側壁長の平均×（奥壁幅と前壁幅の平均）による概算値。一方の値が欠ける場合は記録のある値のみで算出。</td></tr>
+<tr><td class="pn" style="font-size:15px">開口方向</td><td>石室主軸の開口側の方位。報告書記載値による（例：S40°Eは南から東へ40°）。</td></tr>
+<tr><td class="pn" style="font-size:15px">標高</td><td>報告書記載の古墳所在地点の標高。</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="tombs"><div class="wrap">
+<h2><span class="chno">第4章</span>現存古墳の記録</h2>
+<p class="lead" style="margin-top:14px">A支群10〜16号墳（13号墳は消滅）とB支群2基。写真は2026年11月の現地調査で撮影した。</p>
+<div class="cards" id="cards"></div>
+<div id="tombList"></div>
+</div></section>
+
+<section class="band alt" id="lost"><div class="wrap">
+<h2><span class="chno">第5章</span>1971年調査の古墳（1〜9号墳）</h2>
+<p class="lead" style="margin-top:14px">丘陵下部の1〜9号墳は、1971年に宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室・賀川光夫）が発掘調査し、1973年に『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』として報告された。いずれも横穴式石室（単室または複室）をもつ円墳である。跡地は現在、住宅地となっている。</p>
+<div class="scroll"><table class="lt" id="lostTable"></table></div>
+<p class="cap">玄室面積は左右側壁長の平均×（奥壁幅と前壁幅の平均）による概算値。「—」は記録なし。</p>
+<div class="two" style="margin-top:24px">
+<figure><img class="fig" src="images/plate_lower.jpg" alt="倉瀬戸古墳群下部の地形図と1〜9号墳の石室実測図" width="1169" height="838" loading="lazy" data-cap="倉瀬戸古墳群下部の地形図と石室（1971年報告書より）"><figcaption class="cap">倉瀬戸古墳群下部の地形図と石室（1973年『倉瀬戸古墳群』より）</figcaption></figure>
+<figure><img class="fig" src="images/plate_upper.jpg" alt="倉瀬戸古墳群上部の地形図と10〜16号墳の石室実測図" width="1141" height="769" loading="lazy" data-cap="倉瀬戸古墳群上部の地形図と石室"><figcaption class="cap">倉瀬戸古墳群上部の地形図と石室（『七隈』21号より）</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="list"><div class="wrap">
+<h2><span class="chno">第6章</span>古墳一覧</h2>
+<p class="lead" style="margin-top:14px">全18基の基本データ。見出しを選択すると並べ替えができる。古墳名を選択すると各古墳の記載へ移動する。計測値の定義は第3章による。</p>
+<div class="scroll"><table class="lt sortable" id="allTable"></table></div>
+<p class="cap">時期：●は永山（2024）による比定、○は本ページの推定。「—」は記録なし。玄室長幅比は玄室長÷奥壁幅。</p>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+<h2><span class="chno">第7章</span>分析：編年・標高・規模</h2>
+
+
+<h3 style="margin-top:20px" id="chrono">石室の編年で見る倉瀬戸古墳群</h3>
+<p class="lead" style="margin-top:8px">永山亮「油山山麓古墳群における横穴式石室変遷の一試案」（『七隈史学』第26号、2024年）は、玄室平面形・玄室長幅比・腰石の大きさから、油山山麓の横穴式石室をⅢA期〜Ⅴ・Ⅵ期に区分する。倉瀬戸古墳群の各古墳をこの編年に当てはめると下表のとおりである。</p>
+<div class="scroll"><table class="ptab"><thead><tr><th>時期</th><th>年代の目安</th><th>石室の特徴（永山2024より要約）</th><th>倉瀬戸古墳群の古墳</th></tr></thead><tbody id="ptab"></tbody></table></div>
+<p class="cap">●は永山（2024）による比定、○は本ページの推定。年代の目安は小田富士雄氏の九州須恵器編年（小田1979）の一般的な年代観による。計測値の定義は「用語と計測の基準」を参照。B支群1号墳は石室平面図がないため判定していない。</p>
+<h3 style="margin-top:32px" id="scatter">標高と墳丘・石室規模・時期</h3>
+<p class="lead" style="margin-top:8px">縦軸は標高、横軸は墳丘径または玄室面積。赤線は油山古墳群全域（鳥越〜西油山の8古墳群）の平均値を示す。「編年期と標高」では横軸を石室の時期とする。点の色と付記は編年期を示し、「?」は推定。「色：現存状況」で現存状況別の色分けに切り替わる。点を選択すると古墳名を表示する。</p>
+<div class="tabs" role="group" aria-label="横軸の切り替え"><button type="button" id="tabDiam" aria-pressed="true">墳丘径</button><button type="button" id="tabArea" aria-pressed="false">玄室面積</button><button type="button" id="tabPer" aria-pressed="false">編年期と標高</button></div>
+<div class="tabs" role="group" aria-label="点の色分け" style="margin-top:0"><button type="button" id="colPer" aria-pressed="true">色：編年期</button><button type="button" id="colSt" aria-pressed="false">色：現存状況</button></div>
+<div class="chart" id="chart"><svg id="chartSvg" role="img" aria-label="標高と墳丘規模の散布図"></svg></div>
+<div class="clegend" id="clegend"></div>
+<p class="pick ui" id="pick">点を選択すると詳細を表示する。</p>
+<div class="two" style="margin-top:20px">
+<div class="prose">
+<h3>読み取れること</h3>
+<p>標高30〜45mの丘陵下部に位置した3〜7・9号墳は玄室面積約3〜5.7㎡と比較的大きく、4号墳は墳丘径17.6mで群中最大である。一方、標高70m以上の11〜16号墳は墳丘径6〜8m、玄室面積3.9㎡以下と小型で、15号墳は1.7㎡にとどまる。標高の上昇に伴って規模が縮小する傾向が認められる。</p>
+<p>標高85mの尾根上に位置した1号墳は玄室面積約6.1㎡と群中最大で、この傾向から外れる。ただし1号墳はⅢA期に比定されており、後述のとおり規模の差の多くは時期差として理解できる。油山古墳群全域の平均（標高約83m、墳丘径約10m、玄室面積約4㎡）と比べると、倉瀬戸の古墳の多くは平均より低い位置に築かれている。</p>
+<h4 style="margin:22px 0 6px;font:700 16px/1.5 'Zen Kaku Gothic New',sans-serif">石室の編年からみた造墓過程</h4>
+<p>ⅢA期（6世紀中頃）に比定される1・4・9号墳は、標高32〜34mの丘陵下部と標高85mの尾根上に位置する。いずれも玄室長約2.7〜3.1m、玄室長幅比1.4〜1.6の縦長の大型石室であり、倉瀬戸古墳群の造営はこの段階に始まると考えられる。</p>
+<p>上部の10〜16号墳群では、最も低所の10号墳（標高65m）がⅢB〜ⅣA期で最も古い。以下、11号墳（68m、ⅣA〜ⅣB期・推定）、14号墳（78m）・16号墳（84m、推定）のⅣB期、15号墳（77.5m）のⅤ・Ⅵ期と、時期が下るにつれて尾根筋を上方へ築造が進んだと読める。標高115mのB支群2号墳も横長の玄室をもち、Ⅴ・Ⅵ期と推定される。永山（2024）がⅣ期について「墓域はさらに標高が高い位置に拡大する」と指摘する傾向は、倉瀬戸でも追認できる。</p>
+<p>同一群内で玄室長は10号墳約2.5m→11・14号墳約2.0m→12号墳約1.7m→15号墳約1.05mと短縮し、平面形も縦長（10号墳）→正方形（11・14号墳）→横長（12・15号墳）へと移行する。永山（2024）の示す石室変遷を一つの尾根上で連続的に確認できる点は注目される。</p>
+<p>一方、ⅣB期の6号墳（41.5m）、Ⅴ・Ⅵ期の2号墳（65m）・8号墳（66m）のように、新しい段階の石室は低所にも存在する。各グループが既存の墓域で造墓を継続しつつ、新たな墓域を上方へ拡大したとみるのが妥当であろう。前述の標高と規模の相関も、その多くは時期差（新しい石室ほど小型で高所に多い）に起因する可能性がある。</p>
+<p class="cap">「推定」は、永山（2024）に記載のない古墳について同論文の基準（玄室平面形・玄室長幅比）に照らして本ページで判断したもので、出土遺物による裏付けはない。年代は小田富士雄氏の九州須恵器編年（小田1979）にもとづく一般的な目安である。</p>
+<p class="cap">墳丘径・玄室面積は記録のある古墳のみ。平均値は報告書のグラフから読み取った概数。</p>
+</div>
+<div>
+<h3>石室の開口方向</h3>
+<svg class="rose" id="rose" viewBox="-145 -145 290 290" role="img" aria-label="石室開口方向の図"></svg>
+<p class="cap">開口方向の記録がある古墳のみ（報告書記載値）。現存する10〜12・14号墳は東〜南東の谷に向かって開口し、15号墳はS26°W、B支群は南に開口する。1〜9号墳では5・7・8・9号墳が西〜北北西、1・4号墳が南〜南東に開口する。いずれも丘陵を背にして谷側に開口する傾向がある。</p>
+</div>
+</div>
+<h3 style="margin-top:32px" id="yuall">油山古墳群全域の中の倉瀬戸</h3>
+<figure style="margin-top:12px"><img class="fig" src="images/all_elev_groups.jpg" alt="油山古墳群の古墳群・支群別の築造標高分布図" width="1669" height="811" loading="lazy" data-cap="油山古墳群：古墳群・支群別の築造標高"><figcaption class="cap">油山古墳群：古墳群・支群別の築造標高（鳥越〜西油山の7古墳群と影塚古墳群・タカバン塚古墳。赤線は全域の平均標高約83m）</figcaption></figure>
+<div class="prose full" style="margin-top:12px">
+<p>東側の鳥越・早苗田・倉瀬戸古墳群では古墳の多くが全域平均（約83m）以下に分布し、とくに早苗田古墳群はほぼ全基が標高30〜80mに収まる。これに対し、西側の大谷・駄ヶ原・霧ヶ滝・西油山古墳群は標高140〜160m付近まで分布が及び、西油山古墳群では大半が平均を上回る。倉瀬戸古墳群はA支群が標高約30〜85mの低位にまとまり、B支群2基のみが標高115〜120mの尾根上に離れて位置する。A支群の低位のまとまりと、先に見た時期の新しい古墳ほど高所へ展開する傾向とをあわせると、東側の古墳群は丘陵裾から造墓が始まった可能性がうかがえる。</p>
+</div>
+<h3 style="margin-top:28px" id="yuchart">古墳群別にみる標高と墳丘径・玄室面積</h3>
+<p class="lead" style="margin-top:8px">ボタンで古墳群を選ぶと、該当する古墳を色付きで表示し、他の古墳群は灰色で背景に示す。赤線は油山古墳群全域の平均値（標高約83m、墳丘径約10m、玄室面積約4㎡）。</p>
+<div class="tabs" role="group" aria-label="横軸の切り替え"><button type="button" id="yuDiam" aria-pressed="true">標高と墳丘径</button><button type="button" id="yuArea" aria-pressed="false">標高と玄室面積</button><button type="button" id="yuElev" aria-pressed="false">古墳群別の標高（全基）</button></div>
+<div class="tabs grp" role="group" aria-label="古墳群の選択" id="yuBtns" style="margin-top:0"></div>
+<div class="chart" id="yuChart"><svg id="yuSvg" role="img" aria-label="油山古墳群の古墳群別散布図"></svg></div>
+<p class="pick ui" id="yuStat"></p>
+<p class="pick ui" id="yuPick">点を選択すると値を表示する。</p>
+<p class="cap">倉瀬戸古墳群は本ページの計測値、他の古墳群は報告書掲載の分析図から点の位置を読み取った概数（墳丘径0.1m・玄室面積0.05㎡・標高1m程度の誤差を含む）。「標高と墳丘径」「標高と玄室面積」は、報告書の分析図と同じく墳丘径または玄室寸法の記載がある古墳のみを示すため、古墳群の総数より少ない（例：霧ヶ滝古墳群は全48基のうち墳丘径の記載がある42基、玄室寸法の記載がある9基）。全基の標高は「古墳群別の標高（全基）」で示す。図上で完全に重なる点は1基として数えている場合がある。</p>
+<details class="rep" style="margin-top:12px"><summary>報告書掲載の分析図（原図）を見る</summary><div class="in"><div class="two">
+<figure><img class="fig" src="images/all_diam.jpg" alt="油山古墳群全域の標高と墳丘径の散布図" width="1499" height="801" loading="lazy" data-cap="油山古墳群全域：標高と墳丘径"><figcaption class="cap">油山古墳群全域：標高と墳丘径</figcaption></figure>
+<figure><img class="fig" src="images/all_area.jpg" alt="油山古墳群全域の標高と玄室面積の散布図" width="1462" height="867" loading="lazy" data-cap="油山古墳群全域：標高と玄室面積"><figcaption class="cap">油山古墳群全域：標高と玄室面積</figcaption></figure>
+</div></div></details>
+<figure style="margin-top:20px"><img class="fig" src="images/kurase_scatter_report.jpg" alt="倉瀬戸古墳群の標高と墳丘径・玄室面積の散布図（報告書原図）" width="1932" height="589" loading="lazy" data-cap="倉瀬戸古墳群：標高と墳丘径（左）・玄室面積（右）"><figcaption class="cap">倉瀬戸古墳群：標高と墳丘径（左）・玄室面積（右）。報告書掲載の分析図（原図）。点の番号は古墳番号、A・Bは支群を示す。赤線は油山古墳群全域の平均値。</figcaption></figure>
+</div></section>
+
+<section class="band" id="era"><div class="wrap two">
+<div class="prose">
+<h2><span class="chno">第8章</span>考察：油山山麓の後期群集墳</h2>
+<p style="margin-top:14px">6世紀中頃から7世紀にかけて、北部九州の丘陵・山麓には径10m前後の円墳が数十基から数百基単位で密集して築かれる。いわゆる後期群集墳であり、横穴式石室への追葬を前提とした家族墓と理解され、造墓主体を有力家長層とみる見解が多い。</p>
+<p>油山北麓には鳥越・早苗田・倉瀬戸・大谷・駄ヶ原・霧ヶ滝・影塚・西油山などの古墳群が連なり、福岡平野と早良平野を画する一大群集墳を形成する。倉瀬戸古墳群には単室と複室の石室が併存する。北部九州では東光寺剣塚古墳や王塚古墳などを指標として、ⅢA期を境に複室石室が出現することが以前から指摘されている。永山（2024）は、油山山麓でもⅢA期に複室をもつ神松寺御陵古墳が現れ、胴張状の玄室をもつ倉瀬戸A-4号墳は筑後地域に系譜をもつ石室と考えられるとする。続くⅢB期には複室を含む多様な石室形態が併存する。ただし油山全体では、ⅢB期以降に複室石室をもつ古墳は各古墳群に1基あるかどうかと少なく、2・3類石室5基のうち4基が複室である西油山古墳群は特異な集団と評価されている。倉瀬戸の複室石室のうち4・9号墳は永山（2024）でⅢA期（1a類）に比定されており（3号墳は記載なし）、油山山麓における複室石室の早い段階の例として位置づけられる。</p>
+</div>
+<div>
+<h3>あわせて見る</h3>
+<div class="links">
+<a href="../torigoe/">鳥越古墳群</a><a href="../sanaeda/">早苗田古墳群</a><a href="../ootani/">大谷古墳群</a><a href="../dagaharu/">駄ヶ原古墳群</a><a href="../kirigataki/">霧ヶ滝古墳群</a><a href="../nishiaburayama/">西油山古墳群</a><a href="../torigoe_d/">鳥越古墳群のデータ分析</a><a href="../timeline/">北部九州 考古学年表</a>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="credits"><div class="wrap two">
+<div class="prose">
+<h2><span class="chno">付</span>出典・文献</h2>
+<p style="margin-top:14px">本ページは『倉瀬戸古墳群 現状調査報告書（2026年11月改訂）』をWeb向けに再構成したものである。各古墳の「報告書の本文を読む」に原文を収録した。</p>
+<p>1〜9号墳の地形図・石室実測図とデータは1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』（倉瀬戸古墳群調査団）、10〜16号墳の文面・図面は『七隈』21号（1984年）、B支群の文面・図面は『七隈』20号（1983年）より、福岡大学の書面による了解を得て転載した。A10・A11号墳の発掘調査報告書は、2000年『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』（福岡大学人文学部考古学研究室）として刊行されている。写真は2026年11月に撮影した。第1章の鳥瞰画像、表紙と周辺分布図の空中写真はGoogle Earthの画像に古墳の位置を書き加えたものである（© Google）。冒頭の1945〜1950年撮影の空中写真は国土地理院の地理院地図によるもので、古墳の位置を書き加えた（出典：国土地理院ウェブサイト）。</p>
+<h3 style="margin-top:20px">発掘調査報告書</h3>
+<ul class="refs">
+<li>倉瀬戸古墳群調査団 1973『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』（1〜9号墳。調査は1971年、別府大学文学部考古学研究室〈賀川光夫〉担当）</li>
+<li>福岡大学人文学部考古学研究室（小田富士雄・武末純一編）2000『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』福岡大学考古学研究室研究調査報告1（<a href="https://sitereports.nabunken.go.jp/57773">全国遺跡報告総覧</a>）</li>
+</ul>
+<h3 style="margin-top:20px">石室の編年</h3>
+<ul class="refs">
+<li>永山亮 2024「油山山麓古墳群における横穴式石室変遷の一試案」『七隈史学』第26号、七隈史学会。時期区分・各期の特徴・倉瀬戸A-1・2・4・6・8・9・10・14・15号墳の比定は同論文の図5と本文による。11・12・16号墳、B支群2号墳の時期は本ページの推定である。</li>
+</ul>
+<h3 style="margin-top:20px">年代観</h3>
+<ul class="refs">
+<li>小田富士雄 1979『九州考古学研究 古墳時代篇』学生社。各期の暦年代（ⅢA期＝6世紀中頃〜Ⅴ・Ⅵ期＝7世紀中頃〜後半）は、永山2024の時期区分が拠る小田富士雄氏の九州須恵器編年の一般的な年代観にもとづく目安として本ページで付したものである。</li>
+</ul>
+<p><a href="../倉瀬戸古墳群（改訂）.pdf">PDF版の報告書（2023年改訂）</a></p>
+</div>
+<div>
+<h3>引用するときは</h3>
+<div class="cite" style="margin-top:12px"><code id="citeText">油山古墳研究室2026『倉瀬戸古墳群 現状調査報告書（2026年11月改訂）』Web版</code><button type="button" id="copyCite">コピー</button></div>
+<p class="cap" id="copyMsg"></p>
+<h3 style="margin-top:24px">データ</h3>
+<p class="cap" style="font-size:14px">古墳ごとの数値は <a href="data/kuraseto.json">kuraseto.json</a> として公開している。</p>
+</div>
+</div></section>
+
 </main>
-
-<footer>
-  <div class="ft">
-    <b>倉瀬戸古墳群 現状調査報告書（改訂版）</b>
-    2023年　油山古墳研究室<br>
-    本文および作図の出典：福岡大学歴史研究部考古学班「七隈 20 号」（1983）・「七隈 21 号」（1984）／<br>
-    倉瀬戸古墳群調査団「倉瀬戸古墳群発掘調査報告書」（1971）ほか。<br>
-    デジタル版（原報告書より編集）
-  </div>
-</footer>
-
-<button class="totop" id="toTop" aria-label="ページ上部へ戻る">↑</button>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="目次">
-  <div class="dh"><b>目　次</b><button class="x" id="tocClose" aria-label="閉じる">×</button></div>
-  <nav><ol><li><a href="#env" class="toc-link"><span class="toc-no">01</span><span class="toc-t">立地と環境</span></a></li><li><a href="#t10" class="toc-link"><span class="toc-no">02</span><span class="toc-t">10 号墳</span></a></li><li><a href="#t11" class="toc-link"><span class="toc-no">03</span><span class="toc-t">11 号墳</span></a></li><li><a href="#t12" class="toc-link"><span class="toc-no">04</span><span class="toc-t">12 号墳</span></a></li><li><a href="#t13" class="toc-link"><span class="toc-no">05</span><span class="toc-t">13 号墳</span></a></li><li><a href="#t14" class="toc-link"><span class="toc-no">06</span><span class="toc-t">14 号墳</span></a></li><li><a href="#t15" class="toc-link"><span class="toc-no">07</span><span class="toc-t">15 号墳</span></a></li><li><a href="#t16" class="toc-link"><span class="toc-no">08</span><span class="toc-t">16 号墳</span></a></li><li><a href="#B" class="toc-link"><span class="toc-no">09</span><span class="toc-t">B 支群（仮称）</span></a></li><li><a href="#plates" class="toc-link"><span class="toc-no">10</span><span class="toc-t">地形図と石室</span></a></li></ol></nav>
-</aside>
-
-<div class="lb" id="lb" aria-hidden="true">
-  <div class="lb-top">
-    <div class="lb-cap" id="lbCap"></div>
-    <button id="lbZoom">拡大 +</button>
-    <button id="lbClose">閉じる ×</button>
-  </div>
-  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
-  <div class="lb-foot">拡大・縮小して細部まで確認できます</div>
 </div>
+<footer><div class="wrap">倉瀬戸古墳群 現状調査報告 デジタル版｜油山古墳研究室｜2026年11月</div></footer>
 
+<dialog class="lb" id="lb"><button type="button" id="lbClose" aria-label="閉じる">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script id="kdata" type="application/json">{
+ "tombs": [
+  {
+   "id": "a1",
+   "group": "A",
+   "no": 1,
+   "label": "1号墳",
+   "elev": 85.0,
+   "diam": null,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": "S56.5°E",
+   "az": 123.5,
+   "L": 2.8,
+   "back": 2.0,
+   "left": 3.0,
+   "right": 3.1,
+   "front": 2.0,
+   "h": 2.0,
+   "area": 6.1,
+   "pos": [
+    195,
+    295
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 3.05,
+   "gratio": 1.52,
+   "p": 0,
+   "p2": 0,
+   "pbasis": "paper",
+   "pcls": "1a類",
+   "pwhy": "石室形態のみで比定"
+  },
+  {
+   "id": "a2",
+   "group": "A",
+   "no": 2,
+   "label": "2号墳",
+   "elev": 65.0,
+   "diam": null,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": null,
+   "az": null,
+   "L": 1.37,
+   "back": 1.5,
+   "left": 1.4,
+   "right": 0.95,
+   "front": 0.95,
+   "h": null,
+   "area": 1.44,
+   "pos": [
+    213,
+    265
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 1.17,
+   "gratio": 0.78,
+   "p": 4,
+   "p2": 4,
+   "pbasis": "paper",
+   "pcls": "7類",
+   "pwhy": "出土須恵器も参照して比定"
+  },
+  {
+   "id": "a3",
+   "group": "A",
+   "no": 3,
+   "label": "3号墳",
+   "elev": 32.0,
+   "diam": null,
+   "diam2": null,
+   "type": "複室",
+   "dirtxt": null,
+   "az": null,
+   "L": 2.8,
+   "back": 1.8,
+   "left": 2.55,
+   "right": 2.75,
+   "front": 1.8,
+   "h": null,
+   "area": 4.77,
+   "pos": [
+    283,
+    140
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 2.65,
+   "gratio": 1.47
+  },
+  {
+   "id": "a4",
+   "group": "A",
+   "no": 4,
+   "label": "4号墳",
+   "elev": 34.0,
+   "diam": 17.6,
+   "diam2": null,
+   "type": "複室",
+   "dirtxt": "S9°E",
+   "az": 171,
+   "L": 2.8,
+   "back": 2.0,
+   "left": 2.8,
+   "right": 2.8,
+   "front": 2.1,
+   "h": null,
+   "area": 5.74,
+   "pos": [
+    280,
+    158
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 2.8,
+   "gratio": 1.4,
+   "p": 0,
+   "p2": 0,
+   "pbasis": "paper",
+   "pcls": "1a類",
+   "pwhy": "出土須恵器も参照して比定"
+  },
+  {
+   "id": "a5",
+   "group": "A",
+   "no": 5,
+   "label": "5号墳",
+   "elev": 38.0,
+   "diam": null,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": "N75°W",
+   "az": 285,
+   "L": 1.9,
+   "back": 1.8,
+   "left": 2.2,
+   "right": 1.6,
+   "front": 1.8,
+   "h": 2.2,
+   "area": 3.42,
+   "pos": [
+    276,
+    185
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 1.9,
+   "gratio": 1.06
+  },
+  {
+   "id": "a6",
+   "group": "A",
+   "no": 6,
+   "label": "6号墳",
+   "elev": 41.5,
+   "diam": null,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": null,
+   "az": null,
+   "L": 1.8,
+   "back": 1.5,
+   "left": 1.7,
+   "right": 1.9,
+   "front": 1.85,
+   "h": null,
+   "area": 3.01,
+   "pos": [
+    273,
+    198
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 1.8,
+   "gratio": 1.2,
+   "p": 3,
+   "p2": 3,
+   "pbasis": "paper",
+   "pcls": "5a類",
+   "pwhy": "出土須恵器も参照して比定"
+  },
+  {
+   "id": "a7",
+   "group": "A",
+   "no": 7,
+   "label": "7号墳",
+   "elev": 43.5,
+   "diam": 10.0,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": "N76°W",
+   "az": 284,
+   "L": 1.6,
+   "back": 1.85,
+   "left": 1.7,
+   "right": 2.0,
+   "front": 1.75,
+   "h": null,
+   "area": 3.33,
+   "pos": [
+    281,
+    215
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 1.85,
+   "gratio": 1.0
+  },
+  {
+   "id": "a8",
+   "group": "A",
+   "no": 8,
+   "label": "8号墳",
+   "elev": 66.0,
+   "diam": null,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": "N15°W",
+   "az": 345,
+   "L": 1.6,
+   "back": 2.0,
+   "left": 1.5,
+   "right": 1.4,
+   "front": 1.8,
+   "h": null,
+   "area": 2.75,
+   "pos": [
+    279,
+    303
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 1.45,
+   "gratio": 0.72,
+   "p": 4,
+   "p2": 4,
+   "pbasis": "paper",
+   "pcls": "7類",
+   "pwhy": "出土須恵器も参照して比定"
+  },
+  {
+   "id": "a9",
+   "group": "A",
+   "no": 9,
+   "label": "9号墳",
+   "elev": 32.0,
+   "diam": null,
+   "diam2": null,
+   "type": "複室",
+   "dirtxt": "N40°W",
+   "az": 320,
+   "L": 2.8,
+   "back": 1.7,
+   "left": 2.8,
+   "right": 2.65,
+   "front": 2.0,
+   "h": null,
+   "area": 5.04,
+   "pos": [
+    250,
+    138
+   ],
+   "status": "lost71",
+   "note": "1971年、宅地造成に伴い倉瀬戸古墳群調査団（別府大学文学部考古学研究室）が発掘調査。墳丘・石室とも現存しない。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [],
+   "src": "データ：1973年『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』",
+   "glen": 2.72,
+   "gratio": 1.6,
+   "p": 0,
+   "p2": 0,
+   "pbasis": "paper",
+   "pcls": "1a類",
+   "pwhy": "石室形態のみで比定"
+  },
+  {
+   "id": "a10",
+   "group": "A",
+   "no": 10,
+   "label": "10号墳",
+   "elev": 65.0,
+   "diam": 13.0,
+   "diam2": 10.0,
+   "type": "単室",
+   "dirtxt": "S55°E",
+   "az": 125,
+   "L": 2.53,
+   "back": 1.82,
+   "left": 2.54,
+   "right": 2.47,
+   "front": 2.2,
+   "h": 2.23,
+   "area": 5.04,
+   "pos": [
+    250,
+    316
+   ],
+   "status": "excavated",
+   "note": "福岡大学人文学部考古学研究室が学術調査として発掘し、2000年に報告書『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』が刊行された。開発に伴う調査ではなく、墳丘・石室とも現存する。現存古墳中で最も低所に位置する。",
+   "look": [
+    "羨道長は約2.6mで、本古墳群中で最長。",
+    "奥壁の持ち送りが顕著で、玄室はやや不整形な穹窿状を呈する。",
+    "右側壁第2・3段に、奥壁を押さえる力石を用いる。"
+   ],
+   "photos": [
+    [
+     "t10_entrance",
+     "石室の入口"
+    ],
+    [
+     "t10_door",
+     "玄室から入口側を見る"
+    ],
+    [
+     "t10_back",
+     "奥壁の石積み"
+    ]
+   ],
+   "plan": "t10_plan",
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は油山より北に延びる丘陵のゆるやかな東側の針面上に立地し、標高６５～６８mの間に存在する。本墳は現存する倉瀬戸古墳群中最下部に位置し、同一丘陵上の斜面に立地する1１号墳より北へ約１４mの距離にあり、標高差３mを測る。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "墳丘盛土は本古墳群中において、比較的残存状態が良好であるが、墳頂部付近は流出し、天井石の一部が露出している。また、北東付近の盛土も流出しており、墳裾はあまり明確ではないが、墳丘規模は現状において、主体部主軸方向に９m、主軸と直交する方向に８mを測り、円墳であることが確認できる。墳頂高は68.075mである。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、開口主軸方向をＳ-４０°Eにとる両袖単室の横穴式石室である。石室の残存状態は良好であるが、土砂の流入のため、床面や腰石の大きさについては不明瞭である。現状において、奥壁幅１６９cmで、腰石は２枚で１５０cm×９５cm程の三角形の石材とその後ろにはいり込むように、左側壁側に小さめの石材を使用している。その上に６０cm×４０cmの石材を使用し、右側壁側の腰石と高さを合わせている。２段目からは６０cm×３０cm程度の石材を４段に積み上げている。",
+      "右側壁は幅２３５cmで腰石には、９８cm×５６cmの石材と１２２cm×４０cmの石材とを２枚使用している。２段目から腰石よりもやや小さめの石材を４段に積み上げている。また、２段目と３段目には奥壁にかかる力石の使用が認められる。",
+      "左側壁は幅２３２cmで、９８cm×７４cmの石材と８２cm×７９cmの石材を腰石として使用しており、腰石の上に７０cm×２０cm程度の石材を横位に２段、その奥壁側に７０cm×５０cm程度の石材を横位に２段積み上げている。右側壁に比べ栗石が多く用いられている。",
+      "前壁は１５０cm×５０cmの楣石の上に２０cm×１０cm程度の石材を一段積み上げている。前壁は持ち送りが見られないが、その他の周壁においては、全体的に持ち送りが認められる。奥壁の持ち送りは、特に顕著にみられ、玄室はやや不整形なドーム状を呈している。袖石は５０cm×７０cmの石材を使用している。天井石は１枚である。",
+      "羨道は土砂の流入が激しいため、床面や腰石の詳細は不明である。現状において、羨道長は倉瀬戸古墳群の中で最も長く２６０cmを測る。羨道右側壁は６０cm×３０cm程度の石材を２段から３段積んでいるのが確認できる。羨道左側壁は４０cm×１５cm程度の石材を３～４段に積み上げている。ここでも右側壁に比べ栗石の使用が多く見られる。石材は油山で多くみられる花崗岩を使用している。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』21号（1984年、福岡大学歴史研究部考古学班）／発掘調査報告：『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』（2000年、福岡大学人文学部考古学研究室）",
+   "glen": 2.5,
+   "gratio": 1.38,
+   "p": 1,
+   "p2": 2,
+   "pbasis": "paper",
+   "pcls": "4a類",
+   "pwhy": "出土須恵器も参照して比定。ⅢB期とⅣA期の境に置かれる"
+  },
+  {
+   "id": "a11",
+   "group": "A",
+   "no": 11,
+   "label": "11号墳",
+   "elev": 68.0,
+   "diam": 8.0,
+   "diam2": 6.7,
+   "type": "単室",
+   "dirtxt": "S40°E",
+   "az": 140,
+   "L": 2.06,
+   "back": 2.0,
+   "left": 2.06,
+   "right": 2.0,
+   "front": 1.8,
+   "h": 2.06,
+   "area": 3.86,
+   "pos": [
+    252,
+    330
+   ],
+   "status": "excavated",
+   "note": "福岡大学人文学部考古学研究室が学術調査として発掘し、2000年に報告書『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』が刊行された。開発に伴う調査ではなく、墳丘・石室とも現存する。",
+   "look": [
+    "墳丘の遺存状態は良好で、ほぼ旧状を保つ。油山古墳群中でも残存度が高い。",
+    "四壁とも持ち送りを用い、玄室は穹窿状を呈する。",
+    "左袖石は羨道側へ突出して据えられる。"
+   ],
+   "photos": [
+    [
+     "t11_entrance",
+     "石室の入口"
+    ],
+    [
+     "t11_wall1",
+     "石室内部の石積み"
+    ],
+    [
+     "t11_wall2",
+     "石室内部の石積み"
+    ]
+   ],
+   "plan": "t11_plan",
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北に延びる丘陵の標高約６７～７０.５m間のゆるやかな東側斜面に位置し、同一の丘陵上の斜面に立地する１０号墳より南に約１４m、標高差２５m、１２号墳より北に約９.５m、標高差１.５mの距離を測る。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "墳丘盛土は油山の古墳中において、比較的残存状態が良く、ほぼ原形を保っていると思われるが、北側と東側の墳裾あたりで若干土砂の流出が見られる。現状から見て墳丘径は、主体部主軸方向に９m、主軸と直交する方向に８.５mを測る円墳である。尚、墳頂高は７０.５７９mである。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、開口主軸方向をS-４０°-Eにとり、東の谷に向かって開口する両袖単室の横穴式石室である。石室の残存状態は比較的良好であるが、土砂流入のために腰石、床面が不明瞭である。現状において、奥壁幅約１７５cm、右側壁幅約１７０cm、左側壁幅約１６０cm、前壁幅約１００cmを測る。",
+      "奥壁は４段で、腰石は２枚で右側壁側は１１０cm×７０cmの大ぶりの石材を横位にし、左側壁側は６０cm×８０cm程度の石材を縦位に１枚使用し、２段目は１１０cm×３０cm程度の石材を横位に１枚使用している。３段目は５０cm×４５cm程度の石材を２枚並べて積み、その上に小ぶりの石材を雑に積んである。また、２段目と３段目に数個の栗石の使用と左側壁へ架構する力石の使用が見られる。",
+      "右側壁は５段で、腰石は奥壁側に９０cm×５０cmの石材と前壁側に６５cm×５０cmの石材の２枚設置し、その間に２枚の腰石の高さをあわせるように６０cm×３０cmの石材を１枚使用している。２段目には５０cm×５０cm程度の石材を３枚、３段目、４段目の奥壁側には７０cm×４０cm程度の石材を横位に、前壁側には小ぶりの石材を数個使用している。５段目は小ぶりの石材を使用している。また、２段目と３段目に数個の栗石が使用されている。",
+      "左側壁は５段で、腰石は土砂の流入により、現状では１００cm×５５cm程度の石材が一枚確認できる。２段目、３段目には５０cm×４０cm程度の石材を３枚ずつ使用し、その上には１１０cm×５０cm程度の大ぶりの石材を横位に１枚使用し、５段目には小ぶりの石材を数個使用している。右側壁と同様に２段目と３段目に数個の栗石の使用が見られる。",
+      "前壁は２段で、楣石は１００cm×６０mの大ぶりの石材を横位に使用し、その上に６０cm×２０cmの石材を横位に使用している。天井石は１枚使用している。持ち送りは周壁すべてに見られ、特に奥壁の２段目より顕著にあらわれ、玄室はドーム状を呈している。右袖石は４０cm×４０cmの石材を２段積み、左袖石は５０cm×３５cm程度の石材が、羨道部に突き出て設置してある。",
+      "羨道部は土砂の流入により詳細は不明であるが、羨道長は約１３０cmで、左右とも２段目には、１００cm程度の石材を横位に一枚使用している。本墳の石材は花崗岩である。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』21号（1984年）／発掘調査報告：『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』（2000年、福岡大学人文学部考古学研究室）",
+   "glen": 2.03,
+   "gratio": 1.02,
+   "p": 2,
+   "p2": 3,
+   "pbasis": "est",
+   "pcls": null,
+   "pwhy": "永山（2024）に記載なし。玄室はほぼ正方形（長幅比約1.0）で、玄室長約2.0mは10号墳（ⅢB〜ⅣA期）と14号墳（ⅣB期）の中間にあたるため、ⅣA〜ⅣB期と推定"
+  },
+  {
+   "id": "a12",
+   "group": "A",
+   "no": 12,
+   "label": "12号墳",
+   "elev": 72.5,
+   "diam": 8.0,
+   "diam2": 7.0,
+   "type": "単室",
+   "dirtxt": "S40°E",
+   "az": 140,
+   "L": 1.75,
+   "back": 1.94,
+   "left": 1.8,
+   "right": 1.6,
+   "front": 2.0,
+   "h": null,
+   "area": 3.35,
+   "pos": [
+    248,
+    343
+   ],
+   "status": "exists",
+   "note": "",
+   "look": [
+    "右側壁は大ぶりの整った石材を用い、目地が斜めに通る丁寧な積み方をとる。左側壁とは積み方に差異が認められる。",
+    "墳裾にて須恵器坏身・坏蓋片を表採。",
+    "右側壁と前壁の接合部に約20cm四方の空隙がある。"
+   ],
+   "photos": [
+    [
+     "t12_photo",
+     "墳丘と石室の入口"
+    ]
+   ],
+   "plan": "t12_plan",
+   "extra": [
+    [
+     "t12_pottery",
+     "表採した須恵器（坏身・蓋）"
+    ]
+   ],
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北に延びる丘陵の標高７０.０～７２.５m間のゆるやかな東側斜面上に位置し、１１号墳より南に９.５m、１４号墳より砂防ダムを隔てて、北に２５mの距離にある。尚、１１号墳との標高差は、１.５m、１４号墳とは７mを測る。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "墳丘盛土は油山に点在する各古墳中において比較的残りが良いと言えるが、墳頂部は谷に向かって、かなり激しい流出が見られ、天井石の一部が露出している。墳頂高は７０.５mを測る。現状の墳丘径は、主体部主軸方向８m、主軸と直交する方向に７mを測る円墳である。尚、平板実測中、谷側墳裾から須恵器の坏身と蓋の破片を数個表採した。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、開口主軸方向をS-４０°-Eにとり、東の谷に向かって開口する両袖単室の横穴式石室である。石室の残存状態は右側壁と前壁接合上に石抜き、あるいは自然崩壊によると思われる２０ｃｍ四方の穴があき、また、土砂が石室内に流入して、腰石、床面が不明瞭であるが比較的良好である。現状において、奥壁幅１９４cm、右側壁幅１６０cm、左側壁幅１８０cmを測る。",
+      "奥壁は５段で、右側壁側に１２０cm×８０cm、左側壁側に７０cm×７０cmの腰石を２枚設置し、２段目に７０cm×５０cm程度の石材を３枚使用している。３段目、４段目には４０cm×３０cmの石材を数個使用し、その上には、小ぶりの石材を雑に積んでいる。また、２段目と３段目に数個の栗石の使用が見られる。",
+      "右側壁は６段で、腰石に８０cm×４０cm程度の石材を横位に２枚設置し、それより上段は５０cm×３０cm程度の石材を３枚、斜めに目路が通るように丁寧に積み上げている。２段目と３段目には栗石の使用が見られ、また２段目には力石が認められる。",
+      "左側壁は５段で、腰石に８０cm×４０cm程度の石材を１枚、５０cm×３０cm程度の石材を２枚横位に設置している。２段目は４０cm×３０cm程度の石材を数個使用し、雑に積んでいる。３段目、４段目には、６０cm×３０cm程度の石材を横位に３枚並べて積み上げている。５段目には６０cm×３０cm程度の石材を２枚使用している。全体的に見て左側壁より右側壁の方が、形の整った大ぶりの石材を使用し、丁寧に積み上げている。また、周壁全体の持ち送りが顕著にほどこしており、周壁上部においてせり出しがみられる。",
+      "前壁は５段で、楣石は１００cm×４０cmの大ぶりの石材を横位に使用し、それより上段は、４０cm×２０cm程度の石材を使用している。右袖石は５０cm×３０cm程度の石材を、左袖石は６０cm×４０cm程度の石材を横位に設置している。",
+      "羨道は土砂の流入により詳細は不明であるが、現状では羨道長は約５０cmを測る。羨道左側壁は４０cm×２０cm程度の石材を２～３段、横位に積み上げているのが確認できる。また、栗石の使用も多く見られる。羨道右側壁は左側壁と比較すると大ぶりの石材を使用しており、横位に２～３段積み上げている。本墳の石材は花崗岩である。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』21号（1984年）",
+   "glen": 1.7,
+   "gratio": 0.88,
+   "p": 3,
+   "p2": 4,
+   "pbasis": "est",
+   "pcls": null,
+   "pwhy": "永山（2024）に記載なし。玄室は奥行きより幅がやや広い（長幅比約0.9）。正方形の5類と横長の7類の中間の形で、ⅣB〜Ⅴ・Ⅵ期と推定"
+  },
+  {
+   "id": "a13",
+   "group": "A",
+   "no": 13,
+   "label": "13号墳",
+   "elev": null,
+   "diam": null,
+   "diam2": null,
+   "type": null,
+   "dirtxt": null,
+   "az": null,
+   "L": null,
+   "back": null,
+   "left": null,
+   "right": null,
+   "front": null,
+   "h": null,
+   "area": null,
+   "pos": [
+    245,
+    356
+   ],
+   "status": "lost81",
+   "note": "1981年の砂防ダム建設で、発掘調査されないまま破壊された。石室の石材と思われる石が残る。",
+   "look": [],
+   "photos": [],
+   "plan": null,
+   "text": [
+    [
+     "現状",
+     [
+      "本古墳は１９８１年砂防ダム建設により、発掘調査されることなく破壊されているが、石室と思われる石材を確認できた。12号墳と14号墳の間に位置する思われる。"
+     ]
+    ]
+   ],
+   "src": "文面：『七隈』21号（1984年）",
+   "glen": null,
+   "gratio": null
+  },
+  {
+   "id": "a14",
+   "group": "A",
+   "no": 14,
+   "label": "14号墳",
+   "elev": 78.0,
+   "diam": 7.0,
+   "diam2": 6.0,
+   "type": "単室",
+   "dirtxt": "S78°E",
+   "az": 102,
+   "L": 1.7,
+   "back": 1.84,
+   "left": 2.0,
+   "right": 2.0,
+   "front": 1.6,
+   "h": 2.0,
+   "area": 3.44,
+   "pos": [
+    240,
+    367
+   ],
+   "status": "exists",
+   "note": "",
+   "look": [
+    "奥壁腰石は約180×100cmの大型石材を横位に据える。",
+    "第2段より、奥壁にかかる力石を用いる。",
+    "主軸方位はS78°Eで、開口部はほぼ東の谷に面する。"
+   ],
+   "photos": [
+    [
+     "t14_photo",
+     "石室の入口"
+    ]
+   ],
+   "plan": "t14_plan",
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北へ延びる丘陵のゆるやかな東側の斜面に立地し、標高７５．５m～７８mの間に位置する。砂防ダムより南へ５．５m、１５号墳より北へ６ｍ、１６号墳より東へ１.５m、１２号墳より砂防ダムを隔てて２５mの距離にあり、標高差は１６号墳と６m、１２号墳と７mを測る。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "墳丘盛土は現存する東油山の各古墳に比べて良好であるが、墳丘頂部付近の盛土は、流出し天井石であろうと思われる石材が露出している。また、玄門付近の盛土も流出しており、墳裾は不明瞭であるが、現状より墳丘規模は、主体部主軸方向に７m、主軸と直交する方向に６mを測る円墳であろうと考えられる。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は開口主軸方向をS-７８°-Eにとる両袖単室の横穴式石室である。石室の残存状態は東油山地区の古墳の中におい比較的良好であるが、土砂の流入のため床面は明確でなく、現状において奥壁幅１８４cm、右側壁幅２００cm、左側壁幅２００cmを測る。",
+      "奥壁は４段で、腰石は１８０cm×１００cmの石材と５０cm×３０cmの石材の２枚を横位に使用している。２段目以上は、６０cm× ５０cm程度の石材を３段に積み、その両脇に３０cm×２０cm程度の石材を数個積み上げている。",
+      "右側壁の腰石は１４０cm×８０cm程度の石材と７０cm×８０cm程度の石材とを２枚使用し、腰石と高さをあわせるために４０cm×３０cm程度の石材を使用している。２段目には９０cm×６０cm程度の石材を６０cm×４０cm程度の石材を横位に積んでいる。３段目は７０cm×５０cm程度の石材と６０cm×２０cm程度の石材を使用し、さらにその上に５０cm×３０cm程度の石材を積み上げている。右側壁上部は石材が認められない。",
+      "左側壁の腰石は奥壁側に１１０cm×７５cm程度の石材、前壁側に６０cm×３０cm程度の石材を設置し、前壁側の腰石の上には、奥壁側の腰石と高さをあわせるように７０cm×３５cm程度の石材を積み上げている。２段目は５０cm×５０cm程度の石材と６０cm×３０cm程度の石材と８０cm×４０cm程度の石材を使用している。３段目は９０cm×４０cm程度の石材と６０cm×４０cm程度の石材を使用し、４段目には３０cm×３０cm程度の石材を数個使用しており、その上に６０cm×４０cm程度の石材を積み上げている。また、２段目からは、奥壁にかかる力石の使用が認められる。前壁は楣石に１００cm×６０cm程度の石材を使用しており、その上に８０cm×４０cm程度の石材を積み上げている。",
+      "羨道は玄室より土砂の流入が激しく詳細は不明であるが、現状では、羨道右側壁長は２００cmで、８０cm×５０cm程度の石材と４０cm×３０cm程度の石材を横に並べ、その上に１００cm×３０cm程度の石材と４５cm×２５cm程度の石材を２枚横位に積んでいる。羨道左側壁長は１７５cmで８０cm×６０cm程度の石材と４０cm×４０cm程度の石材を使用しており、その上に一段目よりやや小さめの石材を数個積み上げている。石材は油山で多く見られる花崗岩である。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』21号（1984年）",
+   "glen": 2.0,
+   "gratio": 1.09,
+   "p": 3,
+   "p2": 3,
+   "pbasis": "paper",
+   "pcls": "5a類",
+   "pwhy": "石室形態のみで比定"
+  },
+  {
+   "id": "a15",
+   "group": "A",
+   "no": 15,
+   "label": "15号墳",
+   "elev": 77.5,
+   "diam": null,
+   "diam2": null,
+   "type": "単室",
+   "dirtxt": "S26°W",
+   "az": 206,
+   "L": 1.0,
+   "back": 1.62,
+   "left": 1.08,
+   "right": 1.02,
+   "front": null,
+   "h": null,
+   "area": 1.7,
+   "pos": [
+    238,
+    380
+   ],
+   "status": "damaged",
+   "note": "1981年の砂防ダム工事で墳丘が天井石の見えるほど削られ、その後に人工的な盛土が施された。",
+   "look": [
+    "横長長方形の玄室をもつ小型石室。石室規模・石材とも本古墳群中で最小。",
+    "奥壁・側壁の第2・3段に力石を用いる。"
+   ],
+   "photos": [
+    [
+     "t15_photo",
+     "現在の様子"
+    ]
+   ],
+   "plan": "t15_plan",
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北に延びる丘陵の標高７７.５mの東側斜面に立地し、１４号墳より南の方向６mの距離にある。１６号墳より南東の方向１８mの距離にあり、標高差約６mを測る。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "墳丘盛土は砂防ダム建設のおりに天井石が見えるほど削りとられ、その後に人工的な盛土をほどこされた為にほとんど原形をとどめていない。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、開口主軸方向をS-２６°-Wにとり、北へ延びる丘陵の東側の谷に向って開口する両袖単室の横穴式石室である。石室の残存状態は比較的良好であるが、多量の土砂が流入しており、床面、腰石は判然としない。現状において、奥壁幅１６２ｃｍ右側壁輻１０２cm、左側壁幅１０８cmを測り、横長長方形プランを呈し、小石室の形態を示すと思われる。",
+      "奥壁は６段で、腰石は１３０cm×４０cm程度の石材を横位に設置し、２段目からは５０cm×２０cm程度の石材を積み上げている。２段目と３段目には、栗石の使用が見られる。また、上部にはせり出しが見られ、特に右側壁側の石材のせり出しが激しい。",
+      "右側壁は５段で、腰石は土砂の流入によりわずかにしか表出しておらず、２段目からは４０cm×４０cm程度の石材を使用している。また、２段目、３段目に奥壁に架構される力石の使用が見られる。",
+      "左側壁は５段で、腰石は７０cm×６０cm程度の石材を設置しており、それより上段になると、３０cm×３０cm程度の石材を積み上げている。２段目、３段目には右側壁と同様に、力石の使用が見られる。",
+      "右側壁と左側壁を比べた場合、左側壁の石積みは比較的雑で石材の大きさはふぞろいであり、壁面もそろっていない。",
+      "前壁は８０cm×３０cm程度の石材を横位に用い１段である。左袖石は５０cm×４０cm程度の石材であり、右袖石は２０cm×２０cm程度の小ぶりの石材であるが、下部は土に埋もれているために大きさは判然としない。",
+      "羨道部もかなりの土砂の流入により、詳細は不明であるが、現状羨道長は１１６ｃｍを測り、羨道右側壁は５０cm×２０cm程度の石材を使用し、その上に５０cm×４０cm程度の石材を積み上げている。道左側壁は５０cm×４０cm程度の石材を使用しており、２段目からは２０cm×２０cm程度の小ぶりの石材を積み上げている。全体的に見て本墳は、倉瀬戸古墳群中では石室の規模、使用している石材の大きさはいずれも著しく小さく、石積みについても比較的雑である。尚、本墳の石材は花崗岩である。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』21号（1984年）",
+   "glen": 1.05,
+   "gratio": 0.65,
+   "p": 4,
+   "p2": 4,
+   "pbasis": "paper",
+   "pcls": "7類",
+   "pwhy": "石室形態のみで比定"
+  },
+  {
+   "id": "a16",
+   "group": "A",
+   "no": 16,
+   "label": "16号墳",
+   "elev": 84.0,
+   "diam": 6.0,
+   "diam2": 6.0,
+   "type": "単室",
+   "dirtxt": "南東",
+   "az": 135,
+   "L": null,
+   "back": 1.8,
+   "left": null,
+   "right": null,
+   "front": null,
+   "h": null,
+   "area": null,
+   "pos": [
+    229,
+    358
+   ],
+   "status": "exists",
+   "note": "",
+   "look": [
+    "10〜15号墳が緩斜面に立地するのに対し、本墳のみ比較的急な斜面に占地する。",
+    "石材の抜き取りと崩落により天井石および壁体上部を失い、墳丘の遺存状態は不良。"
+   ],
+   "photos": [
+    [
+     "t16_photo",
+     "石室内部"
+    ]
+   ],
+   "plan": "t16_plan",
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北に延びる丘陵の屋根稜線に近い東側斜面に位置し、標高約８２ｍ～８４mの間に存在する。本墳は同一丘陵上に位置する１０号墳～１５号墳がゆるやかな斜面に立地するのに対して、比較的急な斜面に立地し、１４号墳より西に約１５m、標高差６m、１５号墳より北西に１８m、標高差６mの距離を測る。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "墳丘盛土は石室の石抜き、あるいは自然崩壊により、著しく流出し、同一丘陵上の古墳と比べて残存状態が悪く、ほとんど原形をとどめていない。しかし、西側に墳丘と思われる盛り上がりが認められる。現状から見て墳丘径は、主体部主軸方向に６m、主軸と直交する方向に６mを測る円墳である。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、ほぼ南東に開口する横穴式石室である。石室は石抜き、あるいは自然崩壊の為に天井石及び周壁上部の石材を失っており、また、多量の土砂の流入を受け、床面や腰石は不明瞭である。現状で奥壁幅約１８０cm、右側壁幅約１６０cm、左側壁幅約２４０cmを測る。",
+      "現状では奥壁は現床面より３段残っており、壁高は約１２０cmである。腰石は９０cm×６０cm程度の石材を２枚横位に使用し、２段目は４０cm×４０cm程度の石材を３枚並べている。３段目には２０cm×２０cm程度の小ぶりの石材を３枚並べて積み上げている。また、２段目と３段目に数個の栗石の使用と２段目から左側壁へ架構する力石の使用が見られる。",
+      "右側壁は現床面より３段残っており、壁高は８０cmである。腰石には５０cm×２０cm程度の石材を３枚使用し、２段目には４０cm×２５cm程度の石材を３枚使用している。３段目には４０cm×３０cm程度の３枚並べて 積み上げている。２段目と３段目には栗石の使用が見られる。",
+      "左側壁は現床面より３段残っており、壁高は８０cmである。腰石は７０cm×４０cmの石材を横位に設置しているが、土砂の流入によって若干埋没している。２段目は５０cm×２０cm程度の石材を３枚使用している。３段目には４０cm×３０cm程度の石材を２枚使用している。羨道と袖石は土砂の流入及び、崩壊により不明である。また、石抜き及び、自然崩壊の為に奥壁上部と左側壁においては、せり出しが激しく認められる。本墳の石材はすべて花崗岩である。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』21号（1984年）",
+   "glen": null,
+   "gratio": null,
+   "p": 3,
+   "p2": 3,
+   "pbasis": "est",
+   "pcls": null,
+   "pwhy": "永山（2024）に記載なし。側壁の長さの記録はないが、実測図では玄室がほぼ正方形に近く、玄室幅は約1.8m。ⅣB期と推定（確度は低い）"
+  },
+  {
+   "id": "b1",
+   "group": "B",
+   "no": 1,
+   "label": "B支群1号墳",
+   "elev": 119.0,
+   "diam": null,
+   "diam2": null,
+   "type": "単室（推定）",
+   "dirtxt": "南",
+   "az": 180,
+   "L": null,
+   "back": 1.49,
+   "left": 1.19,
+   "right": null,
+   "front": null,
+   "h": null,
+   "area": null,
+   "pos": [
+    247,
+    447
+   ],
+   "status": "exists",
+   "note": "尾根上、標高117〜119.5mに位置し、早良平野を眺望する。",
+   "look": [
+    "本古墳群の最高所となる尾根上に占地し、早良平野を眺望する。",
+    "羨道埋土中より須恵器坏蓋片（復元口径18.0cm）を表採。",
+    "墳丘はほぼ流失しており、外観から墳丘を認識することは難しい。"
+   ],
+   "photos": [],
+   "plan": null,
+   "extra": [
+    [
+     "b_topo",
+     "B支群の地形図"
+    ],
+    [
+     "b1_pottery",
+     "表採した須恵器（坏蓋）"
+    ]
+   ],
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北東に延びる丘陵のほぼ尾根稜線上、先端部の標高117m～119.5mの間に位置し、同一丘陵の斜面上に存在する2号墳より北東に14mの所に存在する。本墳の立地する丘陵の南東側および北西側には谷が走っており、南東側斜面は急であるが、北西側は比較的ゆるやかな斜面となっている。また、本墳の存在する丘陵頂部は、標高120～130mの間で比較的平坦な地形を保っており、本墳の存在する所より北側に丘陵が派生している。また、本墳の位置から早良平野を望むことができる。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "本墳の墳丘盛山は、自然崩壊及び石抜きによってそのほとんどが流出しており、一見して墳丘と判断するのは困難である。現状では本墳の北東側および南東側にその盛り上がりを確認できる。現状での墳径および墳丘形は、南北に約5m、東西に約6mを測る不整形な積円形を呈している。また、本墳の南東側、羨道部付近には数個の石が点在している。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、ほぼ南に開口する両袖単室の横穴式石室であると考えられるが、土砂流入や石材の流出、落ち込みなどによってその原形をとどめていない。現状では床面より奥壁２段、左側壁２段、右側壁２段の石積みを、前壁は左の袖石を確認できる。天井は現存せず、羨道部は土砂によって完全に埋まっている。",
+      "奥壁は現床面より１段目に大ぶりの石材を横位に置き、その右側に細長い石材を縦位にならべ、２段目は中央に細長い石材を横位に１枚、その両隣りに小ぶりの石材を１枚ずつ並べている。",
+      "左側壁は前壁側が土砂によって埋まっているが、現床面より１段目は、奥壁側に大ぶりの石材を横位に置き、その羨道部側にほぼ方形の石材をならべて置いている。２段目は細長い石材を横位に３枚並べて積んでいる。",
+      "右側壁も前壁側が土砂によって埋まっているが、現床面より１段目は、奥壁側に細長い石材を横位に置き、２段目は細長い 石材を横位に２枚その上に積んでいる。石積みも全体的にみると、不整な石材を雑に積んでおり、２段目にせり出しがみられる。力石の使用はみられない。石材はすべて花崗岩を使用している。",
+      "プランについては、右側壁が土砂流入によって袖石が確認できず計測不可能であるが、奥壁幅1.49m×左側壁幅1.19mの横長長方形プランを呈していると思われる。",
+      "また、平板実測中に羨道理土上より須恵器片を表採した。その須恵器はほぼ6分の1残存し、坏蓋片と思われる。復元は径18.0cm、器高1.6cmを測る。",
+      "全体に扁平な形状を呈し、天井部は平 担をなすと思われ体部はやや外反している。口端部は丸みを帯びた 断面三角に短く屈曲させる。内外面はナデ調整を行う。色調は青灰色を呈し、胎土は良質、焼成は良好である。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』20号（1983年、福岡大学歴史研究部考古学班）",
+   "glen": null,
+   "gratio": null,
+   "p": null,
+   "p2": null,
+   "pbasis": "none",
+   "pcls": null,
+   "pwhy": "石室平面図がなく、時期は判定していない（奥壁幅1.49m・左側壁1.19mの記録からは横長の石室の可能性がある）"
+  },
+  {
+   "id": "b2",
+   "group": "B",
+   "no": 2,
+   "label": "B支群2号墳",
+   "elev": 115.0,
+   "diam": 8.0,
+   "diam2": 7.0,
+   "type": "単室",
+   "dirtxt": "S20°E",
+   "az": 160,
+   "L": null,
+   "back": 1.94,
+   "left": null,
+   "right": 1.4,
+   "front": null,
+   "h": null,
+   "area": 2.72,
+   "pos": [
+    256,
+    467
+   ],
+   "status": "exists",
+   "note": "1号墳の南西約14m、尾根近くの急な斜面にある。",
+   "look": [
+    "楣石は縦50×横130cmの大型石材。",
+    "右側壁は面を整えた長方形石材を横位に積み、隅角部も丁寧に構築する。",
+    "奥壁との間に大型の力石を架ける。"
+   ],
+   "photos": [],
+   "plan": "b2_plan",
+   "text": [
+    [
+     "立地",
+     [
+      "本墳は北東に延びる丘陵の標高113.5m～116.0m、尾根稜線に近い南側のかなり急な斜面に存在している。丘陵頂部に 存在する１号墳より南西約14mの距離にあり、標高差約3.5m である。東側に落ち込みがあり、墳丘を一部削っている。"
+     ]
+    ],
+    [
+     "墳丘",
+     [
+      "本墳の墳丘盛土はかなり流出しており原形をとどめていないが、東側落ち込みにかかる部分を除いて、全体に墳丘と思われる盛り上がりがみられ、残存状態は東油山地区中では比較的良い方である。現状では、石室主軸方向で８m、主軸と直交方向に７mを測る不整円形を呈し、谷に向かって等高線に直交して開口している。墳丘南側には石材が数個露出している。"
+     ]
+    ],
+    [
+     "石室",
+     [
+      "本墳の埋葬施設は、主軸をS-80-Eにとり、ほぼ南に開口する 両袖単室の横穴式石室である。天井石はすでにない。石室内は土砂流入のため、かなり埋没しており、床面、前壁付近については明確ではない。",
+      "奥壁はかなり埋没しており、現床面より1段目に大小2個の石 材を用いている。 2段目に縦30cm、横1mを越えない程度の石材を横位に積み、小ぶりの石材で幅を合わせながら4段積みあげ、現在5段の石積みを確認することができる。",
+      "右側壁は土砂流入が激しいために、奥壁側の四段の石積みしか確認することができない。100cm×30cm程度の面を調整した長 方形の石材を横位に3段積み上げ、隅角もていねいに構築されている。4段目から奥壁3段目にかけて、縦40cm、横60cm程の大きな石材を用いた力石の使用がみられる。",
+      "左側壁においては、右側壁に比べると石材の形や大きさなどが整っておらず、前壁側の１段目を除いてはほとんど加工のあとがみられない。奥壁との間に二段目から力石の使用がみられる。右側壁や 奥壁のように、石材を横位に積む石積みがあまりみられず、せり出 しも激しいために、石積みが非常に雑である。現状では、４段ほど の石積みを確認することができるが、前壁側では状態が悪く２段程しか残っていない。前壁は石抜き、土砂流入などによって楣石と左の袖石しか確認 できない。",
+      "楣石は縦50cm×横130cmの大きな石材を使用しているが、そのすぐ下まで土砂が流入しており玄門や羨道などの様子は不明である。袖石は土砂から14cm程露出している石の上に、 高さ8cm程の小ぶりの石をのせて、その上に楣石を架構している。石室内には、石室の石材であろうと思われる数個の石材が落ち込 んでおり、石室全体の様子を不明確にしている。",
+      "現状での石室の規模は、右側壁幅、前壁幅などは計測不可能であるが、奥壁幅1.9４m、左側壁幅1.40mを測る横長長方形プランを呈する。石材は全て花崗岩を使用している。"
+     ]
+    ]
+   ],
+   "src": "文面・図面：『七隈』20号（1983年）",
+   "glen": 1.4,
+   "gratio": 0.72,
+   "p": 4,
+   "p2": 4,
+   "pbasis": "est",
+   "pcls": null,
+   "pwhy": "永山（2024）に記載なし。玄室は奥行き約1.40mに対して幅約1.94mの横長（長幅比約0.7）で、7類の特徴をもつためⅤ・Ⅵ期と推定"
+  }
+ ],
+ "env": [
+  "福岡市の西南部にそびえる背振山系の一支脈である油山(標高５９２m)の山麓は、いくつもの舌状台地を派生させる。特に小笹、平尾周辺の台地は鴻ノ巣山を中心として発達しており、福岡平野と早良平野を二分し博多湾にいたっている。油山より北へ突き出した一丘陵の先端部近くに本古墳群が位置し、西に大谷古墳群、東に早苗田古墳群、鳥越古墳群が分布し、油山山麓の一大群集墳を形成している。",
+  "本古墳群は一昨年７月に標高約１１０～１２０mで、新たに２基(仮称倉瀬戸B群)を確認し、従来の倉瀬戸古墳群とあわせて１８基で構成している。",
+  "倉瀬戸古墳群(１～１６号)はすべて円墳であり、標高約３０～９０mに１６基が分布し、その立地状態から１、２号墳、３、４、９号墳、５、６、７号墳、８号墳、１０～１６号墳の５つのグループに分けることができると思われる。",
+  "１～９号墳はほぼ北に延びる２つの丘陵とその間につくられる平坦な谷間にかけての部分に位置し、標高約３０～８５mに存在していたが、１９７１年に倉瀬戸古墳群調査団によって発掘調査をうけ現存しない。１、２号墳は北に延びる丘陵の屋根上に位置し、標高約６５～９０mに存在し、主軸を等高線に平行させ、南西に開口する両袖単室の横穴式石室を埋葬施設にもつ。３、４、９号墳は１、２号墳が存在する丘陵の標高約３０～３５mに分布し、３、９号墳は、西に開口する両袖複室であり、４号墳は南に開口する両袖複室で、ともに横穴式石室を埋葬施設にもつ。５、６、７号墳は３、４、９号墳が存在する丘陵の東側の谷間の小起伏部、標高約３８～４５mに分布し、東から南東に開口する両袖単室の横穴式石室を埋葬施設にもつ。８号墳は１、２号墳が存在する丘陵の東側の谷を挟んだ丘陵の屋根稜線上、標高６５mに位置し、南に開口する両袖単室の横穴式石室を埋葬施設にもつ。",
+  "１０～１６号墳は８号墳が存在する丘陵の両側の谷を挟んだ丘陵の東側斜面に位置し、標高６５～８５mに存在する。１１～１３号墳は谷に向かって東に開口し、１０号墳、１４～１６号墳は同じく谷に向かって南東に開口する。１０～１６号墳はすべて両袖単室の横穴式石室を埋葬施設にもつ。１０～１５号墳の石室の残存状態は良好であったが、１９８１年に１０～１６号墳の存在する丘陵の東側の谷に砂防ダムが建設されたことによって、１３号墳は発掘調査をうけないまま破壊され、また、１５墳は墳丘を削られている。B群(仮称)は８号墳の存在する丘陵の東側の谷を挟んだ丘陵上に位置し、標高約１１０～１２０mに存在する円墳である。１号墳は尾根稜線上に位置し、２号墳は尾根稜線に近い南側のかなり急な斜面に位置し、ともにほぼ南に開口する両袖単室の横穴式石室埋葬施設にもつ。"
+ ]
+}</script>
 <script>
-(function(){
-  var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
-  function openD(){drawer.classList.add('open');scrim.classList.add('open');}
-  function closeD(){drawer.classList.remove('open');scrim.classList.remove('open');}
-  document.getElementById('tocOpen').addEventListener('click',openD);
-  document.getElementById('tocClose').addEventListener('click',closeD);
-  scrim.addEventListener('click',closeD);
-  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeD);});
+{
+const D=JSON.parse(document.getElementById('kdata').textContent);
+const T=D.tombs;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const live=t=>t.status==='exists'||t.status==='damaged'||t.status==='excavated';
+const col=t=>live(t)?'var(--live)':t.status==='lost81'?'#6b6b6b':'var(--lost)';
+const ST={exists:'現存',excavated:'学術調査（2000年報告）・現存',damaged:'現存（墳丘削平）',lost71:'発掘調査済み（1971年）・現存しない',lost81:'未調査のまま破壊（1981年）'};
+const num=(v,u)=>v==null?'—':v.toFixed(2)+u;
+const PD=[['ⅢA期','6世紀中頃','6世紀中頃','6世紀中頃','群集墳が形成される段階。小型の腰石を使った縦長長方形の石室（1類）が中心。'],['ⅢB期','6世紀後半','6世紀後半','6世紀後半','古墳の築造数が急増し、玄室長が最大になる段階。2類石室が主流で、玄室長幅比は多くが1.5を超える。腰石が大型化し、複室の石室も造られる。'],['ⅣA期','6世紀末〜7世紀初頭','6世紀末','7世紀初頭','玄室長が短くなり、正方形の玄室（4類）が広がる段階。油山で群集墳の築造が最も盛んで、墓域が拡大する。'],['ⅣB期','7世紀前半','7世紀前半','7世紀前半','玄室長がさらに短くなり、腰石も小型化する。縦長長方形の玄室は消え、正方形の玄室（5類）だけになる。'],['Ⅴ・Ⅵ期','7世紀中頃〜後半','7世紀中頃','7世紀後半','横長の玄室をもつ石室（7類）や土壙墓が現れる段階。石室の縮小が進み、古代の火葬墓・土壙墓へ移っていく。']];
+const PCOL=['#1f3a5f','#2f7391','#4f8f55','#c9871a','#a8432f'];
+const pname=t=>t.p===t.p2?PD[t.p][0]:PD[t.p][0].replace('期','')+'〜'+PD[t.p2][0];
+const pdate=t=>t.p===t.p2?PD[t.p][1]:PD[t.p][2]+'〜'+PD[t.p2][3];
 
-  // back to top
-  var toTop=document.getElementById('toTop');
-  window.addEventListener('scroll',function(){
-    if(window.scrollY>600) toTop.classList.add('show'); else toTop.classList.remove('show');
-  },{passive:true});
-  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+$('envText').innerHTML=D.env.map(p=>`<p>${esc(p)}</p>`).join('');
 
-  // smooth anchor scroll with header offset
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var id=a.getAttribute('href').slice(1),el=document.getElementById(id);
-      if(el){e.preventDefault();var y=el.getBoundingClientRect().top+window.scrollY-56;
-        window.scrollTo({top:y,behavior:'smooth'});history.replaceState(null,'','#'+id);}
-    });
-  });
+const TL=[['1971年','宅地造成に伴い、倉瀬戸古墳群調査団（別府大学文学部考古学研究室・賀川光夫）が1〜9号墳を発掘調査。跡地は住宅地となる。',1],['1973年','報告書『福岡市片江 倉瀬戸古墳群 付・駄ヶ原古墳群』（倉瀬戸古墳群調査団）刊行。'],['1981年','東側の谷に砂防ダムを建設。13号墳が未調査のまま消滅し、15号墳の墳丘が削平される。',1],['1983年','福岡大学歴史研究部考古学班『七隈』20号で、丘陵上部で新たに確認した2基（B支群）を報告。'],['1984年','同『七隈』21号で、10〜16号墳の現状調査（墳丘・石室の実測）を報告。'],['2000年','福岡大学人文学部考古学研究室が10・11号墳を学術調査として発掘し、『倉瀬戸古墳群Ⅱ―A10・11号墳の調査―』を刊行。開発に伴う調査ではなく、墳丘・石室は現存する。'],['2023年','油山古墳群の各古墳群について現状調査報告書（改訂版）をまとめる。'],['2024年','永山亮「油山山麓古墳群における横穴式石室変遷の一試案」（『七隈史学』第26号）で、倉瀬戸古墳群の石室がⅢA期〜Ⅴ・Ⅵ期に位置づけられる。'],['2026年11月','現地で石室を撮影し、報告書を改訂。本ページを公開。']];
+$('tl').innerHTML=TL.map(x=>`<li${x[2]?' class="x"':''}><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
 
-  // Lightbox with zoom & pan
-  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),
-      lbCap=document.getElementById('lbCap'),lbStage=document.getElementById('lbStage');
-  var scale=1,tx=0,ty=0,start=null,pinch=null;
-  function apply(){lbImg.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
-  function reset(){scale=1;tx=0;ty=0;apply();document.getElementById('lbZoom').textContent='拡大 +';}
-  function open(src,cap){lbImg.src=src;lbImg.alt=cap;lbCap.textContent=cap;reset();
-    lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
-  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';lbImg.src='';}
-  document.querySelectorAll('.fig-btn').forEach(function(b){
-    b.addEventListener('click',function(){open(b.getAttribute('data-src'),b.getAttribute('data-cap'));});
-  });
-  document.getElementById('lbClose').addEventListener('click',close);
-  document.getElementById('lbZoom').addEventListener('click',function(){
-    scale=(scale>1?1:2.4);if(scale===1){tx=0;ty=0;}apply();this.textContent=scale>1?'戻す −':'拡大 +';
-  });
-  lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbStage)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+/* map */
+{
+const m=$('map');let g='';
+g+=`<path d="M210 120 Q300 112 306 160 L304 240 Q300 300 292 320 L268 395 Q248 404 226 392 L206 330 Q186 300 184 280 Q190 200 200 140 Z" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>`;
+g+=`<path d="M232 130 L300 130 L300 250 L292 312 L240 312 L200 282 L196 270 Z" fill="#e7e2d8" opacity=".7"/>`;
+g+=`<text x="240" y="250" font-size="7.5" fill="#565656">宅地（1971年造成）</text>`;
+g+=`<ellipse cx="251" cy="457" rx="22" ry="27" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>`;
+g+=`<line x1="256" y1="352" x2="300" y2="352" stroke="#2e5d7a" stroke-width="3"/><text x="262" y="348" font-size="7" fill="#2e5d7a">砂防ダム（1981）</text>`;
+g+=`<text x="170" y="250" font-size="10" font-weight="700" fill="#1a1a1a">A支群</text><text x="186" y="440" font-size="10" font-weight="700" fill="#1a1a1a">B支群</text>`;
+g+=`<g transform="translate(176 140)"><path d="M0 14 L5 0 L10 14 L5 10 Z" fill="#1a1a1a"/><text x="5" y="24" font-size="8" text-anchor="middle">北</text></g>`;
+T.forEach(t=>{const [x,y]=t.pos;const href=(live(t)||t.status==='lost81')?'#'+t.id:'#lost';let arr='';
+ if(t.az!=null){const a=t.az*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),x1=x+dx*5.5,y1=y+dy*5.5,x2=x+dx*13,y2=y+dy*13,px=-dy,py=dx;
+  arr=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1a1a" stroke-width="1.3"/><path d="M${x2+dx*3} ${y2+dy*3} L${x2+px*2.2} ${y2+py*2.2} L${x2-px*2.2} ${y2-py*2.2} Z" fill="#1a1a1a"/>`;}
+ const lab=t.group==='B'?'B'+t.no:t.no;
+ g+=`<a class="mk" href="${href}" aria-label="${esc(t.label)}（${ST[t.status]}）"><title>${esc(t.label)}（${ST[t.status]}）</title>${arr}<circle cx="${x}" cy="${y}" r="5.6" fill="${col(t)}" stroke="#fff" stroke-width="1"/><text x="${x}" y="${y+2.4}" font-size="${String(lab).length>1?5.2:6.4}" font-weight="700" text-anchor="middle" fill="#fff">${lab}</text></a>`;});
+m.innerHTML=g;
+}
 
-  // double tap to zoom
-  var lastTap=0;
-  lbStage.addEventListener('click',function(e){
-    var now=Date.now();
-    if(now-lastTap<300){scale=(scale>1?1:2.4);if(scale===1){tx=0;ty=0;}apply();
-      document.getElementById('lbZoom').textContent=scale>1?'戻す −':'拡大 +';}
-    lastTap=now;
-  });
-  // drag pan (mouse + 1 finger)
-  lbImg.addEventListener('mousedown',function(e){if(scale<=1)return;start={x:e.clientX-tx,y:e.clientY-ty};e.preventDefault();});
-  window.addEventListener('mousemove',function(e){if(start){tx=e.clientX-start.x;ty=e.clientY-start.y;apply();}});
-  window.addEventListener('mouseup',function(){start=null;});
-  lbImg.addEventListener('touchstart',function(e){
-    if(e.touches.length===1&&scale>1){start={x:e.touches[0].clientX-tx,y:e.touches[0].clientY-ty};}
-    else if(e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;
-      pinch={d:Math.hypot(dx,dy),s:scale};}
-  },{passive:true});
-  lbImg.addEventListener('touchmove',function(e){
-    if(pinch&&e.touches.length===2){var dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;
-      scale=Math.min(5,Math.max(1,pinch.s*Math.hypot(dx,dy)/pinch.d));if(scale===1){tx=0;ty=0;}apply();e.preventDefault();}
-    else if(start&&e.touches.length===1&&scale>1){tx=e.touches[0].clientX-start.x;ty=e.touches[0].clientY-start.y;apply();e.preventDefault();}
-  },{passive:false});
-  lbImg.addEventListener('touchend',function(e){if(e.touches.length===0){start=null;pinch=null;}});
-})();
+/* stone chamber reader */
+const TERMS={
+yokoana:['横穴式石室','側面に羨道を設けた埋葬施設で、閉塞を開いて追葬が可能。北部九州では4世紀末に導入され、6〜7世紀の群集墳で普遍化する。'],
+genshitsu:['玄室（げんしつ）','遺骸を安置する主室。倉瀬戸古墳群の玄室は幅約1.5〜2m、奥行き約1.0〜3.1m。'],
+sendo:['羨道（せんどう）','玄室に至る通路部。10号墳の羨道長約2.6mが群中最長。'],
+sode:['袖石（そでいし）','玄門の両側に立てる石。玄室幅が羨道幅より左右とも広く、両側に袖部をもつ形式を両袖式という。'],
+genmon:['玄門（げんもん）','玄室と羨道の境界部。袖石と楣石で構成される。'],
+okukabe:['奥壁（おくかべ）','玄室の最奥壁。腰石に大型石材を据えることが多い。'],
+sokuheki:['側壁（そくへき）','玄室の左右壁。入口から奥壁に向かって右側壁・左側壁と呼称する。'],
+zenpeki:['前壁（ぜんぺき）','玄室の玄門側の壁。楣石の上に石材を積む。'],
+koshi:['腰石（こしいし）','壁体最下段に据える大型石材。腰石の大きさ・数は編年や地域性の指標となる。14号墳の奥壁腰石は約180×100cm。'],
+mochi:['持ち送り（もちおくり）','上段ほど石材を内側へせり出させて積む技法。天井部を狭め、玄室は穹窿状を呈する。11号墳で顕著。'],
+chikara:['力石（ちからいし）','隅角部で隣接する壁体にまたがって架ける石材。壁体の外倒れを防ぐ。'],
+kuri:['栗石（くりいし）','壁体石材の間隙や裏込めに詰める小礫。'],
+tenjo:['天井石（てんじょういし）','玄室上部を覆う石材。倉瀬戸古墳群では1枚で覆うものが多い。'],
+shikimi:['梱石（しきみいし）','玄門部の床面に敷き渡す石材。玄室と羨道の境界を画する。'],
+magusa:['楣石（まぐさいし）','玄門上部に架け渡す横長の石材。B支群2号墳では長さ130cmの大型石材を用いる。']};
+const GLOSS_EXTRA=[['単室・複室','玄室のみからなる石室を単室、玄室の前に前室を設けたものを複室という。倉瀬戸古墳群では3・4・9号墳が複室。'],['開口方向','石室主軸の開口側の方位。S40°Eは南から東へ40°を示す。'],['須恵器（すえき）','朝鮮半島系の技術による窖窯焼成の硬質土器。型式変化が古墳の時期決定の基準となる。本ページの期区分（ⅢA期〜Ⅴ・Ⅵ期）は須恵器編年に対応する。'],['表採（ひょうさい）','地表面での遺物採集。'],['群集墳','6世紀中頃〜7世紀に、小型円墳が数十〜数百基単位で密集して築かれた古墳群。']];
+{
+const P=$('planSvg'),S=$('secSvg');
+const part=(k,inner,hl)=>`<g class="part" data-k="${k}" tabindex="0" role="button" aria-label="${TERMS[k][0]}">${inner}${hl}</g>`;
+let p='';
+p+=part('genshitsu',`<rect x="70" y="30" width="140" height="150" fill="#f3efe7"/>`,`<rect class="hl" x="70" y="30" width="140" height="150" fill="transparent"/>`);
+p+=part('sendo',`<rect x="118" y="186" width="44" height="100" fill="#f3efe7"/>`,`<rect class="hl" x="118" y="186" width="44" height="100" fill="transparent"/>`);
+p+=part('okukabe',`<rect x="62" y="22" width="156" height="12" fill="#a39b8e"/>`,`<rect class="hl" x="62" y="18" width="156" height="20" fill="transparent"/>`);
+p+=part('sokuheki',`<rect x="62" y="30" width="12" height="154" fill="#b8b0a3"/><rect x="206" y="30" width="12" height="154" fill="#b8b0a3"/>`,`<rect class="hl" x="56" y="34" width="22" height="146" fill="transparent"/><rect class="hl" x="202" y="34" width="22" height="146" fill="transparent"/>`);
+p+=part('zenpeki',`<rect x="62" y="178" width="50" height="10" fill="#b8b0a3"/><rect x="168" y="178" width="50" height="10" fill="#b8b0a3"/>`,`<rect class="hl" x="62" y="174" width="50" height="18" fill="transparent"/><rect class="hl" x="168" y="174" width="50" height="18" fill="transparent"/>`);
+p+=part('sode',`<rect x="106" y="176" width="14" height="16" fill="#7d7468"/><rect x="160" y="176" width="14" height="16" fill="#7d7468"/>`,`<rect class="hl" x="102" y="172" width="22" height="24" fill="transparent"/><rect class="hl" x="156" y="172" width="22" height="24" fill="transparent"/>`);
+p+=part('genmon',`<rect x="120" y="178" width="40" height="12" fill="#fff" stroke="#7a2e2e" stroke-dasharray="3 2"/>`,`<rect class="hl" x="120" y="174" width="40" height="20" fill="transparent"/>`);
+p+=part('shikimi',`<rect x="120" y="185" width="40" height="7" rx="1.5" fill="#6f665a"/>`,`<rect class="hl" x="118" y="182" width="44" height="13" fill="transparent"/>`);
+p+=`<rect x="112" y="186" width="8" height="100" fill="#b8b0a3"/><rect x="160" y="186" width="8" height="100" fill="#b8b0a3"/>`;
+p+=`<g font-family="Zen Kaku Gothic New" font-size="12" fill="#1a1a1a" pointer-events="none"><text x="140" y="110" text-anchor="middle" font-weight="700">玄室</text><text x="140" y="250" text-anchor="middle" font-weight="700">羨道</text><text x="140" y="14" text-anchor="middle">奥壁</text><text x="20" y="110">側壁</text><text x="232" y="110">側壁</text><text x="72" y="206">袖石</text><text x="190" y="206">袖石</text><text x="140" y="298" text-anchor="middle">入口</text><text x="140" y="206" text-anchor="middle" font-size="10.5">梱石</text></g>`;
+P.innerHTML=p;
+let s='';
+const course=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${f||'#c9c3b8'}" stroke="#8d8578"/>`;
+s+=`<rect x="0" y="212" width="340" height="38" fill="#e4dccd"/>`;
+let bg='';[[40,150],[46,118],[54,90],[64,64]].forEach(([x,y],i)=>{for(let k=0;k<4;k++){bg+=course(x+k*(36-i*3)+i*2,y,32-i*3,26-i*2,'#ddd7cc');}});
+s+=`<g opacity=".9">${bg}</g>`;
+s+=part('koshi',course(28,178,52,34,'#a39b8e')+course(82,180,50,32,'#a39b8e')+course(134,182,44,30,'#a39b8e'),`<rect class="hl" x="24" y="174" width="158" height="42" fill="transparent"/>`);
+s+=part('okukabe',course(24,146,30,30)+course(30,116,28,28)+course(38,90,26,24)+course(48,66,24,22),`<rect class="hl" x="20" y="62" width="56" height="116" fill="transparent"/>`);
+s+=part('kuri',`<circle cx="60" cy="146" r="4" fill="#8d8578"/><circle cx="96" cy="150" r="3.5" fill="#8d8578"/><circle cx="132" cy="152" r="4" fill="#8d8578"/><circle cx="66" cy="117" r="3.5" fill="#8d8578"/>`,`<rect class="hl" x="54" y="138" width="86" height="20" fill="transparent"/>`);
+s+=part('mochi',`<path d="M36 176 L44 146 L50 116 L60 90 L72 66" fill="none" stroke="#7a2e2e" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M178 180 L176 150 L170 120 L162 94 L150 70" fill="none" stroke="#7a2e2e" stroke-width="2.2" stroke-dasharray="4 3"/>`,`<rect class="hl" x="30" y="60" width="22" height="118" fill="transparent"/><rect class="hl" x="148" y="64" width="34" height="118" fill="transparent"/>`);
+s+=part('tenjo',`<rect x="56" y="40" width="120" height="26" rx="6" fill="#8d8578"/>`,`<rect class="hl" x="52" y="36" width="128" height="34" fill="transparent"/>`);
+s+=`<rect x="160" y="96" width="22" height="116" fill="#c9c3b8" stroke="#8d8578"/>`;
+s+=part('magusa',`<rect x="176" y="118" width="58" height="18" rx="3" fill="#7d7468"/>`,`<rect class="hl" x="172" y="112" width="66" height="28" fill="transparent"/>`);
+s+=part('genmon',`<rect x="182" y="136" width="20" height="76" fill="#fff" stroke="#7a2e2e" stroke-dasharray="3 2"/>`,`<rect class="hl" x="180" y="136" width="24" height="76" fill="transparent"/>`);
+s+=part('shikimi',`<rect x="180" y="203" width="26" height="10" rx="2" fill="#6f665a"/>`,`<rect class="hl" x="176" y="199" width="34" height="18" fill="transparent"/>`);
+s+=part('sendo',`<rect x="202" y="140" width="130" height="72" fill="#f3efe7"/><rect x="232" y="124" width="46" height="16" rx="3" fill="#a39b8e"/><rect x="280" y="128" width="46" height="14" rx="3" fill="#a39b8e"/>`,`<rect class="hl" x="202" y="122" width="132" height="90" fill="transparent"/>`);
+s+=`<g font-family="Zen Kaku Gothic New" font-size="12" fill="#1a1a1a" pointer-events="none"><text x="116" y="32" text-anchor="middle">天井石</text><text x="104" y="140" text-anchor="middle" font-weight="700">玄室</text><text x="268" y="184" text-anchor="middle" font-weight="700">羨道</text><text x="206" y="112">楣石</text><text x="104" y="234" text-anchor="middle">腰石</text><text x="193" y="230" text-anchor="middle">梱石</text><text x="300" y="232" text-anchor="middle">← 入口</text></g>`;
+S.innerHTML=s;
+const show=k=>{const t=TERMS[k];document.querySelectorAll('.part').forEach(e=>e.classList.toggle('on',e.dataset.k===k));$('term').innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p><small>図のほかの部分も選択すると説明を表示する。</small>`;};
+document.querySelectorAll('.part').forEach(e=>{e.addEventListener('click',()=>show(e.dataset.k));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(e.dataset.k);}});});
+$('term').innerHTML=`<h3>${TERMS.yokoana[0]}</h3><p>${TERMS.yokoana[1]}</p><small>図の各部を選択すると、ここに説明を表示する。</small>`;
+$('gloss').innerHTML=Object.values(TERMS).concat(GLOSS_EXTRA).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+}
+
+/* tombs */
+const LV=T.filter(t=>live(t)||t.status==='lost81');
+$('cards').innerHTML=LV.map(t=>`<a class="card" href="#${t.id}"><b>${esc(t.label)}</b><span><i style="background:${col(t)}"></i>${ST[t.status]}${t.elev!=null?'・標高'+t.elev+'m':''}</span></a>`).join('');
+const fig=(src,cap,cls)=>`<figure class="${cls||''}"><img src="images/${src}.jpg" alt="${esc(cap)}" loading="lazy" data-cap="${esc(cap)}"><figcaption class="cap">${esc(cap)}</figcaption></figure>`;
+$('tombList').innerHTML=LV.map(t=>{
+ const chips=[`<span class="chip s-${t.status}">${ST[t.status]}</span>`];
+ if(t.elev!=null)chips.push(`<span class="chip">標高 ${t.elev}m</span>`);
+ if(t.diam!=null)chips.push(`<span class="chip">墳丘 ${t.diam}${t.diam2?'×'+t.diam2:''}m</span>`);
+ if(t.type)chips.push(`<span class="chip">${esc(t.type)}・両袖式</span>`);
+ if(t.dirtxt)chips.push(`<span class="chip">開口 ${esc(t.dirtxt)}</span>`);
+ const gal=[...(t.plan?[fig(t.plan,t.label+'の石室実測図','dr wide')]:[]),...(t.extra||[]).map(p=>fig(p[0],p[1],'dr wide')),...t.photos.map(p=>fig(p[0],p[1]))].join('');
+ const rows=[['玄室の奥行き（主軸長）',t.L],['奥壁の幅',t.back],['左側壁の長さ',t.left],['右側壁の長さ',t.right],['前壁の幅',t.front],['玄室の高さ',t.h]].filter(r=>r[1]!=null);
+ const tbx=(t.glen!=null?`<tr><th>玄室長（左右側壁の平均）</th><td>${num(t.glen,'m')}</td></tr>`:'')+(t.gratio!=null?`<tr><th>玄室長幅比（玄室長÷奥壁幅）</th><td>${t.gratio.toFixed(2)}</td></tr>`:'');
+ const tbl=rows.length?`<table class="dt"><tbody>${rows.map(r=>`<tr><th>${r[0]}</th><td>${num(r[1],'m')}</td></tr>`).join('')}${t.area!=null?`<tr><th>玄室面積（概算）</th><td>${t.area}㎡</td></tr>`:''}${tbx}</tbody></table>`:'';
+ const chr=t.pbasis?`<div class="chrono"><h4>石室の編年</h4>${t.p!=null?`<p class="pv">${pname(t)}<small>${pdate(t)}ごろ${t.pbasis==='est'?'・推定':''}</small></p>`:''}<p>${t.pbasis==='paper'?`永山（2024）で${pname(t)}・${esc(t.pcls)}に比定（${esc(t.pwhy)}）。`:t.pbasis==='est'?`本ページの推定：${esc(t.pwhy)}。`:esc(t.pwhy)+'。'} <a href="#chrono">編年の説明</a></p></div>`:'';
+ const rep=t.text.length?`<details class="rep"><summary>報告書の本文を読む</summary><div class="in">${t.text.map(s=>`<h5>${esc(s[0])}</h5>${s[1].map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}</div></details>`:'';
+ return `<article class="tomb" id="${t.id}"><div class="tomb-h"><h3>${esc(t.label)}</h3></div><div class="chips">${chips.join('')}</div>
+ <div class="tgrid"><div>${t.note?`<p class="note">${esc(t.note)}</p>`:''}${chr}${t.look.length?`<div class="look"><h4>観察所見</h4><ul>${t.look.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${tbl}${rep}<p class="src">${esc(t.src)}${t.photos.length?'／写真：2026年11月撮影':''}</p></div>
+ <div>${gal?`<div class="gal">${gal}</div>`:''}</div></div></article>`;}).join('');
+
+/* lost table */
+{
+const L=T.filter(t=>t.status==='lost71');
+$('lostTable').innerHTML=`<thead><tr><th>古墳</th><th>石室</th><th>標高</th><th>墳丘径</th><th>開口方向</th><th>玄室奥行き</th><th>奥壁幅</th><th>玄室面積</th></tr></thead><tbody>${L.map(t=>`<tr><td>${t.label}</td><td>${t.type}</td><td>${t.elev}m</td><td>${t.diam!=null?t.diam+'m':'—'}</td><td>${t.dirtxt||'—'}</td><td>${num(t.L,'m')}</td><td>${num(t.back,'m')}</td><td>${t.area!=null?t.area+'㎡':'—'}</td></tr>`).join('')}</tbody>`;
+}
+
+/* aerial markers: 分布図座標→写真座標（8号墳の＋を基準、倍率1.5） */
+{const A8=[217.5,329.5],P8=[279,303],S=1.5;let g='';
+ T.forEach(t=>{const x=A8[0]+(t.pos[0]-P8[0])*S,y=A8[1]+(t.pos[1]-P8[1])*S;const href=(live(t)||t.status==='lost81')?'#'+t.id:'#lost';const lab=t.group==='B'?'B'+t.no:String(t.no);let arr='';
+  if(t.az!=null){const a=t.az*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),x1=x+dx*10,y1=y+dy*10,x2=x+dx*19,y2=y+dy*19,px=-dy,py=dx;arr=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="2.2"/><path d="M${x2+dx*5} ${y2+dy*5} L${x2+px*3.6} ${y2+py*3.6} L${x2-px*3.6} ${y2-py*3.6} Z" fill="#fff"/>`;}
+  g+=`<a class="mk" href="${href}" aria-label="${esc(t.label)}（${ST[t.status]}）"><title>${esc(t.label)}（${ST[t.status]}）</title>${arr}<circle cx="${x}" cy="${y}" r="9" fill="${col(t)}" stroke="#fff" stroke-width="1.8"/><text x="${x}" y="${y+3.8}" font-size="${lab.length>1?8.5:10.5}" font-weight="700" text-anchor="middle" fill="#fff" font-family="Zen Kaku Gothic New,sans-serif">${lab}</text></a>`;});
+ g+=`<text x="12" y="34" font-size="22" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="Zen Kaku Gothic New,sans-serif">↑北</text><text x="40" y="250" font-size="17" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="Zen Kaku Gothic New,sans-serif">A支群</text><text x="215" y="545" font-size="17" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="Zen Kaku Gothic New,sans-serif">B支群</text>`;
+ $('aerSvg').innerHTML=g;}
+/* hero view */
+{const sv=v=>{$('vAer').setAttribute('aria-pressed',v==='a');$('vMap').setAttribute('aria-pressed',v==='m');$('aerBox').hidden=v!=='a';$('mapBox').hidden=v!=='m';};$('vAer').addEventListener('click',()=>sv('a'));$('vMap').addEventListener('click',()=>sv('m'));}
+/* chart */
+{
+const svg=$('chartSvg');let mode='diam',cmode='per',lastW=0;
+const AVG={elev:83,diam:10,area:4};
+const pc=t=>t.p==null?'#bdbdbd':PCOL[t.p2];
+const legend=()=>{$('clegend').innerHTML=cmode==='per'?PD.map((d,i)=>`<span><i style="background:${PCOL[i]}"></i>${d[0]}</span>`).join('')+`<span><i class="o" style="border-color:#666"></i>白抜き＝推定</span><span><i style="background:#bdbdbd"></i>時期不明</span>`:`<span><i style="background:var(--lost)"></i>発掘調査後、現存しない</span><span><i style="background:var(--live)"></i>現存</span><span><i style="background:#6b6b6b"></i>未調査のまま破壊</span>`;};
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;lastW=W;const sm=W<520;
+ const ml=sm?40:52,mr=16,mt=26,mb=sm?44:50,pw=W-ml-mr,ph=H-mt-mb;
+ const per=mode==='per';const xmax=mode==='diam'?20:mode==='area'?7:5,ymax=130;
+ const X=v=>ml+v/xmax*pw,Y=v=>mt+ph-v/ymax*ph;
+ let g='';
+ if(per)PD.forEach((d,i)=>{g+=`<rect x="${X(i)}" y="${mt}" width="${pw/5}" height="${ph}" fill="${PCOL[i]}" opacity="${i%2?0.07:0.12}"/><text x="${X(i+.5)}" y="${mt+ph+18}" text-anchor="middle" font-size="${sm?11:13}" font-weight="700" fill="${PCOL[i]}">${d[0]}</text><text x="${X(i+.5)}" y="${mt+ph+33}" text-anchor="middle" font-size="${sm?9:11}" fill="#565656">${sm?d[1].replace('7世紀','7c').replace('6世紀','6c'):d[1]}</text>`;});
+ for(let v=0;v<=ymax;v+=sm?20:10){g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececea"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#565656">${v}</text>`;}
+ if(!per){const xs=mode==='diam'?[0,5,10,15,20]:[0,1,2,3,4,5,6,7];
+ xs.forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${mt+ph}" y2="${mt+ph+5}" stroke="#565656"/><text x="${X(v)}" y="${mt+ph+19}" text-anchor="middle" font-size="12" fill="#565656">${v}</text>`;});}
+ g+=`<line x1="${ml}" x2="${W-mr}" y1="${mt+ph}" y2="${mt+ph}" stroke="#1a1a1a"/><line x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}" stroke="#1a1a1a"/>`;
+ g+=`<text x="${ml}" y="${mt-3}" font-size="12" fill="#565656">標高（m）</text>`+(per?'':`<text x="${W-mr}" y="${H-6}" text-anchor="end" font-size="12" fill="#565656">${mode==='diam'?'墳丘径（m）':'玄室面積（㎡）'}</text>`);
+ if(!per){const av=AVG[mode];g+=`<line x1="${X(av)}" x2="${X(av)}" y1="${mt}" y2="${mt+ph}" stroke="#d0342c" stroke-width="1.5"/>`;}
+ g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(AVG.elev)}" y2="${Y(AVG.elev)}" stroke="#d0342c" stroke-width="1.5" ${per?'stroke-dasharray="5 4"':''}/><text x="${W-mr-4}" y="${Y(AVG.elev)-6}" text-anchor="end" font-size="12" fill="#d0342c" paint-order="stroke" stroke="#fff" stroke-width="4">全域平均${per?'標高':''}</text>`;
+ const placed=[];const labs=[];const rr=sm?9:11;
+ T.forEach(t=>{const v=per?(t.p==null?null:(t.p+t.p2)/2+.5):t[mode];if(v==null||t.elev==null)return;const lab=t.group==='B'?'B'+t.no:String(t.no);
+  let cx=X(v);const cy=Y(t.elev);let k=0;while(placed.some(q=>Math.abs(q[0]-cx)<rr*2&&Math.abs(q[1]-cy)<rr*2)&&k<8){k++;cx=X(v)+(k%2?1:-1)*Math.ceil(k/2)*(rr*2+1);}placed.push([cx,cy]);
+  if(per&&t.p!==t.p2)g+=`<line x1="${X(t.p+.5)}" x2="${X(t.p2+.5)}" y1="${cy}" y2="${cy}" stroke="${pc(t)}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+  const c=(cmode==='per'||per)?pc(t):col(t);const est=(cmode==='per'||per)&&t.pbasis==='est';
+  const ps=t.p==null?'':(t.p===t.p2?PD[t.p][0]:PD[t.p][0].replace('期','')+'〜'+PD[t.p2][0]).replace('期','');
+  if(!per&&cmode==='per'&&ps)labs.push({cx,cy,s:ps+(t.pbasis==='est'?'?':''),c:pc(t)});
+  g+=`<g class="pt" data-id="${t.id}" tabindex="0" role="button" aria-label="${esc(t.label)}"><circle cx="${cx}" cy="${cy}" r="${est?rr-1:rr}" fill="${est?'#fff':c}" stroke="${est?c:'#fff'}" stroke-width="${est?2.5:1.5}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="${lab.length>1?10:11}" font-weight="700" fill="${est?c:'#fff'}">${lab}</text></g>`;});
+ {const fs=sm?10:11,boxes=placed.map(q=>[q[0]-rr,q[1]-rr,q[0]+rr,q[1]+rr]);const hit=b=>b[0]<ml||b[2]>W-mr||b[1]<mt||b[3]>mt+ph||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+ labs.forEach(l=>{const w=[...l.s].reduce((s,ch)=>s+(ch.charCodeAt(0)>0x2000?fs*1.02:fs*.62),0)+4,h=fs+2;const cand=[[l.cx+rr+3,l.cy-h/2],[l.cx-rr-3-w,l.cy-h/2],[l.cx-w/2,l.cy-rr-2-h],[l.cx-w/2,l.cy+rr+2],[l.cx+rr+2,l.cy-rr-h],[l.cx+rr+2,l.cy+rr],[l.cx-rr-2-w,l.cy-rr-h],[l.cx-rr-2-w,l.cy+rr]];
+  let pos=cand.find(c=>!hit([c[0],c[1],c[0]+w,c[1]+h]));let lead='';if(!pos){for(let d=2;d<5&&!pos;d++){pos=[[l.cx+rr*d,l.cy-rr*d],[l.cx+rr*d,l.cy+rr*(d-1)],[l.cx-rr*d-w,l.cy-rr*d],[l.cx-rr*d-w,l.cy+rr*(d-1)]].find(c=>!hit([c[0],c[1],c[0]+w,c[1]+h]));}if(pos)lead=`<line x1="${l.cx}" y1="${l.cy}" x2="${pos[0]+(pos[0]>l.cx?0:w)}" y2="${pos[1]+h/2}" stroke="${l.c}" stroke-width="1"/>`;else pos=cand[0];}
+  boxes.push([pos[0],pos[1],pos[0]+w,pos[1]+h]);g=lead+g+`<text x="${pos[0]+1}" y="${pos[1]+h-3}" font-size="${fs}" font-weight="700" fill="${l.c}" paint-order="stroke" stroke="#fff" stroke-width="3">${l.s}</text>`;});}
+ svg.innerHTML=g;
+ svg.querySelectorAll('.pt').forEach(e=>{const f=()=>{const t=T.find(x=>x.id===e.dataset.id);const pv=t.p!=null?`・${pname(t)}（${pdate(t)}ごろ${t.pbasis==='est'?'・推定':''}）`:'・時期不明';const v=per?'':mode==='diam'?'・墳丘径'+t.diam+'m':'・玄室面積'+t.area+'㎡';$('pick').innerHTML=`<b>${esc(t.label)}</b>：標高${t.elev}m${v}${pv}（${ST[t.status]}）${live(t)?` <a href="#${t.id}">記録を見る</a>`:''}`;};e.addEventListener('click',f);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){f();}});});
+};
+const ro=new ResizeObserver(()=>{if(svg.clientWidth!==lastW)draw();});ro.observe(svg);
+const setMode=mo=>{mode=mo;[['tabDiam','diam'],['tabArea','area'],['tabPer','per']].forEach(a=>$(a[0]).setAttribute('aria-pressed',a[1]===mo));if(mo==='per')setC('per',true);$('pick').textContent='点を選択すると詳細を表示する。';draw();};
+const setC=(c,quiet)=>{cmode=c;$('colSt').setAttribute('aria-pressed',c==='st');$('colPer').setAttribute('aria-pressed',c==='per');legend();if(!quiet)draw();};
+$('tabDiam').addEventListener('click',()=>setMode('diam'));$('tabArea').addEventListener('click',()=>setMode('area'));$('tabPer').addEventListener('click',()=>setMode('per'));
+$('colSt').addEventListener('click',()=>{if(mode==='per')return;setC('st');});$('colPer').addEventListener('click',()=>setC('per'));
+legend();draw();
+/* period table */
+$('ptab').innerHTML=PD.map((d,i)=>{const ts=T.filter(t=>t.p!=null&&t.p<=i&&i<=t.p2);
+ return `<tr><td class="pn"><i style="background:${PCOL[i]}"></i>${d[0]}</td><td class="dt2">${d[1]}</td><td>${d[4]}</td><td>${ts.length?ts.map(t=>`<span style="color:${PCOL[t.p2]}">${t.pbasis==='est'?'○':'●'}</span><a href="${live(t)?'#'+t.id:'#lost'}">${esc(t.label)}</a>${t.p!==t.p2?'（'+pname(t)+'）':''}・${t.elev}m`).join('<br>'):'—'}</td></tr>`;}).join('');
+}
+
+/* all-tombs table (sortable) */
+{
+const cols=[['古墳','lab','s'],['支群','grp','s'],['現状','st','s'],['標高(m)','elev','n'],['墳丘径(m)','diam','n'],['石室','type','s'],['玄室長(m)','glen','n'],['奥壁幅(m)','back','n'],['長幅比','gratio','n'],['玄室面積(㎡)','area','n'],['開口方向','dirtxt','s'],['時期','pk','n']];
+const STS={exists:'現存',damaged:'現存（墳丘削平）',excavated:'2000年調査・現存',lost71:'1971年調査・消滅',lost81:'未調査・消滅'};
+const rows=T.map((t,i)=>({i,t,lab:t.label,ord:(t.group==='B'?100:0)+t.no,grp:t.group,st:STS[t.status],elev:t.elev,diam:t.diam,type:t.type||'',glen:t.glen,back:t.back,gratio:t.gratio,area:t.area,dirtxt:t.dirtxt||'',pk:t.p==null?null:t.p+(t.p2-t.p)/2}));
+let key='lab',dir=1;
+const cell=(r,c)=>{const v=r[c[1]];
+ if(c[1]==='lab')return `<a href="${live(r.t)||r.t.status==='lost81'?'#'+r.t.id:'#lost'}">${esc(r.lab)}</a>`;
+ if(c[1]==='pk')return r.t.p==null?'—':`${r.t.pbasis==='est'?'○':'●'}${pname(r.t)} <span class="pd">${pdate(r.t)}</span>`;
+ if(v==null||v==='')return '—';
+ if(c[2]==='n')return c[1]==='elev'||c[1]==='diam'?Number(v).toFixed(1):Number(v).toFixed(2);
+ return esc(String(v));};
+const render=()=>{const k=key==='lab'?'ord':key;const sorted=rows.slice().sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return a.ord-b.ord;if(x==null)return 1;if(y==null)return -1;return (x<y?-1:x>y?1:a.ord-b.ord)*dir;});
+ $('allTable').innerHTML=`<thead><tr>${cols.map(c=>`<th scope="col" data-k="${c[1]}" tabindex="0" ${c[1]===key?`aria-sort="${dir>0?'ascending':'descending'}"`:''}>${c[0]}</th>`).join('')}</tr></thead><tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td>${cell(r,c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('allTable').querySelectorAll('th').forEach(th=>{const f=()=>{const k=th.dataset.k;if(k===key)dir=-dir;else{key=k;dir=1;}render();};th.addEventListener('click',f);th.addEventListener('keydown',e=>{if(e.key==='Enter')f();});});};
+render();
+}
+/* TOC + scrollspy */
+{
+const LVt=T.filter(t=>live(t)||t.status==='lost81');
+const TOC=[['top','概要'],['place','立地と環境','第1章'],['history','調査の経過','第2章'],['read','凡例：用語と計測の基準','第3章'],['tombs','現存古墳の記録','第4章',LVt.map(t=>[t.id,t.label])],['lost','1971年調査の古墳','第5章'],['list','古墳一覧','第6章'],['data','分析：編年・標高・規模','第7章',[['chrono','石室の編年'],['scatter','標高と規模・時期'],['yuall','油山古墳群全域の中で']]],['era','考察：油山山麓の後期群集墳','第8章'],['credits','出典・文献','付']];
+$('tocList').innerHTML=TOC.map(e=>`<li><a href="#${e[0]}" data-t="${e[0]}">${e[2]?`<small>${e[2]}</small>`:''}${e[1]}</a>${e[3]?`<ol>${e[3].map(s=>`<li><a href="#${s[0]}" data-t="${s[0]}">${esc(s[1])}</a></li>`).join('')}</ol>`:''}</li>`).join('');
+const ids=[];TOC.forEach(e=>{ids.push(e[0]);(e[3]||[]).forEach(s=>ids.push(s[0]));});
+const links=[...document.querySelectorAll('#tocList a')];
+const spy=()=>{let cur=ids[0];for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<130)cur=id;}
+ const main=TOC.find(e=>e[0]===cur||(e[3]||[]).some(s=>s[0]===cur));
+ links.forEach(a=>a.classList.toggle('on',a.dataset.t===cur||(main&&a.dataset.t===main[0]&&cur!==main[0]&&false)||a.dataset.t===cur));
+ links.forEach(a=>{if(main&&a.dataset.t===main[0])a.classList.add('on');});};
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{spy();tk=false;});}},{passive:true});spy();
+/* print: open all report texts */
+let opened=[];addEventListener('beforeprint',()=>{opened=[...document.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true);});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);});
+}
+/* yuchart: 油山古墳群全域 */
+{
+const YU={"diam":[["kagetsuka",16.0,47],["kirigataki",14.1,60],["nishi",9.1,131],["kirigataki",6.4,135],["nishi",9.0,103],["kirigataki",10.6,101],["dagaharu",23.0,90],["kirigataki",6.5,103],["sanaeda",11.0,54],["sanaeda",15.0,35],["kirigataki",6.6,125],["dagaharu",17.0,60],["nishi",8.0,141],["kirigataki",5.5,63],["kirigataki",7.5,120],["dagaharu",18.0,90],["torigoe",7.4,80],["kirigataki",12.6,69],["kirigataki",9.0,72],["torigoe",10.5,38],["kirigataki",11.0,126],["kirigataki",14.1,66],["sanaeda",17.0,34],["kirigataki",10.6,115],["torigoe",11.0,63],["kirigataki",7.0,113],["kirigataki",13.0,83],["torigoe",9.0,85],["kirigataki",8.5,113],["kirigataki",9.0,62],["ootani",6.5,77],["kirigataki",4.8,65],["kirigataki",12.0,97],["torigoe",5.6,55],["ootani",10.0,65],["torigoe",11.3,90],["torigoe",13.0,49],["kirigataki",6.0,66],["torigoe",7.7,74],["kirigataki",12.0,92],["dagaharu",12.0,53],["kirigataki",11.0,72],["kirigataki",12.5,83],["torigoe",11.6,61],["torigoe",9.1,38],["kirigataki",6.0,71],["torigoe",15.0,50],["kirigataki",5.1,57],["dagaharu",12.0,57],["torigoe",11.3,84],["torigoe",6.0,122],["torigoe",7.0,69],["sanaeda",13.0,42],["kirigataki",9.0,119],["nishi",8.0,89],["kirigataki",10.0,70],["kirigataki",9.0,109],["nishi",10.0,156],["kirigataki",12.5,85],["nishi",10.0,98],["nishi",10.0,105],["nishi",8.0,60],["kirigataki",6.4,62],["nishi",3.6,134],["kirigataki",10.0,57],["torigoe",8.0,95],["torigoe",8.6,84],["dagaharu",10.0,47],["sanaeda",12.5,45],["nishi",8.6,150],["kirigataki",9.3,76],["kirigataki",9.5,77],["ootani",12.0,75],["nishi",14.0,106],["kirigataki",12.0,80],["kirigataki",6.0,91],["torigoe",8.5,119],["sanaeda",13.5,42],["nishi",14.0,137],["nishi",15.0,64],["ootani",11.1,145],["kagetsuka",15.0,47],["takaban",19.0,40],["kirigataki",11.0,77],["sanaeda",11.0,39],["sanaeda",11.5,55],["kirigataki",6.0,77],["dagaharu",11.5,50],["kirigataki",8.5,103],["kirigataki",8.0,79],["nishi",9.0,91],["kirigataki",11.0,106],["sanaeda",5.3,82],["sanaeda",12.1,39],["dagaharu",10.6,56],["dagaharu",11.0,57],["dagaharu",14.0,45],["kirigataki",6.0,74],["sanaeda",11.1,37],["kirigataki",8.0,63],["sanaeda",13.5,40],["kirigataki",8.9,109]],"area":[["nishi",6.02,137],["nishi",7.57,59],["nishi",3.37,149],["ootani",3.2,137],["nishi",2.51,135],["nishi",6.9,104],["dagaharu",4.84,51],["ootani",0.49,77],["ootani",4.1,103],["ootani",3.62,64],["dagaharu",5.09,51],["takaban",4.97,39],["kirigataki",2.74,135],["nishi",2.86,59],["torigoe",2.95,74],["torigoe",3.07,37],["torigoe",4.07,37],["ootani",4.63,74],["kagetsuka",5.9,46],["sanaeda",6.51,44],["torigoe",0.9,87],["torigoe",7.49,49],["nishi",2.23,97],["nishi",5.36,104],["nishi",3.05,155],["nishi",4.51,95],["kirigataki",1.74,81],["dagaharu",3.65,46],["dagaharu",3.66,44],["nishi",3.21,105],["kagetsuka",8.42,46],["kirigataki",2.93,77],["torigoe",3.79,85],["nishi",6.58,130],["kirigataki",3.86,71],["nishi",3.99,89],["torigoe",2.97,90],["nishi",3.05,149],["dagaharu",2.26,142],["torigoe",0.55,55],["dagaharu",0.88,137],["nishi",1.86,60],["torigoe",6.48,49],["nishi",4.51,155],["dagaharu",7.34,145],["torigoe",2.49,95],["torigoe",3.99,61],["kirigataki",3.79,139],["sanaeda",3.18,54],["torigoe",2.63,37],["sanaeda",6.36,44],["nishi",7.97,64],["nishi",6.49,90],["dagaharu",1.48,135],["nishi",1.88,142],["ootani",8.25,66],["sanaeda",5.84,34],["dagaharu",2.84,49],["torigoe",2.65,35],["dagaharu",6.69,90],["ootani",3.4,97],["nishi",3.05,152],["dagaharu",5.16,51],["dagaharu",2.3,53],["dagaharu",6.01,65],["kirigataki",2.86,62],["kirigataki",2.38,72],["ootani",4.74,149],["sanaeda",3.96,66],["torigoe",3.29,83],["kirigataki",2.42,85],["kirigataki",1.79,139],["torigoe",3.9,64]],"elev":[["kirigataki",0.678,140],["kirigataki",0.551,91],["kirigataki",0.854,140],["kirigataki",0.278,78],["torigoe",0.336,43],["ootani",0.425,130],["kirigataki",0.61,120],["torigoe",0.22,43],["ootani",0.539,123],["torigoe",0.65,50],["torigoe",0.641,88],["kirigataki",0.229,57],["torigoe",0.507,90],["torigoe",0.605,95],["torigoe",0.65,55],["torigoe",0.659,82],["torigoe",0.74,91],["torigoe",0.883,50],["ootani",0.415,65],["ootani",0.674,128],["torigoe",0.489,120],["torigoe",0.578,113],["kirigataki",0.649,130],["kirigataki",0.385,77],["kirigataki",0.571,125],["kirigataki",0.161,66],["torigoe",0.112,63],["torigoe",0.22,63],["dagaharu",0.5,141],["kirigataki",0.405,60],["dagaharu",0.517,96],["dagaharu",0.665,55],["dagaharu",0.888,48],["ootani",0.528,99],["nishi",0.907,90],["torigoe",0.094,44],["torigoe",0.381,80],["torigoe",0.417,60],["torigoe",0.776,42],["ootani",0.591,137],["nishi",0.907,96],["nishi",0.659,64],["torigoe",0.758,84],["ootani",0.528,69],["ootani",0.653,104],["dagaharu",0.839,58],["kirigataki",0.161,61],["dagaharu",0.178,45],["dagaharu",0.202,63],["kagetsuka",0.55,41],["dagaharu",0.583,140],["kirigataki",0.454,86],["kirigataki",0.59,114],["kirigataki",0.639,63],["torigoe",0.175,120],["torigoe",0.686,119],["torigoe",0.713,67],["dagaharu",0.674,137],["dagaharu",0.723,145],["dagaharu",0.773,135],["dagaharu",0.847,133],["takaban",0.35,39],["kirigataki",0.112,77],["torigoe",0.121,83],["torigoe",0.543,85],["kirigataki",0.551,103],["nishi",0.411,144],["torigoe",0.444,84],["torigoe",0.561,81],["torigoe",0.587,122],["kirigataki",0.366,72],["kirigataki",0.698,124],["kirigataki",0.424,53],["kirigataki",0.551,67],["torigoe",0.874,84],["ootani",0.456,145],["ootani",0.756,70],["kirigataki",0.815,97],["nishi",0.721,105],["kirigataki",0.454,106],["torigoe",0.534,50],["torigoe",0.561,69],["kirigataki",0.902,101],["kirigataki",0.785,102],["kirigataki",0.785,91],["nishi",0.124,77],["sanaeda",0.319,46],["ootani",0.518,78],["dagaharu",0.219,73],["dagaharu",0.285,65],["kirigataki",0.249,71],["kirigataki",0.473,79],["kirigataki",0.532,63],["kirigataki",0.668,102],["sanaeda",0.156,35],["kirigataki",0.444,66],["nishi",0.287,75],["torigoe",0.327,62],["dagaharu",0.541,57],["nishi",0.667,128],["dagaharu",0.417,95],["kirigataki",0.785,110],["nishi",0.822,61],["sanaeda",0.631,38],["dagaharu",0.921,54],["dagaharu",0.806,52],["sanaeda",0.495,39],["kirigataki",0.356,66],["nishi",0.318,141],["nishi",0.411,92],["nishi",0.783,98],["sanaeda",0.563,42],["sanaeda",0.576,55],["dagaharu",0.583,136],["dagaharu",0.326,60],["nishi",0.24,90],["nishi",0.333,102],["sanaeda",0.21,46],["kirigataki",0.444,93],["kirigataki",0.698,114],["dagaharu",0.227,50],["dagaharu",0.219,145],["dagaharu",0.318,73],["kirigataki",0.366,83],["nishi",0.101,131],["nishi",0.876,152],["kirigataki",0.063,70],["nishi",0.147,90],["nishi",0.822,93],["dagaharu",0.178,56],["dagaharu",0.269,77],["kirigataki",0.776,135],["nishi",0.217,102],["nishi",0.38,88],["sanaeda",0.59,77],["nishi",0.326,91],["dagaharu",0.574,53],["nishi",0.891,134],["sanaeda",0.556,50],["kirigataki",0.815,124],["nishi",0.481,117],["kirigataki",0.659,92],["kirigataki",0.473,74],["kirigataki",0.902,109],["sanaeda",0.508,81],["nishi",0.721,149],["sanaeda",0.102,43],["sanaeda",0.563,36],["sanaeda",0.786,39],["dagaharu",0.252,59],["dagaharu",0.492,136],["kirigataki",0.249,64],["kirigataki",0.473,116],["nishi",0.442,101],["nishi",0.729,155],["nishi",0.767,132],["kagetsuka",0.75,42],["sanaeda",0.481,44],["sanaeda",0.908,41],["dagaharu",0.302,47],["nishi",0.612,149],["nishi",0.829,158],["nishi",0.124,66],["sanaeda",0.488,56],["sanaeda",0.658,55],["dagaharu",0.393,76],["dagaharu",0.69,90],["kirigataki",0.268,84],["kirigataki",0.18,80],["nishi",0.109,105],["sanaeda",0.488,35],["kirigataki",0.571,76],["sanaeda",0.495,66],["nishi",0.287,87],["kirigataki",0.151,72]]};
+const G=[['all','全域',null],['torigoe','鳥越古墳群','#e0262b'],['sanaeda','早苗田古墳群','#e3d81c'],['kuraseto','倉瀬戸古墳群','#3f6fc0'],['ootani','大谷古墳群','#8a8a8a'],['dagaharu','駄ヶ原古墳群','#37c94a'],['kirigataki','霧ヶ滝古墳群','#1fb0e6'],['nishi','西油山古墳群','#f2a900'],['other','影塚古墳群・タカバン塚古墳',null]];
+const GC={};G.forEach(g=>GC[g[0]]=g[2]);GC.kagetsuka='#7a3fa6';GC.takaban='#5f8f3f';
+const GN={torigoe:'鳥越古墳群',sanaeda:'早苗田古墳群',kuraseto:'倉瀬戸古墳群',ootani:'大谷古墳群',dagaharu:'駄ヶ原古墳群',kirigataki:'霧ヶ滝古墳群',nishi:'西油山古墳群',kagetsuka:'影塚古墳群',takaban:'タカバン塚古墳'};
+const COL=['torigoe','sanaeda','kuraseto','ootani','dagaharu','kirigataki','nishi','other'];const COLN=['鳥越','早苗田','倉瀬戸','大谷','駄ヶ原','霧ヶ滝','西油山','影塚・タカバン塚'];
+const kx=t=>t.group==='B'?0.22+t.no*0.08:0.4+((t.no*37)%10)/10*0.5;
+const data=m=>m==='elev'?YU.elev.map(p=>({g:p[0],v:p[1],e:p[2]})).concat(T.filter(t=>t.elev!=null).map(t=>({g:'kuraseto',v:kx(t),e:t.elev,lab:t.label}))):YU[m].map(p=>({g:p[0],v:p[1],e:p[2]})).concat(T.filter(t=>t[m]!=null&&t.elev!=null).map(t=>({g:'kuraseto',v:t[m],e:t.elev,lab:t.label})));
+const TOT={};data('elev').forEach(p=>{const k=(p.g==='kagetsuka'||p.g==='takaban')?'other':p.g;TOT[k]=(TOT[k]||0)+1;});TOT.all=Object.values(TOT).reduce((a,b)=>a+b,0);
+let ym='diam',sel='all',lw=0;const svg=$('yuSvg');
+const inSel=p=>sel==='all'||p.g===sel||(sel==='other'&&(p.g==='kagetsuka'||p.g==='takaban'));
+$('yuBtns').innerHTML=G.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${g[0]==='all'}">${g[2]?`<i style="background:${g[2]}"></i>`:''}${g[1]}</button>`).join('');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;lw=W;const sm=W<520;
+ const ml=sm?40:52,mr=16,mt=26,mb=sm?40:46,pw=W-ml-mr,ph=H-mt-mb;const EL=ym==='elev';const xmax=ym==='diam'?24:ym==='area'?9.5:8,ymax=160;
+ const X=v=>ml+v/xmax*pw,Y=v=>mt+ph-v/ymax*ph;let g='';
+ if(EL)COL.forEach((c,i)=>{g+=`<rect x="${X(i)}" y="${mt}" width="${pw/8}" height="${ph}" fill="${i%2?'#fff':'#f7f6f3'}"/><text x="${X(i+.5)}" y="${mt+ph+18}" text-anchor="middle" font-size="${sm?9.5:12}" fill="#333">${sm?COLN[i].slice(0,3):COLN[i]}</text>`;});
+ for(let v=0;v<=ymax;v+=sm?20:10)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececea"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#565656">${v}</text>`;
+const xs=EL?[]:ym==='diam'?[0,5,10,15,20]:[0,1,2,3,4,5,6,7,8,9];
+ xs.forEach(v=>g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${mt+ph}" y2="${mt+ph+5}" stroke="#565656"/><text x="${X(v)}" y="${mt+ph+19}" text-anchor="middle" font-size="12" fill="#565656">${v}</text>`);
+ g+=`<line x1="${ml}" x2="${W-mr}" y1="${mt+ph}" y2="${mt+ph}" stroke="#1a1a1a"/><line x1="${ml}" x2="${ml}" y1="${mt}" y2="${mt+ph}" stroke="#1a1a1a"/><text x="${ml}" y="${mt-8}" font-size="12" fill="#565656">標高（m）</text>${EL?'':`<text x="${W-mr}" y="${H-6}" text-anchor="end" font-size="12" fill="#565656">${ym==='diam'?'墳丘径（m）':'玄室面積（㎡）'}</text>`}`;
+ const av=ym==='diam'?10:4;if(!EL)g+=`<line x1="${X(av)}" x2="${X(av)}" y1="${mt}" y2="${mt+ph}" stroke="#d0342c" stroke-width="1.5"/>`;g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(83)}" y2="${Y(83)}" stroke="#d0342c" stroke-width="1.5"/>`;
+ const D=data(ym).map(p=>{if(!EL)return p;const ci=COL.indexOf((p.g==='kagetsuka'||p.g==='takaban')?'other':p.g);return Object.assign({},p,{v:ci+p.v});});const r=sm?5:6.5;
+ D.filter(p=>!inSel(p)).forEach(p=>g+=`<circle cx="${X(p.v)}" cy="${Y(p.e)}" r="${r-1.5}" fill="#d9d9d6"/>`);
+ D.forEach((p,i)=>{if(!inSel(p))return;g+=`<circle class="yp" data-i="${i}" cx="${X(p.v)}" cy="${Y(p.e)}" r="${r}" fill="${GC[p.g]}" stroke="#333" stroke-width=".8" tabindex="0" role="button" aria-label="${GN[p.g]}"/>`;});
+ svg.innerHTML=g;
+ svg.querySelectorAll('.yp').forEach(c=>{const f=()=>{const p=D[+c.dataset.i];$('yuPick').innerHTML=`<b>${GN[p.g]}${p.lab?' '+esc(p.lab):''}</b>：標高${p.lab?'':'約'}${p.e}m${EL?'':'・'+(ym==='diam'?'墳丘径'+(p.lab?'':'約')+p.v+'m':'玄室面積'+(p.lab?'':'約')+p.v+'㎡')}`;};c.addEventListener('click',f);c.addEventListener('keydown',ev=>{if(ev.key==='Enter')f();});});
+ const S=D.filter(inSel);const mean=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length):0;
+ $('yuStat').innerHTML=`<b>${G.find(x=>x[0]===sel)[1]}</b>：${EL?`全${S.length}基${sel==='kuraseto'?'（13号墳は標高記録なし）':''}`:`${ym==='diam'?'墳丘径':'玄室寸法'}の記載がある${S.length}基を図示（標高分布図の全${TOT[sel]}基中）`}・平均標高 約${Math.round(mean(S.map(p=>p.e)))}m${EL?'':'・平均'+(ym==='diam'?'墳丘径 約'+mean(S.map(p=>p.v)).toFixed(1)+'m':'玄室面積 約'+mean(S.map(p=>p.v)).toFixed(1)+'㎡')}`;
+};
+const yro=new ResizeObserver(()=>{if(svg.clientWidth!==lw)draw();});yro.observe(svg);
+$('yuBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.g;$('yuBtns').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('yuPick').textContent='点を選択すると値を表示する。';draw();});
+const setY=m=>{ym=m;[['yuDiam','diam'],['yuArea','area'],['yuElev','elev']].forEach(a=>$(a[0]).setAttribute('aria-pressed',a[1]===m));$('yuPick').textContent='点を選択すると値を表示する。';draw();};
+$('yuDiam').addEventListener('click',()=>setY('diam'));$('yuArea').addEventListener('click',()=>setY('area'));$('yuElev').addEventListener('click',()=>setY('elev'));
+draw();
+}
+/* rose */
+{
+let g='<circle r="100" fill="#fff" stroke="#d8d8d4"/><circle r="60" fill="none" stroke="#ececea"/>';
+[['北',0],['東',90],['南',180],['西',270]].forEach(([n,a])=>{const r=a*Math.PI/180;g+=`<line x1="0" y1="0" x2="${Math.sin(r)*100}" y2="${-Math.cos(r)*100}" stroke="#ececea"/><text x="${Math.sin(r)*128}" y="${-Math.cos(r)*128+5}" text-anchor="middle" font-size="14" font-weight="700" font-family="Zen Kaku Gothic New">${n}</text>`;});
+const placed=[],rings=[50,72,94,114];
+T.filter(t=>t.az!=null).sort((a,b)=>a.az-b.az).forEach(t=>{const r=t.az*Math.PI/180;let best=null;
+ for(const len of rings){const x=Math.sin(r)*len,y=-Math.cos(r)*len;if(placed.every(q=>Math.hypot(q[0]-x,q[1]-y)>21)){best=[x,y,len];break;}}
+ if(!best){const len=rings[rings.length-1];best=[Math.sin(r)*len,-Math.cos(r)*len,len];}
+ placed.push(best);const [x,y,len]=best;const lab=t.group==='B'?'B'+t.no:t.no;
+ g+=`<line x1="0" y1="0" x2="${Math.sin(r)*(len-10)}" y2="${-Math.cos(r)*(len-10)}" stroke="${col(t)}" stroke-width="2.2" opacity=".85"/>`;
+ g+=`<g><title>${esc(t.label)}：${esc(t.dirtxt)}</title><circle cx="${x}" cy="${y}" r="10" fill="${col(t)}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${String(lab).length>1?9:11}" font-weight="700" fill="#fff" font-family="Zen Kaku Gothic New">${lab}</text></g>`;});
+$('rose').innerHTML=g+'<circle r="4" fill="#1a1a1a"/>';
+}
+
+/* lightbox */
+{
+const lb=$('lb');
+document.addEventListener('click',e=>{const im=e.target.closest('img.fig,.gal img');if(!im)return;$('lbImg').src=im.src;$('lbImg').alt=im.alt;$('lbCap').textContent=im.dataset.cap||im.alt;try{lb.showModal();}catch(err){}});
+$('lbClose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+}
+
+/* cite copy */
+$('copyCite').addEventListener('click',()=>{const t=$('citeText').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('copyMsg').textContent='コピーしました。';}).catch(()=>{$('copyMsg').textContent='コピーできませんでした。文字を長押しして選択してください。';});});
+}
 </script>
 </body>
 </html>
