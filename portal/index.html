@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ホーム｜油山山麓古墳群 考古学研究データポータル</title>
+<meta name="description" content="油山山麓古墳群の調査成果、GIS・3D・地形データを公開する考古学研究データポータル">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<a class="sr" href="#main">本文へ移動</a>
+<header class="hd" id="hd"><div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 64 34" aria-hidden="true"><path d="M0 32 L19 9 L27 18 L36 5 L64 32Z" fill="#3b7148"/><path d="M8 32 L22 16 L30 24 L37 15 L55 32Z" fill="#24502f"/><path d="M36 5 L40 10 L37 12 L33 9Z M19 9 L22 13 L19 15 L16 13Z" fill="#9ec36b"/></svg><span><b>油山山麓古墳群</b><small>Aburayama Archaeological Research Platform</small></span></a>
+<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">☰</button>
+<ul class="nav" id="nav"><li><a class="top" href="index.html" aria-current="page">ホーム</a></li><li class=""><button class="top" type="button" aria-expanded="false">古墳群から探す</button><div class="drop"><a href="kofungun.html">古墳群一覧</a><a href="kofun-torigoe.html">鳥越古墳群</a><a href="kofun-sanaeda.html">早苗田古墳群</a><a href="kofun-kuraseto.html">倉瀬戸古墳群</a><a href="kofun-ootani.html">大谷古墳群</a><a href="kofun-dagaharu.html">駄ヶ原古墳群</a><a href="kofun-kirigataki.html">霧ヶ滝古墳群</a><a href="kofun-nishiaburayama.html">西油山古墳群</a><a href="kofun-taiheiji.html">太平寺古墳群</a><a href="kofun-kashiwara.html">柏原古墳群</a></div></li><li class=""><button class="top" type="button" aria-expanded="false">データ・資料</button><div class="drop"><a href="gis.html">GIS・地理空間データ</a><a href="3d.html">Cesium・3D地形表示</a><a href="lidar.html">航空レーザ測量・地形分析データ</a><a href="archive.html">調査資料アーカイブ</a></div></li><li class=""><button class="top" type="button" aria-expanded="false">研究ツール</button><div class="drop"><a href="artifacts.html">考古遺物データベース</a><a href="research-data.html">AI分析・研究データ基盤</a></div></li><li><a class="top" href="news.html">お知らせ</a></li><li><a class="top" href="about.html">このサイトについて</a></li></ul>
+<form class="srch" role="search" id="srch"><label class="sr" for="q">サイト内検索</label><input id="q" type="search" placeholder="サイト内検索…" autocomplete="off"><button type="submit" aria-label="検索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button><div class="srch-res" id="srch-res" hidden></div></form>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="hero-img"><img src="img/hero-image.jpg" alt=""><span class="note hero-note">イメージ画像（デザイン確認用）。実際の油山の地形・古墳分布ではありません</span></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <h1>油山山麓の古墳群を、<br>データから読み解く</h1>
+      <p>地形・分布・調査成果を統合した<br>考古学研究のためのデータプラットフォーム</p>
+      <a class="btn line" href="#overview">研究領域を俯瞰する <span aria-hidden="true">→</span></a>
+    </div>
+    <aside class="hero-map" aria-label="油山山麓古墳群の分布">
+      <h2>油山山麓古墳群の分布</h2>
+      <div class="hm-body"><svg id="mini-map" viewBox="0 0 220 170" role="img" aria-label="KML座標から描いた7古墳群の分布"></svg>
+      <ul><li><i style="background:#c8b48a"></i>鳥越古墳群</li><li><i style="background:#e8956b"></i>早苗田古墳群</li><li><i style="background:#a6c94a"></i>倉瀬戸古墳群</li><li><i style="background:#4fd1c5"></i>大谷古墳群</li><li><i style="background:#5aa9d6"></i>駄ヶ原古墳群</li><li><i style="background:#f2b8a2"></i>霧ヶ滝古墳群</li><li><i style="background:#e879c9"></i>西油山古墳群</li></ul></div>
+      <div class="hm-ft"><span>GIS-Data（KML）の座標から描画</span><a href="3d.html">3Dで見る</a></div>
+    </aside>
+  </div>
+</section>
+
+<nav class="flow" aria-label="研究の流れ"><div class="wrap"><ol>
+<li><a href="#overview">研究領域を俯瞰する</a></li><li><a href="#overview">分布を把握する</a></li><li><a href="#clusters">古墳群を選ぶ</a></li><li><a href="archive.html">調査成果・資料を確認する</a></li><li><a href="gis.html">GIS・3D・地形データを取得する</a></li><li><a href="research-data.html">研究・分析に利用する</a></li>
+</ol></div></nav>
+
+<section class="wrap blk" id="clusters">
+  <div class="panel cl-panel">
+    <div class="sec-h"><h2>古墳群から探す</h2><span class="rule"></span><a class="more" href="kofungun.html">すべての古墳群を見る</a></div>
+    <div class="kcs"><a class="kc" href="kofun-torigoe.html"><img src="img/card-torigoe.jpg" alt="鳥越古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>鳥越古墳群</span></a><a class="kc" href="kofun-sanaeda.html"><img src="img/card-sanaeda.jpg" alt="早苗田古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>早苗田古墳群</span></a><a class="kc" href="kofun-kuraseto.html"><img src="img/card-kuraseto.jpg" alt="倉瀬戸古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>倉瀬戸古墳群</span></a><a class="kc" href="kofun-ootani.html"><img src="img/card-ootani.jpg" alt="大谷古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>大谷古墳群</span></a><a class="kc" href="kofun-dagaharu.html"><img src="img/card-dagaharu.jpg" alt="駄ヶ原古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>駄ヶ原古墳群</span></a><a class="kc" href="kofun-kirigataki.html"><img src="img/card-kirigataki.jpg" alt="霧ヶ滝古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>霧ヶ滝古墳群</span></a><a class="kc" href="kofun-nishiaburayama.html"><img src="img/card-nishiaburayama.jpg" alt="西油山古墳群の石室写真（現状調査報告書Web版より）" loading="lazy"><span>西油山古墳群</span></a></div>
+    <p class="cap">写真：各古墳群「現状調査報告書（改訂）Web版」（油山古墳研究室）掲載写真。追加予定：太平寺古墳群・柏原古墳群（GISデータ公開済み／調査資料は未登録）</p>
+  </div>
+</section>
+
+<section class="wrap blk dps">
+  <a class="dp panel" href="gis.html"><div class="dp-img"><svg id="gis-thumb" viewBox="0 0 240 150" role="img" aria-label="KMLの古墳位置を描いた分布図"></svg></div>
+    <div class="dp-txt"><h2>GIS・地理空間データ</h2><p>古墳群分布図（KML）を無償でダウンロード。QGIS・Google Earthで利用できます</p><span class="dp-ic"><span class="badge b-ok">公開中</span></span></div></a>
+  <a class="dp panel" href="3d.html"><div class="dp-img"><img src="img/panel-3d-image.jpg" alt=""><span class="note">イメージ画像</span></div>
+    <div class="dp-txt"><h2>3D・地形データ</h2><p>Cesiumで見る油山の古墳分布と地形</p><span class="dp-ic"><span class="badge b-ok">公開中</span></span></div></a>
+  <a class="dp panel" href="artifacts.html"><div class="dp-img"><img src="img/panel-artifact-image.jpg" alt=""><span class="note">イメージ画像</span></div>
+    <div class="dp-txt"><h2>考古遺物データベース</h2><p>遺物管理システムの説明と利用方法（GitHub連携）</p><span class="dp-ic"><span class="badge b-wait">公開準備中</span></span></div></a>
+</section>
+
+<section class="wrap blk sub3">
+  <a href="archive.html"><b>調査資料アーカイブ</b><span>発掘調査・現状調査・改訂版を調査主体と方法で区別して整理</span><span class="badge b-ok">Web版7件</span></a>
+  <a href="lidar.html"><b>航空レーザ測量・地形分析</b><span>DEM・陰影起伏図・傾斜量図などの公開を検討中</span><span class="badge b-none">未公開</span></a>
+  <a href="research-data.html"><b>AI分析・研究データ基盤</b><span>出典・形式・座標系・利用条件を揃えたデータ目録</span><span class="badge b-plan">整備中</span></a>
+</section>
+
+<section class="wrap blk ov" id="overview">
+  <div class="sec-h"><h2>研究領域を俯瞰する</h2><span class="rule"></span><a class="more" href="gis.html">GISデータへ</a></div>
+  <div class="ov-grid">
+    <div class="panel fig-box"><div class="fig" id="ov-fig"><svg id="ov-map" role="img" aria-label="油山山麓の古墳群分布図（KML座標による）"></svg></div>
+      <p class="cap">GIS-Data リポジトリのKML（WGS84）から、名称に号数を含む地物の代表点を描画。地物の代表点はPolygonの頂点平均で、GISによる算出値です。灰色は追加予定の古墳群。</p></div>
+    <div class="ov-side">
+      <dl class="figs"><div><dt>対象古墳群</dt><dd>7<small>群</small></dd></div><div><dt>追加予定</dt><dd>2<small>群</small></dd></div><div><dt>報告書Web版</dt><dd>7<small>件</small></dd></div><div><dt>KML上の号数地物</dt><dd>247<small>件</small></dd></div></dl>
+      <p class="cap">「KML上の号数地物」はKMLに登録された地物名（例：A支群1号墳）の重複を除いた件数で、古墳の確定数ではありません。</p>
+      <a class="btn ghost" href="kofungun.html">古墳群を比較する <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap blk btm">
+  <div class="panel news">
+    <div class="sec-h"><h2>お知らせ</h2><span class="rule"></span><a class="more" href="news.html">一覧を見る</a></div>
+    <ul class="nl" id="news-top"></ul>
+  </div>
+  <div class="policy"><img src="img/policy-image.jpg" alt=""><div class="po-in"><h2>研究のためのデータを、次の時代へ</h2><p>油山山麓の古墳群に関する調査成果と地理空間データを公開し、考古学の新たな研究を支援します。出典・調査方法・利用条件を明示し、再利用しやすい形で提供します。</p><a class="btn line" href="about.html">公開方針を見る <span aria-hidden="true">→</span></a></div><span class="note po-note">背景：イメージ画像</span></div>
+</section>
+</main>
+<footer class="ft"><div class="wrap"><div class="cols">
+<div><h4>油山山麓古墳群 考古学研究データポータル</h4><p>福岡市油山山麓に分布する古墳群の調査成果と研究データを整理・公開する研究プラットフォームです。発行：油山古墳研究室</p></div>
+<div><h4>古墳群</h4><ul><li><a href="kofun-torigoe.html">鳥越古墳群</a></li><li><a href="kofun-sanaeda.html">早苗田古墳群</a></li><li><a href="kofun-kuraseto.html">倉瀬戸古墳群</a></li><li><a href="kofun-ootani.html">大谷古墳群</a></li><li><a href="kofun-dagaharu.html">駄ヶ原古墳群</a></li><li><a href="kofun-kirigataki.html">霧ヶ滝古墳群</a></li><li><a href="kofun-nishiaburayama.html">西油山古墳群</a></li></ul></div>
+<div><h4>データ・資料</h4><ul><li><a href="gis.html">GIS・地理空間データ</a></li><li><a href="3d.html">Cesium・3D地形表示</a></li><li><a href="lidar.html">航空レーザ測量データ</a></li><li><a href="archive.html">調査資料アーカイブ</a></li><li><a href="artifacts.html">考古遺物データベース</a></li><li><a href="research-data.html">研究データ基盤</a></li></ul></div>
+<div><h4>このサイトについて</h4><ul><li><a href="about.html">研究目的</a></li><li><a href="about.html#sources">資料の出典</a></li><li><a href="about.html#terms">利用条件</a></li><li><a href="news.html">更新履歴</a></li><li><a class="ext" href="https://github.com/tateana1978/">GitHub（tateana1978）</a></li></ul></div>
+</div><p class="cp">掲載資料の区分（発掘調査・現状調査・実測図・論文・GIS算出値・推定）は各ページに明示しています。確認できない情報は「未確認」「資料未登録」と表示しています。　最終生成：2026-12-06</p></div></footer>
+<script src="data/site.js"></script><script src="data/geo.js"></script><script src="js/main.js"></script>
+</body></html>

@@ -1,0 +1,95 @@
+{
+  "_説明": "古墳群のマスターデータ。古墳群を追加するときは clusters に1件追加し、python3 tools/build.py を実行する。値が確認できない項目は null のままにする（画面では「未確認」「資料未登録」と表示される）。",
+  "clusters": [
+    {
+      "id": "torigoe", "name": "鳥越古墳群", "geo": "鳥越", "status": "target", "color": "#c8b48a",
+      "kml": "鳥越古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/torigoe/",
+      "report_pdf": "鳥越古墳群（改訂）.pdf",
+      "extra_links": [{"label": "鳥越古墳群 データ分析（Web）", "url": "https://tateana1978.github.io/Research-report/torigoe_d/"}],
+      "card_img": "img/card-torigoe.jpg",
+      "surveys": [
+        {"method": "現状調査", "org": "福岡大学歴史研究部考古学班", "items": ["現状調査報告書", "墳丘実測図", "石室実測図"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（改訂）Web版", "同 PDF版"], "biblio": "既刊の現状調査報告書の図版・記述を転用・再編集した改訂版"}
+      ]
+    },
+    {
+      "id": "sanaeda", "name": "早苗田古墳群", "geo": "早苗田", "status": "target", "color": "#e8956b",
+      "kml": "早苗田古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/sanaeda/",
+      "report_pdf": "早苗田古墳群（改訂）.pdf",
+      "card_img": "img/card-sanaeda.jpg",
+      "surveys": [
+        {"method": "発掘調査", "org": "福岡市埋蔵文化財課", "items": ["D10号墳 発掘調査報告書"], "biblio": null},
+        {"method": "現状調査", "org": "福岡大学歴史研究部考古学班", "items": ["現状調査報告書", "墳丘実測図", "石室実測図"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（改訂）Web版", "同 PDF版"], "biblio": "既刊の現状調査報告書の図版・記述を転用・再編集した改訂版"}
+      ]
+    },
+    {
+      "id": "kuraseto", "name": "倉瀬戸古墳群", "geo": "倉瀬戸", "status": "target", "color": "#a6c94a",
+      "kml": "倉瀬戸古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/kuraseto/",
+      "report_pdf": "倉瀬戸古墳群（改訂）.pdf",
+      "card_img": "img/card-kuraseto.jpg",
+      "surveys": [
+        {"method": "発掘調査", "org": "福岡大学人文学部歴史学科考古学研究室", "items": ["A10号墳 発掘調査報告書", "A11号墳 発掘調査報告書"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（2026年11月改訂）Web版", "同 PDF版"], "biblio": "2023年版は Research-report の archive/2023/kuraseto/ に保管"}
+      ]
+    },
+    {
+      "id": "ootani", "name": "大谷古墳群", "geo": "大谷", "status": "target", "color": "#4fd1c5",
+      "kml": "大谷古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/ootani/",
+      "report_pdf": "大谷古墳群（改訂）.pdf",
+      "card_img": "img/card-ootani.jpg",
+      "surveys": [
+        {"method": "発掘調査", "org": "福岡市埋蔵文化財課", "items": ["古墳群の一部の発掘調査報告書"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（改訂）Web版", "同 PDF版"], "biblio": "既刊の報告書の図版・記述を転用・再編集した改訂版"}
+      ]
+    },
+    {
+      "id": "dagaharu", "name": "駄ヶ原古墳群", "geo": "駄ヶ原", "status": "target", "color": "#5aa9d6",
+      "kml": "駄ヶ原古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/dagaharu/",
+      "report_pdf": "駄ヶ原古墳群（改訂）.pdf",
+      "card_img": "img/card-dagaharu.jpg",
+      "surveys": [
+        {"method": "現状調査", "org": "福岡大学歴史研究部考古学班", "items": ["現状調査報告書"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（改訂）Web版", "同 PDF版"], "biblio": "既刊の現状調査報告書の図版・記述を転用・再編集した改訂版"}
+      ]
+    },
+    {
+      "id": "kirigataki", "name": "霧ヶ滝古墳群", "geo": "霧ヶ滝", "status": "target", "color": "#f2b8a2",
+      "kml": "霧ヶ滝古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/kirigataki/",
+      "report_pdf": "霧ヶ滝古墳群（改訂）.pdf",
+      "card_img": "img/card-kirigataki.jpg",
+      "surveys": [
+        {"method": "現状調査", "org": "福岡大学歴史研究部考古学班", "items": ["墳丘実測図（歴史研究部機関紙に掲載）", "石室実測図（同）"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（改訂）Web版", "同 PDF版"], "biblio": "既刊資料の図版・記述を転用・再編集した改訂版"}
+      ]
+    },
+    {
+      "id": "nishiaburayama", "name": "西油山古墳群", "geo": "西油山", "status": "target", "color": "#e879c9",
+      "kml": "西油山古墳群.kml",
+      "report_web": "https://tateana1978.github.io/Research-report/nishiaburayama/",
+      "report_pdf": "西油山古墳群（改訂）.pdf",
+      "card_img": "img/card-nishiaburayama.jpg",
+      "surveys": [
+        {"method": "現状調査", "org": "福岡大学歴史研究部考古学班", "items": ["一部古墳の墳丘実測図（機関紙に掲載）", "一部古墳の石室実測図（同）"], "biblio": null},
+        {"method": "改訂版の公開", "org": "油山古墳研究室", "items": ["現状調査報告書（改訂）Web版", "同 PDF版"], "biblio": "既刊資料の図版・記述を転用・再編集した改訂版"}
+      ]
+    },
+    {
+      "id": "taiheiji", "name": "太平寺古墳群", "geo": "太平寺", "status": "planned", "color": "#9aa39a",
+      "kml": "太平寺古墳群.kml", "report_web": null, "report_pdf": null, "card_img": null, "surveys": []
+    },
+    {
+      "id": "kashiwara", "name": "柏原古墳群", "geo": "柏原", "status": "planned", "color": "#9aa39a",
+      "kml": "柏原古墳群.kml", "report_web": null, "report_pdf": null, "card_img": null, "surveys": []
+    }
+  ],
+  "related": [
+    {"name": "七隈古墳群", "kml": "七隈古墳群.kml", "note": "福岡市埋蔵文化財課による発掘調査報告書が刊行されている。油山山麓古墳群の対象構成に含めるかは研究範囲の確認待ち（現時点では対象外として扱う）。"}
+  ]
+}

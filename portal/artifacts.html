@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考古遺物データベース｜油山山麓古墳群 考古学研究データポータル</title>
+<meta name="description" content="考古遺物データベース">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<a class="sr" href="#main">本文へ移動</a>
+<header class="hd" id="hd"><div class="wrap">
+<a class="logo" href="index.html"><svg viewBox="0 0 64 34" aria-hidden="true"><path d="M0 32 L19 9 L27 18 L36 5 L64 32Z" fill="#3b7148"/><path d="M8 32 L22 16 L30 24 L37 15 L55 32Z" fill="#24502f"/><path d="M36 5 L40 10 L37 12 L33 9Z M19 9 L22 13 L19 15 L16 13Z" fill="#9ec36b"/></svg><span><b>油山山麓古墳群</b><small>Aburayama Archaeological Research Platform</small></span></a>
+<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">☰</button>
+<ul class="nav" id="nav"><li><a class="top" href="index.html">ホーム</a></li><li class=""><button class="top" type="button" aria-expanded="false">古墳群から探す</button><div class="drop"><a href="kofungun.html">古墳群一覧</a><a href="kofun-torigoe.html">鳥越古墳群</a><a href="kofun-sanaeda.html">早苗田古墳群</a><a href="kofun-kuraseto.html">倉瀬戸古墳群</a><a href="kofun-ootani.html">大谷古墳群</a><a href="kofun-dagaharu.html">駄ヶ原古墳群</a><a href="kofun-kirigataki.html">霧ヶ滝古墳群</a><a href="kofun-nishiaburayama.html">西油山古墳群</a><a href="kofun-taiheiji.html">太平寺古墳群</a><a href="kofun-kashiwara.html">柏原古墳群</a></div></li><li class=""><button class="top" type="button" aria-expanded="false">データ・資料</button><div class="drop"><a href="gis.html">GIS・地理空間データ</a><a href="3d.html">Cesium・3D地形表示</a><a href="lidar.html">航空レーザ測量・地形分析データ</a><a href="archive.html">調査資料アーカイブ</a></div></li><li class="cur"><button class="top" type="button" aria-expanded="false">研究ツール</button><div class="drop"><a href="artifacts.html" aria-current=page>考古遺物データベース</a><a href="research-data.html">AI分析・研究データ基盤</a></div></li><li><a class="top" href="news.html">お知らせ</a></li><li><a class="top" href="about.html">このサイトについて</a></li></ul>
+<form class="srch" role="search" id="srch"><label class="sr" for="q">サイト内検索</label><input id="q" type="search" placeholder="サイト内検索…" autocomplete="off"><button type="submit" aria-label="検索"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button><div class="srch-res" id="srch-res" hidden></div></form>
+</div></header>
+<div class="page-hd"><div class="wrap"><div class="crumb"><a href="index.html">ホーム</a> › 研究ツール › 考古遺物データベース</div><h1>考古遺物データベース</h1><p>Claude Codeで構築した考古遺物管理システムを、GitHubで無償公開する計画です。</p></div></div>
+<main id="main" class="sub"><div class="wrap">
+<p class="callout">現在、公開リポジトリはありません（公開準備中）。公開できた時点で、このページにリポジトリと利用方法を掲載します。</p>
+<section class="grid2"><div class="panel box"><h2>システムの概要</h2><dl class="kv">
+<dt>元になるシステム</dt><dd>表採遺物情報収集システム（福岡大学歴史研究部OBOG有志が運用）</dd>
+<dt>構成</dt><dd>FastAPI ／ SQLite ／ Docker</dd>
+<dt>主な機能</dt><dd>遺物の一覧・詳細表示、多軸の絞り込み検索、地図表示、Excel台帳の取込、遺物台帳（個票）の出力、ロール別の権限管理、DBバックアップ</dd>
+<dt>公開状況</dt><dd><span class="badge b-wait">公開準備中</span> 考古遺物管理の目的で再構築したうえでGitHubで公開予定</dd>
+<dt>リポジトリ</dt><dd>未公開（URL未確定）</dd></dl></div>
+<figure class="panel cl-fig"><img src="img/panel-artifact-image.jpg" alt=""><figcaption>イメージ画像（デザイン確認用）。実際の出土・表採遺物ではありません</figcaption></figure></section>
+<section class="prose"><h2>遺物データの公開について</h2><p>システムの公開と、遺物データそのものの公開は別に扱います。油山山麓古墳群の遺物情報を公開する場合は、出土・表採の別、出典、所蔵機関、利用条件を明示します。</p></section>
+</div></main>
+<footer class="ft"><div class="wrap"><div class="cols">
+<div><h4>油山山麓古墳群 考古学研究データポータル</h4><p>福岡市油山山麓に分布する古墳群の調査成果と研究データを整理・公開する研究プラットフォームです。発行：油山古墳研究室</p></div>
+<div><h4>古墳群</h4><ul><li><a href="kofun-torigoe.html">鳥越古墳群</a></li><li><a href="kofun-sanaeda.html">早苗田古墳群</a></li><li><a href="kofun-kuraseto.html">倉瀬戸古墳群</a></li><li><a href="kofun-ootani.html">大谷古墳群</a></li><li><a href="kofun-dagaharu.html">駄ヶ原古墳群</a></li><li><a href="kofun-kirigataki.html">霧ヶ滝古墳群</a></li><li><a href="kofun-nishiaburayama.html">西油山古墳群</a></li></ul></div>
+<div><h4>データ・資料</h4><ul><li><a href="gis.html">GIS・地理空間データ</a></li><li><a href="3d.html">Cesium・3D地形表示</a></li><li><a href="lidar.html">航空レーザ測量データ</a></li><li><a href="archive.html">調査資料アーカイブ</a></li><li><a href="artifacts.html">考古遺物データベース</a></li><li><a href="research-data.html">研究データ基盤</a></li></ul></div>
+<div><h4>このサイトについて</h4><ul><li><a href="about.html">研究目的</a></li><li><a href="about.html#sources">資料の出典</a></li><li><a href="about.html#terms">利用条件</a></li><li><a href="news.html">更新履歴</a></li><li><a class="ext" href="https://github.com/tateana1978/">GitHub（tateana1978）</a></li></ul></div>
+</div><p class="cp">掲載資料の区分（発掘調査・現状調査・実測図・論文・GIS算出値・推定）は各ページに明示しています。確認できない情報は「未確認」「資料未登録」と表示しています。　最終生成：2026-12-06</p></div></footer>
+<script src="data/site.js"></script><script src="data/geo.js"></script><script src="js/main.js"></script>
+</body></html>
