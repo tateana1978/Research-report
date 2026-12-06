@@ -151,7 +151,7 @@ def build_index():
   <div class="sec-h"><h2>研究領域を俯瞰する</h2><span class="rule"></span><a class="more" href="gis.html">GISデータへ</a></div>
   <div class="ov-grid">
     <div class="panel fig-box"><div class="fig" id="ov-fig"><svg id="ov-map" role="img" aria-label="油山山麓の古墳群分布図（KML座標による）"></svg></div>
-      <p class="cap">GIS-Data リポジトリのKML（WGS84）から、名称に号数を含む地物の代表点を描画。地物の代表点はPolygonの頂点平均で、GISによる算出値です。灰色は追加予定の古墳群。</p></div>
+      <p class="cap">GIS-Data リポジトリのKML（WGS84）から、名称に号数を含む地物の代表点を描画。目盛りは経度（横）・緯度（縦）で、格子は0.005度間隔。地物の代表点はPolygonの頂点平均で、GISによる算出値です。灰色は追加予定の古墳群。</p></div>
     <div class="ov-side">
       <dl class="figs"><div><dt>対象古墳群</dt><dd>{len(TARGET)}<small>群</small></dd></div><div><dt>追加予定</dt><dd>{len(PLANNED)}<small>群</small></dd></div><div><dt>報告書Web版</dt><dd>{sum(1 for c in TARGET if c["report_web"])}<small>件</small></dd></div><div><dt>KML上の号数地物</dt><dd>{total_t}<small>件</small></dd></div></dl>
       <p class="cap">「KML上の号数地物」はKMLに登録された地物名（例：A支群1号墳）の重複を除いた件数で、古墳の確定数ではありません。</p>
@@ -182,7 +182,7 @@ def build_list():
     rel = ''.join(f'<li><b>{e(r["name"])}</b>：{e(r["note"])}（<a class="ext" href="{GISREPO}/blob/main/{u(r["kml"])}">KML</a>）</li>' for r in J['related'])
     body = f'''{subhead("古墳群一覧", "研究対象の古墳群と、追加予定の古墳群です。古墳群を追加してもページ構成は変わりません。")}
 <main id="main" class="sub"><div class="wrap">
-<section><div class="fig panel" id="ov-fig"><svg id="ov-map" role="img" aria-label="古墳群分布図"></svg></div><p class="cap">KML座標による分布（GIS算出値）。地図上の古墳群名を選ぶと各ページへ移動します。</p></section>
+<section><div class="fig panel" id="ov-fig"><svg id="ov-map" role="img" aria-label="古墳群分布図"></svg></div><p class="cap">KML座標による分布（GIS算出値）。目盛りは経緯度（WGS84）。地図上の古墳群名を選ぶと各ページへ移動します。</p></section>
 <section><h2>古墳群の一覧</h2><div class="scroll"><table class="t stack"><thead><tr><th>古墳群</th><th>区分</th><th>調査の種類</th><th>報告書</th><th>KML上の号数地物</th><th>GIS</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="cap">「KML上の号数地物」はKMLの地物名から重複を除いて数えた値（GIS算出値）で、報告書記載の基数とは一致しない場合があります。</p></section>
 <section><h2>関連する古墳群</h2><ul class="prose">{rel}</ul></section>
@@ -216,7 +216,7 @@ def build_cluster(c):
 <dt>報告書Web版</dt><dd>{f'<a class="ext" href="{c["report_web"]}">公開中</a>' if c["report_web"] else "資料未登録"}</dd>
 <dt>墳形・石室・年代</dt><dd>本ポータルでは要約しません。各報告書の記載を参照してください</dd>
 </dl><div class="btns">{"".join(links)}</div></div></section>
-<section><h2>分布</h2><div class="fig panel" id="ov-fig" data-focus="{c["geo"]}"><svg id="ov-map" role="img" aria-label="{e(c["name"])}の位置"></svg></div><p class="cap">KML座標による分布（GIS算出値）。この古墳群を強調表示しています。</p></section>
+<section><h2>分布</h2><div class="fig panel" id="ov-fig" data-focus="{c["geo"]}"><svg id="ov-map" role="img" aria-label="{e(c["name"])}の位置"></svg></div><p class="cap">KML座標による分布（GIS算出値）。目盛りは経緯度（WGS84）。この古墳群を強調表示しています。</p></section>
 <section><h2>調査成果・資料</h2>{stable}
 <p class="cap">発掘調査の成果、現状調査の記録、改訂版の公開は性質が異なる資料です。報告書原本の書誌情報と所在は順次登録します。</p></section>
 </div></main>'''

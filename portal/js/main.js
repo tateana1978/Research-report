@@ -67,9 +67,22 @@
     const P = f => [ox + (f.lon * kx - x0) * s, oy + (y1 - f.lat) * s];
     let out = `<rect width="${W}" height="${H}" fill="${o.bg}"/>`;
     // 経緯線（0.005度ごと）
+    // 経緯線（0.005度ごと）と、地図の縁の経緯度目盛り（o.ticks のとき）
+    let ticks = '';
     if (o.grid) {
-      for (let lo = Math.ceil(x0 / kx / .005) * .005; lo * kx < x1 + 1e-9 + 40 / s; lo += .005) { const x = ox + (lo * kx - x0) * s; if (x > 0 && x < W) out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${o.grid}" stroke-width="1"/>`; }
-      for (let la = Math.floor(y1 / .005) * .005; la > y0 - 40 / s; la -= .005) { const y = oy + (y1 - la) * s; if (y > 0 && y < H) out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${o.grid}" stroke-width="1"/>`; }
+      const st = .005, pxs = st * s, evX = Math.max(1, Math.ceil(84 / (pxs * kx))), evY = Math.max(1, Math.ceil(34 / pxs));
+      const loS = Math.floor((x0 - ox / s) / kx / st) * st, loE = (x0 + (W - ox) / s) / kx;
+      for (let i = 0, lo = loS; lo <= loE; lo = loS + (++i) * st) {
+        const x = ox + (lo * kx - x0) * s; if (x <= 0 || x >= W) continue;
+        out += `<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke="${o.grid}" stroke-width="1"/>`;
+        if (o.ticks && Math.round(lo / st) % evX === 0 && x > 40 && x < W - 60) ticks += `<text class="map-tick" x="${x.toFixed(1)}" y="13" text-anchor="middle">${lo.toFixed(3)}°E</text>`;
+      }
+      const laS = Math.ceil((y1 + oy / s) / st) * st, laE = y1 - (H - oy) / s;
+      for (let i = 0, la = laS; la >= laE; la = laS - (++i) * st) {
+        const y = oy + (y1 - la) * s; if (y <= 0 || y >= H) continue;
+        out += `<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="${o.grid}" stroke-width="1"/>`;
+        if (o.ticks && Math.round(la / st) % evY === 0 && y > 60 && y < H - 8) ticks += `<text class="map-tick" x="${W - 4}" y="${(y - 4).toFixed(1)}" text-anchor="end">${la.toFixed(3)}°N</text>`;
+      }
     }
     const focus = o.focus;
     for (const c of cls) {
@@ -86,9 +99,10 @@
         if (d === 'e') { x = R + 8; a = 'start'; y = cy + 4; } if (d === 'w') { x = L - 8; a = 'end'; y = cy + 4; }
         if (d === 'ne') { x = R + 2; a = 'start'; } if (d === 'nw') { x = L - 2; a = 'end'; } if (d === 'sw') { x = L; a = 'end'; }
         const id = (S.clusters.find(k => k.geo === c.geo) || {}).id;
-        out += `<a href="kofun-${esc(id)}.html"><text class="map-lab${dim ? ' dim' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}">${esc(c.name)}${plan ? '（追加予定）' : ''}</text></a>`;
+        out += `<a href="kofun-${esc(id)}.html"><text class="map-lab${dim ? ' dim' : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}">${esc(o.short ? c.geo : c.name)}${plan && !o.short ? '（追加予定）' : ''}</text></a>`;
       }
     }
+    out += ticks;
     // 縮尺（500m）と方位
     if (o.scale) {
       const m = 500, px = m / (111320 * kx) * kx * s; // 経度方向1度=111320*cos(lat) m
@@ -111,7 +125,7 @@
       const W = ov.clientWidth, H = ov.clientHeight; if (!W || !H) return;
       ov.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const narrow = W < 520;
-      draw(ov, W, H, {pad: narrow ? [30, 70, 34, 70] : [34, 130, 40, 120], bg: '#fbfaf6', grid: '#ebe7dc', r: narrow ? 2.4 : 3.2, hull: true, labels: true, scale: true, planned: true, focus});
+      draw(ov, W, H, {pad: narrow ? [46, 64, 40, 50] : [48, 130, 40, 120], bg: '#fbfaf6', grid: '#ebe7dc', r: narrow ? 2.4 : 3.2, hull: true, labels: true, scale: true, ticks: true, short: narrow, planned: true, focus});
     };
     const ro = new ResizeObserver(run); ro.observe(ov); run();
   }

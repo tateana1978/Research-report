@@ -251,3 +251,4 @@ table.t{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
 @media (min-width:1081px){.hd .wrap{gap:18px}}
 @media (max-width:1520px) and (min-width:1081px){.logo small{display:none}.logo b{font-size:22px}.srch{flex-basis:180px}}
 @media (max-width:1080px){.srch{flex:1 1 100%}}
+.map-tick{font:11px var(--sans);fill:#6b736d;paint-order:stroke;stroke:#fbfaf6;stroke-width:3px;font-variant-numeric:tabular-nums}
